@@ -92,3 +92,6 @@ main.studio-shell.wide > .studio-title + div { display: flex; flex-wrap: wrap; g
 @media (min-width: 900px) {
   #publish-form, #edit-form { max-inline-size: 820px; }
 }
+
+/* fields: a clearer edge so inputs do not blend into the card */
+.studio-field input, .studio-field select, .studio-field textarea { border-color: color-mix(in srgb, var(--studio-text, #eaf0ff) 30%, transparent); }

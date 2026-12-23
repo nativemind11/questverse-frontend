@@ -75,7 +75,8 @@
       })).join("");
       if (!wrap.innerHTML.trim()) wrap.innerHTML = `<div class="studio-empty"><div class="icon">🎙️</div><p>لسه مفيش تاسكات متاحة دلوقتي. تابعنا وارجع تاني بعد شوية.</p></div>`;
     } catch (err) {
-      wrap.innerHTML = `<div class="studio-empty"><p>${err.message}</p></div>`;
+      wrap.innerHTML = `<div class="studio-empty" style="grid-column:1/-1"><div class="icon">📡</div><p>${err.message}</p><button type="button" class="studio-btn studio-btn-secondary" id="tasks-retry">إعادة المحاولة</button></div>`;
+      document.getElementById("tasks-retry").onclick = () => { wrap.innerHTML = `<p class="studio-hint">جاري تحميل التاسكات...</p>`; loadTasks(); };
     }
   }
 

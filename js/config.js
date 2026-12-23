@@ -82,7 +82,7 @@ window.CFG = {
      (marked "internal preview"). The image is a badge row, not a certificate: fill issuer/certId/scope/expires/verifyUrl. */
   iso: {
     image: "images/legacy_iso_badge_trio.png", w: 2508, h: 355,
-    ownerApproved: false,   // owner chose to show the badges; set false to hide them until each standard is verified below
+    ownerApproved: true,    // owner chose to show the badges (Home band + Trust Center); set false to hide them until each standard is verified below
     standards: [
       { name: "ISO 18587:2017", issuer: "", certId: "", scope: "", expires: "", verifyUrl: "", verified: false },
       { name: "ISO 9001:2015",  issuer: "", certId: "", scope: "", expires: "", verifyUrl: "", verified: false },

@@ -54,7 +54,7 @@
     if (!st) return "";
     const items = st.items.filter((x) => !x.pending || CFG.showPendingStats || GD.REVIEW);
     if (!items.length) return "";
-    return `<div class="stats stats--n${items.length} has-demo" data-reveal>${ribbon(st.demo)}${items.map((x) => `<div><div class="stat__v">${esc(x.value)}</div><div class="stat__l">${esc(x.labelKey ? t(x.labelKey) : x.label)}</div>${x.pending && GD.REVIEW ? `<div class="stat__tag" lang="en" dir="ltr">Pending owner approval</div>` : ""}</div>`).join("")}</div><p class="stats__note">${esc(t("stats.note"))}</p>${GD.isoBlock(true)}`;
+    return `<div class="stats stats--n${items.length} has-demo" data-reveal>${ribbon(st.demo)}${items.map((x) => `<div><div class="stat__v">${esc(x.value)}</div><div class="stat__l">${esc(x.labelKey ? t(x.labelKey) : x.label)}</div>${x.pending && GD.REVIEW ? `<div class="stat__tag" lang="en" dir="ltr">Pending owner approval</div>` : ""}</div>`).join("")}</div><p class="stats__note">${esc(t("stats.note"))}</p>`;
   };
   const finalCta = (title = [t("final.t1"), t("final.t2")]) => `
     <section class="final" ${world("ambient", "navy", "0,0,6", "0,0,-6")}>
@@ -136,7 +136,7 @@
       title: t("meta.title"), desc: GD.cfgT("brand.story", CFG.story), sticky: { label: t("cta.quote"), href: "#/quote" },
       jsonld: { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: K.FAQ.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) },
       html: `
-      <section class="hero" ${world("portal", "ink", "0,0,10", "0,0,-7")} aria-labelledby="hero-title">
+      <section class="hero" ${world("portal", "ink", window.innerHeight > window.innerWidth ? "0,0,12.5" : "0,0,14", "0,0,-7")} aria-labelledby="hero-title">
         <div class="hero__fallback" aria-hidden="true">${ILLO.spot("globe", "hero__svg")}${ILLO.spot("orbit", "hero__svg hero__svg--2")}</div>
         <div class="hero__sticky">
           <div class="container hero__inner" data-hero>
@@ -157,6 +157,8 @@
       <section class="hero-photo" aria-label="${esc(t("hero.photo"))}">
         <div class="container"><div data-clip>${slot("hero-fallback", "slot--frame slot--hero")}</div></div>
       </section>
+
+      ${GD.isoBand()}
 
       <section class="section tone-light" ${world("light", "light", "0,0,11", "0,0,0")}>
         <div class="container grid">
@@ -267,7 +269,7 @@
           </div>
         </div>
       </section>
-      <section class="network" ${world("network", "deep", "0,0,9.6", "0,0,0")}>
+      <section class="network" ${world("network", "deep", "0,0,11.5", "0,0,0")}>
         <div class="bigword" aria-hidden="true" data-parallax="-0.12"><span>HUMAN</span></div>
         <div class="container network__caption">
           <div><p class="eyebrow" data-reveal>${esc(t("about.net.eyebrow"))}</p><h2 class="display-2" data-split>${lines([t("about.net.t1"), t("about.net.t2")])}</h2></div>
@@ -297,7 +299,7 @@
     return {
       title: `${t("nav.services")} — ${CFG.brand}`, desc: t("svcs.lead"), sticky: { label: t("cta.quote"), href: "#/quote" },
       html: `
-      <section class="page-hero" ${world("cubes", "ink", "-2.7,0,9", "-2.7,0,0")}>
+      <section class="page-hero" ${world("cubes", "ink", "-3.4,0,9.5", "-3.4,0,0")}>
         <div class="container grid page-hero__grid">
           <div style="grid-column:1 / span 7">
             <p class="eyebrow" data-reveal>${esc(t("svcs.eyebrow"))}</p>
@@ -461,7 +463,6 @@
             <p class="eyebrow" data-reveal>${esc(t("cs.eyebrow"))}</p>
             <h1 class="display" data-split>${lines([t("cs.t1"), t("cs.t2")])}</h1>
             <p class="lead" data-reveal>${esc(t("cs.lead"))}</p>
-            ${c.demo ? `<p class="notice" data-reveal style="margin-block-start:2rem">${esc(t("cs.sampleNotice"))}</p>` : ""}
           </div>
         </div>
       </section>
@@ -739,7 +740,7 @@
           .to(rest, { opacity: 1, y: 0, duration: 1.4, ease: "expo.out", stagger: 0.08 }, off + 0.35);
         if (World.supported && window.scrollY < 20) {
           const W = World.W; W.a.portal = 0;
-          tl.fromTo(W.cam, { z: tl.duration() > 3 ? 24 : 17 }, { z: 10, duration: 2.8, ease: "expo.out" }, 0.2)
+          tl.fromTo(W.cam, { z: tl.duration() > 3 ? 24 : 17 }, { z: window.innerHeight > window.innerWidth ? 12.5 : 14, duration: 2.8, ease: "expo.out" }, 0.2)
             .to(W.a, { portal: 1, duration: 2, ease: "power2.out" }, 0.2);
         }
       });

@@ -14,6 +14,8 @@
   const B = (...a) => GD.btn(...a);
   const label = (s) => sv(s, "label");
   const err = '<span class="err" aria-live="polite"></span>';
+  /* consent line: if the sentence already names the privacy notice, turn that phrase into the link instead of repeating it after the sentence */
+  const consentHtml = (key) => { const txt = esc(t(key)), p = esc(t("lg.privacy")), a = `<a href="#/privacy">${p}</a>`, i = txt.toLowerCase().indexOf(p.toLowerCase()); return i >= 0 ? txt.slice(0, i) + `<a href="#/privacy">${txt.slice(i, i + p.length)}</a>` + txt.slice(i + p.length) : `${txt} ${a}`; };
   const opt = () => `<span class="opt">${esc(t("f.optional"))}</span>`;
   const hero = (scene, eyebrow, title, lead, extra = "", media = "") => `
       <section class="page-hero page-hero--short" ${world(scene, "ink", "-2.7,0,9", "-2.7,0,0")}>
@@ -259,7 +261,7 @@
       </section>
       <section class="section section--tight">
         <div class="container grid split">
-          <div><p class="eyebrow" data-reveal>${esc(t("j.form"))}</p><div class="spot-wrap" data-reveal>${ILLO.spot("workflow")}</div></div>
+          <div class="join__aside"><p class="eyebrow" data-reveal>${esc(t("j.form"))}</p><div class="spot-wrap" data-reveal>${ILLO.spot("workflow")}</div></div>
           <form class="form" data-join novalidate>
             <div class="field"><label for="j-first">${esc(t("f.first"))}</label><input id="j-first" name="first_name" autocomplete="given-name" required maxlength="80" />${err}</div>
             <div class="field"><label for="j-last">${esc(t("f.last"))}</label><input id="j-last" name="last_name" autocomplete="family-name" required maxlength="80" />${err}</div>
@@ -271,7 +273,7 @@
             <div class="field"><label for="j-other">${esc(t("j.other"))} ${opt()}</label><input id="j-other" name="other_languages" maxlength="200" />${err}</div>
             <div class="field field--full"><label for="j-exp">${esc(t("j.exp"))} ${opt()}</label><textarea id="j-exp" name="experience" maxlength="2000"></textarea>${err}</div>
             <div class="field"><label for="j-hours">${esc(t("j.avail"))}</label><select id="j-hours" name="hours_per_week"><option value="lt10">&lt; 10</option><option value="10-20">10–20</option><option value="20-30">20–30</option><option value="30plus">30+</option></select>${err}</div>
-            <label class="check field--full"><input type="checkbox" name="consent" value="yes" required /><span>${esc(t("j.consent"))} <a href="#/privacy">${esc(t("lg.privacy"))}</a></span></label><span class="err field--full" aria-live="polite" data-err="consent"></span>
+            <label class="check field--full"><input type="checkbox" name="consent" value="yes" required /><span>${consentHtml("j.consent")}</span></label><span class="err field--full" aria-live="polite" data-err="consent"></span>
             <div class="hp" aria-hidden="true"><label for="j-web">${esc(t("f.website"))}</label><input id="j-web" name="website" tabindex="-1" autocomplete="off" /></div>
             <div class="form__status" role="status" aria-live="polite"></div>
             <div class="form__foot"><p class="form__note">${esc(GD.apiUrl("contributor") ? t("f.note.api") : t("f.note.mail"))}</p><button class="btn btn--primary magnetic" type="submit"><span class="btn__label">${esc(t("j.send"))}</span><span class="btn__icon" aria-hidden="true">${GD.ICON.arrow}</span></button></div>
@@ -299,7 +301,7 @@
       <section class="section section--tight">
         <div class="container grid split">
           <div><p class="eyebrow" data-reveal>${esc(t("tr.certs"))}</p></div>
-          <div data-reveal>${certs ? `<div class="certs certs--list">${certs.map((c) => `<div class="cert"><b>${esc(c.name)}</b><span>${esc(c.note || "")}</span>${live(c.url) ? `<a class="link-arrow" href="${esc(c.url)}" target="_blank" rel="noopener">${esc(t("cta.learn"))}</a>` : ""}</div>`).join("")}</div>` : `<p class="statement statement--sm">${esc(t("tr.certsNone"))}</p>`}${GD.isoBlock(false)}</div>
+          <div data-reveal>${certs ? `<div class="certs certs--list">${certs.map((c) => `<div class="cert"><b>${esc(c.name)}</b><span>${esc(c.note || "")}</span>${live(c.url) ? `<a class="link-arrow" href="${esc(c.url)}" target="_blank" rel="noopener">${esc(t("cta.learn"))}</a>` : ""}</div>`).join("")}</div>` : `<p class="statement statement--sm">${esc(t(GD.isoState() ? "tr.certsIso" : "tr.certsNone"))}</p>`}${GD.isoBlock(false)}</div>
         </div>
       </section>
       <section class="section section--tight">

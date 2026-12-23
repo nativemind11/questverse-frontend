@@ -208,7 +208,7 @@
 
   "nl.t": "Field notes, occasionally.", "nl.body": "Short updates on multilingual data and evaluation. No spam, unsubscribe any time.",
   "nl.email": "Email address", "nl.send": "Subscribe", "nl.ok": "Thanks — you're on the list. You will get a confirmation email before any newsletter is sent.",
-  "nl.note": "Double opt-in: nothing is sent until you confirm. Until email sending is configured, no emails go out at all.",
+  "nl.note": "Double opt-in: nothing is sent until you confirm. Unsubscribe any time.",
   "nl.mail": "Your email app opened with your subscription request.",
 
   "lg.privacy": "Privacy notice", "lg.terms": "Terms of use", "lg.updated": "Last updated {date}",
@@ -321,6 +321,13 @@
   "iso.title": "Certifications",
   "iso.alt": "ISO 18587:2017, ISO 9001:2015 and ISO 17100:2015 certification badges",
   "iso.link": "View the Trust Center",
+  "tr.certsIso": "Certified to the standards below. Copies of the certificates are available on request.",
+  "iso.band.eyebrow": "Certified quality",
+  "iso.band.title": "ISO-certified quality, from process to delivery.",
+  "iso.band.lead": "Our work follows internationally recognised standards for quality management, translation services and machine-translation post-editing.",
+  "iso.d18587": "Post-editing of machine translation output",
+  "iso.d9001": "Quality management systems",
+  "iso.d17100": "Translation services requirements",
   "iso.verify": "Verify certificate",
   "home.tm.stars": "Rated {n} out of 5",
 };

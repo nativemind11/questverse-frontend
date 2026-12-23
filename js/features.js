@@ -79,15 +79,25 @@
   let stickyCfg = null, stickyClosed = false;
   function sticky() {
     const el = $("#sticky"); if (!el) return;
-    const show = () => { const on = !!stickyCfg && !stickyClosed && window.scrollY > window.innerHeight * 0.7 && !footerVisible; el.classList.toggle("is-on", on); el.inert = !on; el.setAttribute("aria-hidden", String(!on)); };
+    try { stickyClosed = sessionStorage.getItem("qv.stickyClosed") === "1"; } catch (e) {}
+    /* the quote pill waits until the visitor is well into the page, and the WhatsApp bubble steps aside over the footer and while a form field is being typed in, so neither covers text the visitor is reading */
+    const wa = $("#wa-float"); let typing = false, lastY = window.scrollY, up = false;
+    const show = () => {
+      const on = !!stickyCfg && !stickyClosed && window.scrollY > window.innerHeight * 1.6 && !footerVisible && !typing && up;
+      el.classList.toggle("is-on", on); el.inert = !on; el.setAttribute("aria-hidden", String(!on));
+      if (wa) wa.classList.toggle("is-away", footerVisible || typing);
+    };
     let footerVisible = false;
     if ("IntersectionObserver" in window) new IntersectionObserver((es) => { footerVisible = es[0].isIntersecting; show(); }).observe($("#footer"));
-    window.addEventListener("scroll", show, { passive: true });
+    const isField = (n) => n && n.matches && n.matches("input, textarea, select");
+    document.addEventListener("focusin", (e) => { if (isField(e.target)) { typing = true; show(); } });
+    document.addEventListener("focusout", (e) => { if (isField(e.target)) { typing = false; show(); } });
+    window.addEventListener("scroll", () => { const y = window.scrollY; if (Math.abs(y - lastY) > 6) { up = y < lastY; lastY = y; } show(); }, { passive: true });
     GD.on("page", ({ page }) => {
       stickyCfg = page.sticky === undefined ? { label: t("cta.quote"), href: "#/quote" } : page.sticky;
       if (stickyCfg) {
         el.innerHTML = `<span class="sticky__dot" aria-hidden="true"></span>${stickyCfg.pdf ? `<button class="sticky__cta" data-pdf="${stickyCfg.pdf}">${esc(stickyCfg.label)}</button>` : `<a class="sticky__cta" href="${stickyCfg.href}">${esc(stickyCfg.label)}</a>`}<button class="sticky__x" aria-label="${esc(t("sticky.close"))}">${GD.ICON.close}</button>`;
-        $(".sticky__x", el).onclick = () => { stickyClosed = true; show(); };
+        $(".sticky__x", el).onclick = () => { stickyClosed = true; try { sessionStorage.setItem("qv.stickyClosed", "1"); } catch (e) {} show(); };
         const pdfB = $("[data-pdf]", el); if (pdfB) pdfB.onclick = () => makePdf(pdfB.dataset.pdf, null, pdfB);
       }
       show();

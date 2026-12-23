@@ -213,6 +213,13 @@
   "iso.title": "Certifications",
   "iso.alt": "Badges des certifications ISO 18587:2017, ISO 9001:2015 et ISO 17100:2015",
   "iso.link": "Voir le centre de confiance",
+  "tr.certsIso": "Certifié selon les normes ci-dessous. Copies des certificats disponibles sur demande.",
+  "iso.band.eyebrow": "Qualité certifiée",
+  "iso.band.title": "Une qualité certifiée ISO, du processus à la livraison.",
+  "iso.band.lead": "Notre travail suit des normes internationales reconnues pour le management de la qualité, les services de traduction et la post-édition de traduction automatique.",
+  "iso.d18587": "Post-édition de traduction automatique",
+  "iso.d9001": "Systèmes de management de la qualité",
+  "iso.d17100": "Exigences des services de traduction",
   "iso.verify": "Vérifier le certificat",
   "home.tm.stars": "Noté {n} sur 5",
 };

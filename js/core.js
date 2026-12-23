@@ -113,13 +113,29 @@
     return verified || I.ownerApproved || GD.REVIEW ? { I, verified: verified || !!I.ownerApproved } : null;
   };
   /* ISO badge row. compact = Home strip (links to Trust Center); full = Trust Center block with standards list. */
+  const ISO_DESC = { "ISO 18587:2017": "iso.d18587", "ISO 9001:2015": "iso.d9001", "ISO 17100:2015": "iso.d17100" };
   GD.isoBlock = (compact) => {
     const st = GD.isoState(); if (!st) return "";
     const { I, verified } = st;
     const img = `<img src="${GD.base}${esc(I.image)}" alt="${esc(t("iso.alt"))}" width="${I.w}" height="${I.h}" loading="lazy" decoding="async" />`;
     const tag = verified ? "" : `<p class="iso__review" lang="en" dir="ltr">Internal preview — certificates not yet verified. Not shown publicly.</p>`;
     if (compact) return `<div class="iso iso--compact" data-reveal>${tag}<a class="iso__link" href="#/trust"><span class="iso__img">${img}</span><span class="link-arrow">${esc(t("iso.link"))}</span></a></div>`;
-    return `<div class="iso" data-reveal>${tag}<div class="iso__img">${img}</div><ul class="iso__list">${I.standards.map((x) => `<li><b>${esc(x.name)}</b>${x.issuer ? ` <span>${esc(x.issuer)}</span>` : ""}${live(x.verifyUrl) ? ` <a class="link-arrow" href="${esc(x.verifyUrl)}" target="_blank" rel="noopener">${esc(t("iso.verify"))}</a>` : ""}</li>`).join("")}</ul></div>`;
+    return `<div class="iso" data-reveal>${tag}<div class="iso__img">${img}</div><ul class="iso__list">${I.standards.map((x) => `<li><b>${esc(x.name)}</b>${ISO_DESC[x.name] ? ` <span>${esc(t(ISO_DESC[x.name]))}</span>` : ""}${x.issuer ? ` <span>${esc(x.issuer)}</span>` : ""}${live(x.verifyUrl) ? ` <a class="link-arrow" href="${esc(x.verifyUrl)}" target="_blank" rel="noopener">${esc(t("iso.verify"))}</a>` : ""}</li>`).join("")}</ul></div>`;
+  };
+  /* Home certification band: one card per standard (individual badge + what the standard covers), right after the hero.
+     Uses the same gate as isoBlock (owner approval or verified), so the badges can still be switched off in config.js. */
+  GD.isoBand = () => {
+    const st = GD.isoState(); if (!st) return "";
+    const { I, verified } = st;
+    const map = { "ISO 18587:2017": ["18587", "iso.d18587"], "ISO 9001:2015": ["9001", "iso.d9001"], "ISO 17100:2015": ["17100", "iso.d17100"] };
+    const cards = I.standards.filter((x) => map[x.name]).map((x) => {
+      const [id, dk] = map[x.name];
+      const ver = live(x.verifyUrl) ? ` <a class="link-arrow" href="${esc(x.verifyUrl)}" target="_blank" rel="noopener">${esc(t("iso.verify"))}</a>` : "";
+      return `<li class="certband__card" data-reveal><picture><source srcset="${GD.base}images/iso-${id}.webp" type="image/webp" /><img src="${GD.base}images/iso-${id}.png" alt="${esc(x.name)}" width="780" height="300" loading="lazy" decoding="async" /></picture><h3 class="certband__name">${esc(x.name)}</h3><p class="certband__desc">${esc(t(dk))}${ver}</p></li>`;
+    }).join("");
+    if (!cards) return "";
+    const tag = verified ? "" : `<p class="iso__review" lang="en" dir="ltr">Internal preview — certificates not yet verified. Not shown publicly.</p>`;
+    return `<section class="section certband" ${GD.world("light", "light", "0,0,11", "0,0,0")} aria-labelledby="certband-title"><div class="container">${tag}<div class="certband__head"><div><p class="eyebrow" data-reveal>${esc(t("iso.band.eyebrow"))}</p><h2 id="certband-title" class="display-3" data-reveal>${esc(t("iso.band.title"))}</h2></div><p class="lead" data-reveal>${esc(t("iso.band.lead"))}</p></div><ul class="certband__grid">${cards}</ul><p class="certband__more" data-reveal><a class="link-arrow" href="#/trust">${esc(t("iso.link"))}</a></p></div></section>`;
   };
   GD.ribbon = (onOff, label) => (onOff ? `<span class="demo-ribbon">${esc(label || t("demo.ribbon"))}</span>` : "");
 

@@ -181,7 +181,9 @@ body[data-tone="light"] .nav::before { background: linear-gradient(to bottom, rg
 .hero { position: relative; block-size: 230vh; }
 .hero__sticky { position: sticky; inset-block-start: 0; block-size: 100vh; block-size: 100svh; display: flex; align-items: flex-end; padding-block-end: clamp(3rem, 9vh, 7rem); }
 .hero__inner { display: grid; gap: var(--s-6); }
-.hero__title { max-inline-size: none; }
+.hero__title { max-inline-size: none; font-size: clamp(3rem, 5.6vw, 7.4rem); }
+.hero .eyebrow { max-inline-size: min(36rem, 100%); }
+@media (max-width: 1100px) and (min-aspect-ratio: 1/1) { .hero__title { font-size: clamp(2.6rem, 5vw, 5rem); } }
 .hero__meta { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--s-6); }
 .hero__scroll { display: inline-flex; align-items: center; gap: var(--s-3); font-size: var(--t-micro); letter-spacing: 0.22em; text-transform: uppercase; color: var(--fg-soft); }
 .hero__scroll i { inline-size: 1px; block-size: 46px; background: linear-gradient(var(--mist), transparent); animation: drip 2.2s var(--ease-out) infinite; transform-origin: top; }
@@ -422,6 +424,8 @@ html.no-webgl .slot.is-empty { background: radial-gradient(70% 70% at 60% 40%, r
 /* ---------- whatsapp float ---------- */
 .wa-float { position: fixed; inset-block-end: clamp(1rem, 3vw, 1.75rem); inset-inline-end: clamp(1rem, 3vw, 1.75rem); z-index: 50; inline-size: 58px; block-size: 58px; border-radius: 50%; background: #1fa855; color: #fff; display: grid; place-items: center; box-shadow: 0 12px 30px -10px rgba(31, 168, 85, 0.7); transition: scale var(--t-med) var(--ease-out); }
 .wa-float:hover { scale: 1.06; }
+.wa-float { transition: scale var(--t-med) var(--ease-out), opacity var(--t-med) var(--ease-out), translate var(--t-med) var(--ease-out); }
+.wa-float.is-away { opacity: 0; pointer-events: none; translate: 0 12px; }
 .wa-float svg { inline-size: 28px; block-size: 28px; }
 .wa-float[hidden] { display: none; }
 
@@ -1047,7 +1051,8 @@ html, body { overflow-x: clip; }
 
 /* mobile hero: keep the eyebrow clear of the nav and show only the first sentence of the body */
 @media (max-width: 700px) {
-  .hero__sticky { padding-block-start: 6.5rem; align-items: flex-start; }
+  .hero__sticky { padding-block-start: 6.5rem; align-items: flex-end; padding-block-end: 2.5rem; }
+  .hero__title { font-size: clamp(2.6rem, 11.5vw, 3.4rem); }
   .hero__inner { gap: var(--s-4); }
   .hero__scroll { display: none; }
   .hero__inner .lead__more { display: none; }
@@ -1204,3 +1209,40 @@ html[data-theme="light"] .slot__cap { color: #eaf0ff; }
   html[data-theme="light"] { --mist-72: rgba(11, 21, 53, 0.95); --mist-56: rgba(11, 21, 53, 0.85); --mist-16: rgba(11, 21, 53, 0.45); --fg-soft: #0b1535; --fg-faint: rgba(11, 21, 53, 0.85); --line: rgba(11, 21, 53, 0.5); }
   html[data-theme="light"] .card, html[data-theme="light"] .trio__card, html[data-theme="light"] .lx, html[data-theme="light"] .role, html[data-theme="light"] .ds { background: #fff; }
 }
+
+/* join page: keep the illustration beside the long form while it scrolls, so the left column is never an empty gap */
+@media (min-width: 901px) { .join__aside { position: sticky; inset-block-start: 7rem; align-self: start; } .join__aside .spot-wrap { max-inline-size: 22rem; } }
+
+/* contact / quote tabs: solid pill so the 3D globe lines never run through the labels */
+.tabs2 a { background: var(--surface-strong); backdrop-filter: blur(10px); }
+.tabs2 a[aria-current="page"] { background: var(--blue); }
+
+/* "How it works": calmer photo + a soft scrim under the steps, so the headline and step text stay readable over the 3D frame */
+.flow__bg .slot { opacity: 0.16; filter: saturate(0.75); }
+.flow__steps { position: relative; padding-block: clamp(1rem, 2.5vh, 1.75rem); }
+.flow__steps::before { content: ""; position: absolute; inset: -2rem 0 -1rem; z-index: -1; background: linear-gradient(to bottom, transparent, var(--surface-strong) 38%); pointer-events: none; border-radius: var(--radius); }
+.flow__head h2 { text-shadow: 0 0 28px var(--surface-strong); }
+
+/* Home certification band (right after the hero) */
+.certband { padding-block: clamp(2.5rem, 6vw, 5rem); background: var(--surface-strong); border-block: 1px solid var(--line); }
+.certband__head { display: grid; gap: var(--s-4); align-items: end; margin-block-end: var(--s-6); }
+@media (min-width: 900px) { .certband__head { grid-template-columns: 1.1fr 0.9fr; gap: var(--s-7); } }
+.certband__grid { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-4); grid-template-columns: 1fr; }
+@media (min-width: 760px) { .certband__grid { grid-template-columns: repeat(3, 1fr); } }
+.certband__card { align-content: start; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: var(--s-4) var(--s-4) var(--s-5); display: grid; justify-items: center; text-align: center; gap: var(--s-2); box-shadow: 0 1px 2px rgba(12, 22, 56, .04), 0 10px 30px -18px rgba(12, 22, 56, .25); transition: translate var(--t-med) var(--ease-out), box-shadow var(--t-med) var(--ease-out); }
+.certband__card:hover { translate: 0 -3px; box-shadow: 0 2px 4px rgba(12, 22, 56, .05), 0 18px 36px -18px rgba(12, 22, 56, .32); }
+.certband__card img { display: block; inline-size: min(100%, 15rem); block-size: auto; }
+.certband__name { margin: 0; font-size: var(--t-h4, 1.125rem); color: #0b1330; }
+.certband__desc { margin: 0; color: #4b5678; font-size: var(--t-small); max-inline-size: 24ch; min-block-size: 2.8em; }
+.certband__more { margin-block-start: var(--s-5); text-align: center; }
+
+/* inner-page headlines: keep the last word clear of the 3D object on the right */
+@media (min-width: 900px) and (min-aspect-ratio: 1/1) { .page-hero .display { font-size: clamp(3rem, 6.2vw, 8rem); } }
+
+/* light theme: the evidence-status pill was pale teal on a pale background */
+html[data-theme="light"] .badge-line { color: #0a5d8c; border-color: rgba(10, 93, 140, .45); background: rgba(255, 255, 255, .7); }
+
+/* about: keep the globe calm behind the caption text */
+.network__caption > div{position:relative;z-index:1}
+.network__caption > div::before{content:"";position:absolute;inset:-1.2rem -1.6rem;z-index:-1;border-radius:1.2rem;background:radial-gradient(closest-side,rgba(8,12,28,.72),rgba(8,12,28,.4) 70%,transparent)}
+html[data-theme="light"] .network__caption > div::before{background:none}

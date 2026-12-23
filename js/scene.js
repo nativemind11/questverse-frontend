@@ -452,7 +452,7 @@
 
   /* 4b — CUBES: data cubes spiralling into a central dataset */
   B.cubes = (s) => {
-    const G = s.group, N = low ? 90 : 180;
+    const G = s.group, N = low ? 50 : 90;
     const core = new T.LineSegments(s.g(new T.EdgesGeometry(new T.BoxGeometry(1.3, 1.3, 1.3))), s.m(lineMat(C.mist), 0.8));
     const inner = new T.Mesh(s.g(new T.BoxGeometry(0.8, 0.8, 0.8)), s.m(new T.MeshStandardMaterial({ color: C.blue, emissive: 0x112a77, metalness: 0.4, roughness: 0.3 }), 0.95));
     G.add(sprite(s, C.teal, 5, 0.4), core, inner);
@@ -466,9 +466,9 @@
     s.update = (t, dt) => {
       core.rotation.y += dt * 0.25; core.rotation.x += dt * 0.12; inner.rotation.y -= dt * 0.4; inner.rotation.z += dt * 0.2;
       data.forEach((c, i) => {
-        const u = (c.ph + t * 0.045) % 1, r = 4.2 - u * 3.4, a = c.a0 + t * (0.9 / r);
+        const u = (c.ph + t * 0.045) % 1, r = 3.1 - u * 2.4, a = c.a0 + t * (0.9 / r);
         v.set(Math.cos(a) * r, Math.sin(a * 3) * 0.12, Math.sin(a) * r).applyMatrix4(rings[c.ring]);
-        d.position.copy(v); d.rotation.set(t * c.spin, t * c.spin * 0.7, 0); d.scale.setScalar(Math.min(1, (r - 0.8) * 1.2) * (1 - 0.3 * u));
+        d.position.copy(v); d.rotation.set(t * c.spin, t * c.spin * 0.7, 0); d.scale.setScalar(Math.min(1, (r - 0.7) * 1.4) * (1 - 0.3 * u));
         d.updateMatrix(); cubes.setMatrixAt(i, d.matrix);
       });
       cubes.instanceMatrix.needsUpdate = true;
@@ -910,6 +910,7 @@
     renderer.setPixelRatio(tier ? (tier === 1 ? 1 : 0.75) : Math.min(window.devicePixelRatio || 1, low ? 1.5 : 2));
     renderer.setSize(w, h, false);
     camera.aspect = w / h; camera.fov = portrait ? 62 : 45; camera.updateProjectionMatrix();
+    viewX = viewY = NaN; /* force the hero lens shift to be re-applied for the new size */
   }
 
   let lastBg = "";
@@ -941,9 +942,18 @@
       s.update(time, dt * (reduced ? 0.25 : 1));
     }
     if ((frameN = (frameN + 1) % 30) === 0) enforceHeavyLimit();
+    /* hero composition: slide the whole portal+planet sideways (desktop) or upward (portrait) with a lens shift, so the headline never sits on top of the globe and the ring stays concentric with the planet */
+    {
+      const hs = W.a.portal || 0, vw = window.innerWidth, vh = window.innerHeight;
+      const vx = portrait ? 0 : Math.round(-0.27 * hs * dir * vw), vy = portrait ? Math.round(0.24 * hs * vh) : 0;
+      if (vx !== viewX || vy !== viewY) {
+        viewX = vx; viewY = vy;
+        if (vx === 0 && vy === 0) camera.clearViewOffset(); else camera.setViewOffset(vw, vh, vx, vy, vw, vh);
+      }
+    }
     renderer.render(scene, camera);
   }
-  let frameN = 0;
+  let frameN = 0, viewX = 0, viewY = 0;
 
   function start() { if (running || !renderer) return; running = true; last = performance.now(); renderer.setAnimationLoop(frame); }
   function stop() { running = false; renderer && renderer.setAnimationLoop(null); }

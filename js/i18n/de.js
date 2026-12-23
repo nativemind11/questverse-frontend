@@ -213,6 +213,13 @@
   "iso.title": "Zertifizierungen",
   "iso.alt": "Badges der Zertifizierungen ISO 18587:2017, ISO 9001:2015 und ISO 17100:2015",
   "iso.link": "Zum Trust Center",
+  "tr.certsIso": "Zertifiziert nach den unten genannten Normen. Zertifikatskopien auf Anfrage.",
+  "iso.band.eyebrow": "Zertifizierte Qualität",
+  "iso.band.title": "ISO-zertifizierte Qualität, vom Prozess bis zur Lieferung.",
+  "iso.band.lead": "Unsere Arbeit folgt international anerkannten Normen für Qualitätsmanagement, Übersetzungsdienstleistungen und Post-Editing maschineller Übersetzung.",
+  "iso.d18587": "Post-Editing maschineller Übersetzungen",
+  "iso.d9001": "Qualitätsmanagementsysteme",
+  "iso.d17100": "Anforderungen an Übersetzungsdienstleistungen",
   "iso.verify": "Zertifikat prüfen",
   "home.tm.stars": "Bewertet mit {n} von 5",
 };
