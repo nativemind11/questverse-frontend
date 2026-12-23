@@ -9,8 +9,13 @@
     return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; });
   }
   var LOGO = window.QVShell.logo;
+  // Studio and Workspace share one sign-in. When the person came from the Studio (?next=…/studio/…), the pages say "Studio", not "Workspace".
+  function sub() {
+    var n = ""; try { n = new URLSearchParams(location.search).get("next") || ""; } catch (e) {}
+    return /\/studio\//.test(n) ? "Studio" : t("brand.sub");
+  }
   function brand(href) {
-    return '<a class="brand" href="' + (href || "index.html") + '">' + LOGO + '<span><b>Questverse</b><small>' + esc(t("brand.sub")) + "</small></span></a>";
+    return '<a class="brand" href="' + (href || "index.html") + '">' + LOGO + '<span><b>Questverse</b><small>' + esc(sub()) + "</small></span></a>";
   }
   function langSelect(id) {
     return '<select id="' + (id || "qv-lang") + '" class="select-sm" aria-label="' + esc(t("lang.label")) + '">' +
@@ -97,6 +102,6 @@
     };
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", run); else run();
   }
-  window.QVU = { $: $, $$: $$, esc: esc, t: t, brand: brand, shell: shell, authPage: authPage, page: page, msg: msg, busy: busy, loading: loading,
+  window.QVU = { sub: sub, $: $, $$: $$, esc: esc, t: t, brand: brand, shell: shell, authPage: authPage, page: page, msg: msg, busy: busy, loading: loading,
     roleLabel: roleLabel, roleBadge: roleBadge, apiErr: apiErr, field: field, val: val, boot: boot, langSelect: langSelect, wireLang: wireLang };
 })();

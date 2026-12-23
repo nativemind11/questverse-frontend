@@ -168,3 +168,10 @@ html[data-theme="light"] .btn-ghost:hover, html[data-theme="light"] .link-card:h
 html[data-theme="light"] select option { background: #fff; color: var(--fg); }
 html[data-theme="light"] .badge.leader { color: #2a5fe0; }
 html[data-theme="light"] .badge.qa { color: #6b3fb0; }
+
+/* fields: a clearer edge on both themes (the first version blended into the card) */
+input, select, textarea { border-color: rgba(234,240,255,.3); background-color: rgba(7,11,24,.75); }
+input::placeholder, textarea::placeholder { color: var(--fg-faint); }
+html[data-theme="light"] input, html[data-theme="light"] select, html[data-theme="light"] textarea { border-color: #aebbe0; background-color: #fff; }
+/* sign-in / sign-up: centre the brand + card block instead of leaving the lower half of a tall screen empty */
+@media (min-height: 700px) { .auth { justify-content: center; padding-block: var(--s-6); } .auth-top { margin-block-end: var(--s-5); } }

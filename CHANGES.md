@@ -222,3 +222,32 @@ RUN: a script confirmed all 18 pages with a header carry the new logo, all 21 pa
 - The waveform colours inside `recording.html`'s script (`#7BB4F2` / `#007AFF`) are left exactly as they are, because that file's script is part of the protected recording engine. They are close to the new blue. Say so if you want a colour-only change there.
 - Page titles keep "— Studio" (they are dictionary keys; Phase 2). Storage keys unchanged (see the API's CHANGES.md).
 - Fonts load from Google Fonts like before. Not checked on a real device or in a real browser here.
+
+## Visual polish pass (hand-off)
+- Home hero: the globe + ring now sit on the right (portrait: above the text) through a camera lens shift (`js/scene.js`, frame loop), the camera is a little further back (`js/app.js`), and the headline is smaller (`.hero__title`), so no text sits on the globe.
+- Floating UI: the WhatsApp bubble fades out over the footer and while a form field is focused; the "Request a quote" pill appears later (1.6 screens) and stays closed for the session once dismissed (`js/features.js`, `.wa-float.is-away`).
+- Join page: privacy link is now inside the consent sentence (no repeated "Privacy notice"); the left illustration stays beside the form while scrolling.
+- Contact / Quote tabs have a solid pill background; "How it works" photo is calmer and the steps sit on a soft scrim.
+- Studio: `404.html` uses the same dark Studio theme as every other Studio page; `tasks.html` shows an icon + "Try again" button when the server is not reachable; input borders are clearer (Studio + Workspace).
+- Workspace sign-in: says "Studio" when the person came from the Studio; the card block is centred on tall screens.
+- NOT changed (owner decisions): `og.jpg` still says "Questverse Solutions"; light vs dark default theme; contact details / domain in `js/config.js`.
+
+## ISO certificates on the Home page
+- `js/config.js`: `iso.ownerApproved` is now `true`, so the three ISO badges show. Set it back to `false` to hide them. Fill `issuer`, `certId`, `scope`, `expires`, `verifyUrl` (and `verified: true`) per standard when you have the certificate details; a "Verify certificate" link then appears automatically.
+- New Home section right after the hero (`GD.isoBand` in `js/core.js`, styles `.certband*`): one card per standard with its own badge (`images/iso-18587|9001|17100.png/.webp`, cropped from `legacy_iso_badge_trio.png`) and what the standard covers. Texts are translated in en/ar/de/es/fr (others fall back to English).
+- Trust Center: heading now says the company is certified (was "Documentation available on request"), and the standards list shows what each covers.
+- The badge strip was previously only inside the stats block (hidden while the stats are pending), which is why it never showed; it is no longer repeated there.
+
+## Second polish pass
+- Footer newsletter note no longer shows the development sentence ("Until email sending is configured, no emails go out at all.").
+- Inner-page headlines (Case studies, Languages, About…) are a little smaller so the last word stays clear of the 3D object.
+- Service pages: "Representative workflow" pill has readable contrast on the light theme.
+
+## Case Studies note removed
+- The yellow "Each case study is labelled Verified, Representative workflow or Demo illustration…" notice no longer renders on the Case Studies page (`js/app.js`). The text key `cs.sampleNotice` is still in the i18n files, unused.
+- Brand: "Questverse Solutions" is the company name (page `<title>`, `og.jpg`, testimonials). The logo wordmark stays "Questverse" because the wordmark graphic joins the two words ("QuestverseSolutions") and pushes the mobile menu button off screen.
+
+## Third polish pass (3D scenes)
+- Services hero cubes: fewer (90) and a tighter orbit so they no longer run under the headline; scene shifted right.
+- About "A community, not a crowd": globe pulled back a little and a soft scrim sits behind the caption text in dark mode.
+- Sticky "Request a quote" pill now appears only while scrolling up, so it stops covering content while reading.

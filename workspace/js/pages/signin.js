@@ -24,7 +24,7 @@ QVU.boot(async function () {
   if (!notice && !QV.configured()) notice = [t("err.config"), "bad"];
 
   QVU.authPage(
-    '<p class="eyebrow">' + esc(t("brand.sub")) + "</p><h1>" + esc(t("signin.h")) + '</h1><p class="muted">' + esc(t("signin.lead")) + "</p>" +
+    '<p class="eyebrow">' + esc(QVU.sub()) + "</p><h1>" + esc(t("signin.h")) + '</h1><p class="muted">' + esc(t("signin.lead")) + "</p>" +
     '<div id="m" class="msg"></div>' +
     '<form id="f" novalidate>' +
     QVU.field("email", t("f.email"), { type: "email", ac: "email", ltr: true, max: 254, required: true, value: q.get("email") || "" }) +
