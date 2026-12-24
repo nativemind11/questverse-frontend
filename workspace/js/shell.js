@@ -118,11 +118,27 @@
       var wsItems = out[0][1], stItems = out[1][1], find = function (k) { return wsItems.filter(function (i) { return i[1] === k; })[0]; };
       var homeI = find("home"), tail = ["announcements", "profile"].map(find).filter(Boolean);
       var mid = wsItems.filter(function (i) { return i !== homeI && tail.indexOf(i) < 0 && (i[1] !== "projects" || role !== "contributor"); });
-      var first = (homeI ? [homeI] : []).concat(stItems, mid);
-      return [["", first.concat(tail)]];
+      var top = (homeI ? [homeI] : []).concat(stItems);
+      return [["gWork", top], ["gManage", mid], ["gAccount", tail]].filter(function (g) { return g[1].length; });
     }
     return out;
   }
+  // clearer menu names + group titles
+  (function (names) {
+    for (var k in names) T[k] = LANGS.map(function (l) { return l === "ar" ? names[k][0] : names[k][1]; });
+  })({ gWork: ["الشغل", "Work"], gManage: ["الإدارة", "Manage"], gAccount: ["حسابي", "Account"],
+       dashboard: ["لوحة المتابعة", "Overview"], newQuest: ["إضافة تاسك", "New task"], delivery: ["التسليمات", "Deliveries"],
+       feedback: ["ملاحظات المراجعة", "Feedback"], acceptance: ["اعتماد التسجيلات", "Approvals"], reviews: ["قائمة المراجعة", "Review queue"],
+       myWork: ["تاسكاتي", "My tasks"], quests: ["تاسكات متاحة", "Available tasks"] });
+  var ICON = { home: "M3 11l9-8 9 8M5 10v10h14V10", dashboard: "M4 4h7v7H4zM13 4h7v4h-7zM13 11h7v9h-7zM4 14h7v6H4z",
+    newQuest: "M12 5v14M5 12h14", delivery: "M12 3v12M7 10l5 5 5-5M4 20h16", feedback: "M4 5h16v11H9l-5 4z",
+    acceptance: "M4 12l5 5L20 6", reviews: "M4 12l5 5L20 6", myWork: "M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zM6 11a6 6 0 0 0 12 0M12 17v4",
+    quests: "M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01", team: "M9 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM3 20a6 6 0 0 1 12 0M16 5a3 3 0 0 1 0 6M18 14a6 6 0 0 1 3 6",
+    projects: "M3 6h6l2 2h10v11H3z", earnings: "M3 6h18v12H3zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z", invitations: "M3 6h18v12H3zM3 7l9 6 9-6",
+    announcements: "M3 10v4h4l8 5V5l-8 5zM18 9a4 4 0 0 1 0 6", profile: "M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0" };
+  ICON.myTeam = ICON.team;
+  function icon(k) { return '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + (ICON[k] || ICON.home) + '"/></svg>'; }
+
   // a sub-page lights up the item it belongs to
   var PARENT = { "edit-task.html": "dashboard-head-leader.html", "qa-review.html": "dashboard-qa.html", "talent-setup.html": "tasks.html", "recording.html": "talent-dashboard.html" };
 
@@ -171,7 +187,7 @@
     side.innerHTML = brand() + '<nav aria-label="' + esc(t("menu")) + '">' + groups(opts.role).map(function (g) {
       return (g[0] ? '<p class="qvs-group">' + esc(t(g[0])) + "</p>" : "") + g[1].map(function (i) {
         var here = i[0] === "../" + opts.side + "/" + current;
-        return '<a href="' + i[0] + '"' + (here ? ' aria-current="page"' : "") + ">" + esc(t(i[1])) + "</a>";
+        return '<a href="' + i[0] + '"' + (here ? ' aria-current="page"' : "") + ">" + icon(i[1]) + "<span>" + esc(t(i[1])) + "</span></a>";
       }).join("");
     }).join("") + "</nav>";
     body.insertBefore(side, top);

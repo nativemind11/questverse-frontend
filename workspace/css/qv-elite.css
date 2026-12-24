@@ -1,0 +1,132 @@
+/* Studio + Workspace refinement layer. Loaded after qv-pro.css; delete its <link> to revert. */
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap');
+
+:root, html[data-theme="dark"] {
+  --a-bg:#0e131c; --a-side:#0a0e16; --a-surface:#151c28; --a-surface2:#1c2533; --a-line:#263143; --a-line-hi:#3a475d;
+  --a-text:#eef2f8; --a-soft:#aab5c8; --a-faint:#8390a6;
+  --a-accent:#85a3ff; --a-accent-ink:#0a1130; --a-accent-soft:rgba(133,163,255,.14); --a-accent-text:#a3baff;
+  --a-amber:#e8bd6b; --a-ok:#63d3a6; --a-bad:#ff8f8a;
+  --blue-deep:#5274e0; --studio-accent:#3f63d8; --studio-accent-deep:#cdd9ff;
+  --elite-shadow:0 1px 2px rgba(0,0,0,.35);
+}
+html[data-theme="light"] {
+  --a-bg:#f4f6fa; --a-side:#111a2e; --a-surface:#fff; --a-surface2:#f7f9fc; --a-line:#e1e6ef; --a-line-hi:#c5cddc;
+  --a-text:#111a2e; --a-soft:#4a566e; --a-faint:#6a758b;
+  --a-accent:#2f54d9; --a-accent-ink:#fff; --a-accent-soft:#e8edfd; --a-accent-text:#2746b8;
+  --a-amber:#96620f; --a-ok:#13764f; --a-bad:#b42a23;
+  --blue-deep:#2746b8; --studio-accent:#2f54d9; --studio-accent-deep:#2746b8; --studio-accent-strong:#2f54d9; --studio-warn:#96620f;
+  --elite-shadow:0 1px 2px rgba(17,26,46,.05),0 6px 20px -12px rgba(17,26,46,.14);
+}
+:root, html[lang="ar"] { --a-sans:"IBM Plex Sans","IBM Plex Sans Arabic",system-ui,sans-serif; --a-serif:var(--a-sans); }
+
+body { line-height:1.6; }
+h1,.studio-title { font-size:clamp(1.55rem,2.4vw,2rem); line-height:1.3; font-weight:600; letter-spacing:-.015em; }
+h2 { font-size:1.2rem; } h3 { font-size:1.02rem; }
+html[lang="ar"] :is(h1,h2,h3,.studio-title) { letter-spacing:0; font-weight:600; }
+
+/* cards: larger, calmer */
+.card,.studio-card,.link-card,.tc,.table-wrap,.studio-table-wrap { border-radius:14px; box-shadow:var(--elite-shadow); }
+.card,.studio-card,.tc { padding:clamp(1.1rem,2vw,1.6rem); }
+.link-card:hover { background:var(--a-surface); border-color:var(--a-accent); }
+.stat b { font-size:2rem; font-variant-numeric:tabular-nums; letter-spacing:-.02em; }
+.stat span,.eyebrow,.studio-eyebrow { text-transform:none; letter-spacing:0; font-size:.85rem; font-weight:500; }
+.eyebrow,.studio-eyebrow,html[data-theme="light"] :is(.eyebrow,.studio-eyebrow) { color:var(--a-faint); }
+
+/* controls */
+.btn,.studio-btn { border-radius:10px; min-block-size:42px; }
+.btn-sm { min-block-size:34px; border-radius:8px; }
+.btn-primary:hover,.studio-btn-primary:hover,
+html[data-theme="light"] :is(.btn-primary,.studio-btn-primary):hover { background:var(--a-accent); border-color:var(--a-accent); color:var(--a-accent-ink); filter:brightness(1.1); }
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),textarea,select,
+.qvs-icon,.qvs-top select.qvs-lang,.select-sm { border-radius:10px; }
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):hover,textarea:hover,select:hover { border-color:var(--a-faint); }
+:focus-visible { outline-color:var(--a-accent); }
+::selection { background:var(--a-accent); color:var(--a-accent-ink); }
+
+/* tables */
+th,.studio-table th { text-transform:none; letter-spacing:0; font-size:.8rem; font-weight:600; }
+td,th,.studio-table td,.studio-table th { padding-block:.8rem; }
+td { font-variant-numeric:tabular-nums; }
+tbody tr:hover td { background:var(--a-surface2); }
+
+/* sidebar: deep ink in both themes */
+.qvs-side { --a-text:#f1f4fb; --a-soft:#b3bdd3; --a-faint:#8593b0; --a-accent-text:#a9beff; color:var(--a-text); border-color:transparent; }
+html[data-theme="dark"] .qvs-side { border-color:var(--a-line); }
+.qvs-side nav a,.qvs-side nav a:link { color:var(--a-soft); border-radius:10px; padding:.6rem .8rem; }
+.qvs-side nav a:hover { background:rgba(255,255,255,.06); color:#fff; }
+.qvs-side nav a[aria-current="page"] { background:rgba(133,163,255,.18); color:#fff; font-weight:600; }
+.qvs-side nav a[aria-current="page"]::before { background:#85a3ff; }
+.qvs-side .qvs-brand,.qvs-side .qvs-brand b { color:#fff; }
+.qvs-side .qvs-brand small,html[data-theme="light"] .qvs-side .qvs-brand small { color:#a9beff; }
+.qvs-group { text-transform:none; letter-spacing:0; font-size:.75rem; font-weight:500; }
+.studio-logo .sub { text-transform:none; letter-spacing:0; font-size:.75rem; }
+
+/* ===== Layout ===== */
+/* floating sidebar + header */
+@media (min-width:961px){
+  body.qvs:not(.qvs-nonav):not(.qvs-collapsed){padding-inline-start:calc(var(--qvs-w) + 12px)}
+  body.qvs:not(.qvs-collapsed) .qvs-side{inset-block:12px;inset-inline-start:12px;border-radius:18px}
+  .qvs-top{border-block-end:0}
+}
+.studio-shell.wide{max-width:1240px;padding-block:28px 64px}
+
+/* workspace home */
+.page-head{background:var(--a-surface);border:1px solid var(--a-line);border-radius:18px;padding:clamp(1.25rem,3vw,2rem);border-inline-start:4px solid var(--a-accent);margin-block-end:20px}
+.page-head :is(h1,p){margin-block:0 .35rem}
+@media (min-width:900px){ .grid-2:has(#ann){grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);align-items:start} }
+.card.stat{display:flex;flex-direction:column-reverse;justify-content:flex-end;gap:.35rem}
+.link-card--primary,.link-card--primary:hover{background:#17233f;border-color:#31477d}
+.link-card--primary :is(h3,p){color:#fff}
+.link-card--primary h3{font-size:1.4rem}
+
+/* task lists as full-width rows */
+.tc-grid{grid-template-columns:1fr;gap:12px}
+.tc{background:var(--a-surface);border-color:var(--a-line);border-inline-start:4px solid var(--a-accent)}
+.tc::before{display:none}
+.tc:hover{transform:none}
+.tc.is-full{border-inline-start-color:var(--a-line-hi)}
+
+/* segmented tabs */
+.studio-tabs{display:inline-flex;flex-wrap:wrap;max-width:100%;border:1px solid var(--a-line);border-radius:12px;background:var(--a-surface2)}
+.studio-tab{border:0;border-radius:9px;padding:.55rem 1.25rem}
+.studio-tab.active{background:var(--a-surface);color:var(--a-text);box-shadow:var(--elite-shadow)}
+
+/* leader dashboard: overview strip, then full-width sections */
+@media (min-width:900px){
+  main:has(#task-boxes){display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px;align-content:start}
+  main:has(#task-boxes)>*{grid-column:1/-1;margin:0;min-width:0}
+  main:has(#task-boxes)>.studio-card:has(#leader-code){grid-column:span 6}
+  main:has(#task-boxes)>.studio-card:has(#stat-open){grid-column:span 3}
+  main:has(#task-boxes)>#earnings-wrap{grid-column:span 3;align-self:stretch;display:grid;place-content:center;border:1px solid var(--a-line);border-radius:14px;background:var(--a-surface)}
+  main:has(#task-boxes)>#share-links{order:1}
+  main:has(#task-boxes)>:is(#task-boxes,.studio-card:has(#team-wrap),.studio-card:has(#feedback-wrap),.studio-card:has(#tasks-wrap)){order:2}
+}
+
+/* recording: wide stage with a setup rail */
+.rec-sentence{font-size:clamp(1.5rem,3vw,2.25rem);line-height:1.9;text-align:center;padding:2.5rem 1rem;min-height:220px;display:grid;place-content:center}
+.rec-controls-row,.rec-nav-row{justify-content:center;gap:12px}
+@media (min-width:1100px){
+  main.studio-shell:has(#recorder-box:not(.hidden)){max-width:1180px;padding-block-start:28px}
+  #recorder-box{display:flow-root}
+  #recorder-box>:is(#instructions-card,#setup-card){float:inline-end;clear:inline-end;width:330px;margin-block:0 16px}
+  #recorder-box>:is(#progress-track,#sentence-card,#submit-card){margin-inline-end:350px}
+}
+
+/* nav icons */
+.qvs-side nav a{display:flex;align-items:center;gap:.7rem}
+.qvs-side nav a svg{flex:none;opacity:.85}
+/* recording: numbered steps */
+#recorder-box :is(#setup-card,#sentence-card,#submit-card)::before{display:block;content:"Step 1: check your mic";font-weight:700;color:var(--a-accent-text);margin-block-end:.75rem;position:static;background:none;block-size:auto;inline-size:auto}
+#recorder-box #sentence-card::before{content:"Step 2: record each sentence"}
+#recorder-box #submit-card::before{content:"Step 3: send your recordings"}
+html[lang="ar"] #recorder-box #setup-card::before{content:"الخطوة ١: جرّب المايك"}
+html[lang="ar"] #recorder-box #sentence-card::before{content:"الخطوة ٢: سجّل كل جملة"}
+html[lang="ar"] #recorder-box #submit-card::before{content:"الخطوة ٣: ابعت التسجيلات"}
+/* loading and empty states */
+:is(#tasks-wrap,#team-wrap,#feedback-wrap,#task-boxes,#sessions-wrap)>.studio-hint:only-child,.studio-empty{border:1px dashed var(--a-line-hi);border-radius:12px;padding:2rem 1rem;text-align:center;color:var(--a-faint)}
+/* recording controls */
+.rec-main-btn{inline-size:92px;block-size:92px;margin-inline:auto}
+#playback-controls .studio-btn,.rec-nav-row .studio-btn{min-block-size:46px;padding-inline:1.25rem}
+#sample-number{font-size:1rem;font-variant-numeric:tabular-nums}
+.rec-keys,.rec-privacy{font-size:.82rem;color:var(--a-faint);text-align:center;margin-block:1rem 0}
+@media (hover:none){.rec-keys{display:none}}
