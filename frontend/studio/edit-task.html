@@ -1,0 +1,911 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex,nofollow">
+<title>تعديل التاسك — Studio</title>
+<meta name="description" content="سجّل جملك الصوتية وسلّمها بسهولة · Record and submit voice tasks">
+<meta name="theme-color" content="#EAF0FF">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Questverse Studio">
+<meta property="og:locale" content="ar_AR">
+<meta property="og:title" content="تعديل التاسك — Studio">
+<meta property="og:description" content="سجّل جملك الصوتية وسلّمها بسهولة · Record and submit voice tasks">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="تعديل التاسك — Studio">
+<meta name="twitter:description" content="سجّل جملك الصوتية وسلّمها بسهولة · Record and submit voice tasks">
+<link rel="stylesheet" href="css/studio.css">
+<link rel="stylesheet" href="../workspace/css/shell.css">
+<link rel="stylesheet" href="css/studio-redesign.css">
+  <link rel="stylesheet" href="../workspace/css/qv-pro.css"><link rel="stylesheet" href="../workspace/css/qv-elite.css">
+<script src="../workspace/js/shell.js"></script>
+<script src="../workspace/js/config.js"></script>
+<script src="js/config.js"></script>
+<script src="js/studio-session.js"></script>
+<script src="js/studio-i18n-load.js"></script>
+</head>
+<body class="studio">
+
+<header class="studio-header">
+  <a href="dashboard-head-leader.html" style="text-decoration:none; color:inherit;"><div class="studio-logo"><img class="studio-logo-mark" src="assets/favicon.svg" alt="" width="26" height="26"> <span>Questverse</span> <span class="sub">Studio</span></div></a>
+  <nav>
+    <a href="dashboard-head-leader.html">← رجوع للوحة التحكم</a>
+    <a href="#" id="logout-link" class="studio-btn studio-btn-secondary" style="padding:8px 16px;">خروج</a>
+  </nav>
+</header>
+
+<main class="studio-shell">
+
+  <div class="studio-card" id="loading-card"><p class="studio-hint mb-0" id="loading-text">جاري التحميل...</p></div>
+
+  <div id="edit-root" class="hidden">
+
+    <!-- 1) basics -->
+    <div class="studio-card">
+      <div class="studio-eyebrow">تعديل التاسك</div>
+      <h1 class="studio-title" id="task-title-h">—</h1>
+      <p class="studio-hint">تُطبَّق هذه التعديلات فورًا، حتى على مهمة منشورة يجري التسجيل فيها.</p>
+      <div id="system-line" style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:6px;"></div>
+
+      <h3 style="margin-top:18px;">الأساسيات</h3>
+      <div class="studio-field">
+        <label for="e-title">اسم التاسك</label>
+        <input type="text" id="e-title">
+      </div>
+      <div class="studio-field">
+        <label for="e-instructions">تعليمات للعضو (اختياري)</label>
+        <textarea id="e-instructions" rows="4" placeholder="مثال: اقعد في مكان هادي، وماتسجّلش من مايك خارجي."></textarea>
+        <p class="studio-hint">تظهر للعضو قبل أول جملة، ويبدأ بعد الضغط على "فهمت".</p>
+      </div>
+    <div class="studio-field">
+      <label for="e-commission">عمولة قائد الفريق لكل تسجيل مقبول ($)</label>
+      <input type="text" id="e-commission" inputmode="decimal" autocomplete="off" dir="ltr" style="max-width:220px;">
+      <p class="studio-hint">اختياري. اتركها فارغة إن لم توجد عمولة. لا تظهر للأعضاء.</p>
+      <div id="e-leader-commissions"></div>
+    </div>
+
+      <div class="studio-field">
+        <label class="fb-check"><input type="checkbox" id="e-has-price"> إضافة سعر للتاسك (بالدولار)</label>
+        <div id="e-price-box" class="hidden" style="margin-top:8px;">
+          <label for="e-price">سعر التاسك بالدولار ($)</label>
+          <input type="text" id="e-price" inputmode="decimal" autocomplete="off" dir="ltr" placeholder="مثال: 5 أو 12.50" style="max-width:220px;">
+          <p class="studio-hint" style="margin-top:6px;">السعر اختياري. لو أضفته بيظهر على التاسك عند الأعضاء وفي تاسكاتهم المتسلّمة. تقدر تغيّره أو تشيله بعد كده من تعديل التاسك.</p>
+        </div>
+      </div>
+
+      <div class="studio-field" id="e-deadline-mount"></div>
+
+      <div class="studio-field">
+        <label class="fb-check"><input type="checkbox" id="e-skip-qa"> من غير مراجعة الجودة (التسليمات تروح لمدير البرنامج على طول)</label>
+        <p class="studio-hint" style="margin-top:6px;">لو علّمت عليه، أي تسليم جديد بيتقبل لوحده ويظهر في صفحة التسليم عندك على طول، ومش بيظهر عند حسابات مراجعي الجودة. التسليمات اللي اتقبلت قبل كده بتفضل زي ما هي. لو شلت العلامة، التسليمات الجديدة بس هترجع تعدّي على مراجع الجودة. مينفعش تفعّله وفيه تسليمات لسه مستنية مراجعة الجودة.</p>
+      </div>
+
+      <div class="studio-field">
+        <label for="e-idle">مهلة الجلسة الساكتة</label>
+        <select id="e-idle"></select>
+        <p class="studio-hint" style="margin-top:6px;">إذا لم يرفع العضو تسجيلًا خلال المدة تُسحب الجلسة ويُتاح الاسم. التغيير بيسري على الجلسات الشغالة كمان.</p>
+      </div>
+      <div class="studio-grid cols-2">
+        <div class="studio-field">
+          <label for="e-rework">مهلة إعادة التسجيل</label>
+          <select id="e-rework">
+            <option value="12">12 ساعة</option>
+            <option value="24">24 ساعة</option>
+          </select>
+        </div>
+        <div class="studio-field">
+          <label>السامبلات الصوتية</label>
+          <label class="fb-check"><input type="checkbox" id="e-ref-audio"> الجمل ليها سامبل صوتي مرجعي</label>
+        </div>
+      </div>
+      <div class="studio-grid cols-2">
+        <div class="studio-field">
+          <label for="e-difficulty">مستوى الصعوبة</label>
+          <select id="e-difficulty">
+            <option value="easy">سهل</option>
+            <option value="medium">متوسط</option>
+            <option value="hard">صعب</option>
+          </select>
+        </div>
+        <div class="studio-field">
+          <label for="e-sample-rate">معدل العينة (Sample Rate)</label>
+          <select id="e-sample-rate">
+            <option value="16000">16,000 Hz</option>
+            <option value="22050">22,050 Hz</option>
+            <option value="44100">44,100 Hz</option>
+            <option value="48000">48,000 Hz</option>
+          </select>
+        </div>
+      </div>
+      <div class="studio-grid cols-2">
+        <div class="studio-field">
+          <label for="e-bit-depth">عمق البت (Bit Depth)</label>
+          <select id="e-bit-depth"><option value="16">16 bit</option><option value="24">24 bit</option></select>
+        </div>
+        <div class="studio-field">
+          <label for="e-format">الصيغة</label>
+          <select id="e-format"><option value="wav">WAV</option><option value="mp3">MP3</option></select>
+        </div>
+      </div>
+      <div class="studio-field">
+        <label for="e-channels">القناة (Channel)</label>
+        <select id="e-channels"><option value="mono">Mono</option><option value="stereo">Stereo</option></select>
+        <p class="studio-hint">يؤثر تغيير إعدادات الصوت على التسجيلات الجديدة فقط.</p>
+      </div>
+      <p class="studio-error" id="basic-error"></p>
+      <p class="studio-success" id="basic-success"></p>
+      <button type="button" class="studio-btn studio-btn-primary" id="basic-save">حفظ الأساسيات</button>
+
+      <!-- v10: task password. Saved on its own (never together with the basics), and never shown back: only replaced or removed -->
+      <div class="studio-card" id="lock-card" style="background:var(--studio-surface-2); padding:14px; margin-top:20px;">
+        <h3 style="margin:0 0 6px;">كلمة سر التاسك</h3>
+        <p class="studio-hint" id="lock-state" style="margin:0 0 12px;"></p>
+        <div class="studio-field" style="margin-bottom:10px;">
+          <label for="e-password">كلمة السر الجديدة</label>
+          <div style="display:flex; gap:8px;">
+            <input type="text" id="e-password" autocomplete="off" dir="ltr" placeholder="4 حروف أو أرقام على الأقل" style="flex:1;">
+            <button type="button" class="studio-btn studio-btn-secondary" id="e-password-gen">توليد</button>
+          </div>
+          <p class="studio-hint" style="margin-top:6px;">بعد تغيير كلمة المرور تُطلب الجديدة من غير المسجلين، ويتابع من بدأ.</p>
+        </div>
+        <p class="studio-error" id="lock-error"></p>
+        <p class="studio-success" id="lock-success"></p>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="button" class="studio-btn studio-btn-primary" id="lock-save">حفظ كلمة السر</button>
+          <button type="button" class="studio-btn studio-btn-secondary hidden" id="lock-remove" style="color:var(--studio-danger); border-color:currentColor;">إلغاء الحماية</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 1b) system modes -->
+    <div class="studio-card" id="modes-card">
+      <h3 style="margin-top:0;">نظام التاسك</h3>
+      <p class="studio-hint" style="margin-top:0;" id="modes-note">تغيير النظام بيمسح الجمل أو السكريبتات اللي اترفعت قبل كده، وبيرجّع التاسك مسودة لحد ما ترفعهم من جديد. وده مش متاح بعد ما أي حد يبدأ تسجيل.</p>
+      <div class="studio-grid cols-2">
+        <div class="studio-field" style="margin:0;">
+          <label for="m-script-mode">السكريبت</label>
+          <select id="m-script-mode">
+            <option value="shared">سكريبت واحد لكل الأعضاء</option>
+            <option value="per_person">سكريبت مختلف لكل عضو</option>
+          </select>
+        </div>
+        <div class="studio-field" style="margin:0;">
+          <label for="m-identity-mode">هوية العضو</label>
+          <select id="m-identity-mode">
+            <option value="names">أسامي مستعارة (ملف واحد)</option>
+            <option value="codes">أكواد (قايمة للولاد وقايمة للبنات)</option>
+            <option value="real">الأسامي الحقيقية للأعضاء (من حسابهم)</option>
+          </select>
+        </div>
+      </div>
+      <label class="fb-check" style="margin-top:12px;"><input type="checkbox" id="m-direct"> نشر مباشر من غير قائد فريق</label>
+      <p class="studio-error" id="modes-error"></p>
+      <p class="studio-success" id="modes-success"></p>
+      <button type="button" class="studio-btn studio-btn-secondary" id="modes-save">حفظ النظام</button>
+    </div>
+
+    <!-- 2) quotas -->
+    <div class="studio-card">
+      <h3 style="margin-top:0;">العدد المطلوب</h3>
+      <p class="studio-hint" style="margin-top:0;">يمكنك تعديل العدد دون النزول عن عدد المسجلين. الأصفار تعني عدم طلب أحد.</p>
+      <label class="fb-check" style="margin-bottom:10px;"><input type="checkbox" id="q-brackets"> تفعيل الفئات العمرية (أطفال / بالغين / كبار السن) وتحديد عدد لكل فئة</label>
+      <div id="quota-inputs"></div>
+      <p class="studio-error" id="quota-error"></p>
+      <p class="studio-success" id="quota-success"></p>
+      <button type="button" class="studio-btn studio-btn-primary" id="quota-save">حفظ الأعداد</button>
+    </div>
+
+    <!-- 3) leaders -->
+    <div class="studio-card" id="leaders-card">
+      <h3 style="margin-top:0;">قادة الفرق</h3>
+      <div id="leaders-list"></div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:12px;">
+        <select id="add-leader-select" style="flex:1; min-width:180px;"></select>
+        <button type="button" class="studio-btn studio-btn-secondary" id="add-leader-btn">إضافة قائد الفريق</button>
+      </div>
+      <p class="studio-error" id="leader-error"></p>
+      <p class="studio-success" id="leader-success"></p>
+    </div>
+
+    <!-- 3·) quota per leader -->
+    <div class="studio-card" id="leader-quota-card">
+      <h3 style="margin-top:0;">حصة كل قائد فريق</h3>
+      <p class="studio-hint" style="margin-top:0;">كام ولد وكام بنت (وكل فئة عمرية لو مفعّلة) كل قائد فريق يقدر يجيبهم. لما قائد فريق يوصل لعدده، الأعضاء اللي بيدخلوا بكوده بيشوفوا "تم الاكتفاء". تقدر تزوّد أو تقلّل في أي وقت، بس مينفعش تنزّل عن عدد الناس المسجّلين فعلاً مع قائد الفريق ده. الصفر معناه إن النوع ده مش مطلوب منه. العدد الإجمالي للتاسك بيتحسب لوحده من مجموع قادة الفرق.</p>
+      <div id="lq-inputs"></div>
+      <p class="studio-error" id="lq-error"></p>
+      <p class="studio-success" id="lq-success"></p>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button type="button" class="studio-btn studio-btn-primary" id="lq-save">حفظ حصص قادة الفرق</button>
+        <button type="button" class="studio-btn studio-btn-secondary hidden" id="lq-clear">إلغاء حصص قادة الفرق</button>
+      </div>
+    </div>
+
+    <!-- 3a) shared sentences file -->
+    <div class="studio-card hidden" id="shared-script-card">
+      <h3 style="margin-top:0;">ملف الجمل</h3>
+      <p class="studio-hint" style="margin-top:0;" id="shared-script-summary"></p>
+      <div class="studio-field">
+        <label for="shared-script-file">استبدال ملف الجمل (.txt — جملة في كل سطر)</label>
+        <input type="file" id="shared-script-file" accept=".txt">
+        <p class="studio-hint">يحذف الاستبدال الجمل السابقة وعيناتها، ويُقفل عند بدء التسجيل.</p>
+      </div>
+      <p class="studio-error" id="shared-script-error"></p>
+      <p class="studio-success" id="shared-script-success"></p>
+      <button type="button" class="studio-btn studio-btn-secondary" id="shared-script-btn">رفع ملف الجمل</button>
+    </div>
+
+    <!-- 3a2) fake names -->
+    <div class="studio-card hidden" id="names-card">
+      <h3 style="margin-top:0;">الأسامي المستعارة</h3>
+      <p class="studio-hint" style="margin-top:0;" id="names-summary"></p>
+      <div class="studio-field">
+        <label for="names-file">استبدال قايمة الأسامي (.txt — اسم في كل سطر)</label>
+        <input type="file" id="names-file" accept=".txt">
+        <p class="studio-hint">يبقى الاسم المحجوز لصاحبه حتى لو غاب عن القائمة الجديدة.</p>
+      </div>
+      <p class="studio-error" id="names-error"></p>
+      <p class="studio-success" id="names-success"></p>
+      <button type="button" class="studio-btn studio-btn-secondary" id="names-btn">رفع الأسامي</button>
+    </div>
+
+    <!-- 3b) per-person scripts -->
+    <div class="studio-card hidden" id="scripts-card">
+      <h3 style="margin-top:0;">السكريبتات</h3>
+      <p class="studio-hint" style="margin-top:0;">لكل عضو نص واحد. يمكنك إضافة نصوص، دون حذف المحجوز أو تغييره.</p>
+      <p class="studio-hint" id="scripts-summary"></p>
+      <div id="scripts-assign-bar" style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:8px;">
+        <label class="fb-check" style="margin:0;"><input type="checkbox" id="scripts-pick-all"> تحديد كل المتاح</label>
+        <span class="studio-hint" style="margin:0;" id="scripts-picked"><span dir="ltr">0</span> <span>سكريبت متحدد</span></span>
+        <button type="button" class="studio-btn studio-btn-secondary" style="padding:4px 10px; font-size:0.8rem;" data-assign="male">للولاد</button>
+        <button type="button" class="studio-btn studio-btn-secondary" style="padding:4px 10px; font-size:0.8rem;" data-assign="female">للبنات</button>
+        <button type="button" class="studio-btn studio-btn-secondary" style="padding:4px 10px; font-size:0.8rem;" data-assign="any">لأي حد</button>
+      </div>
+      <div id="scripts-list" style="max-height:260px; overflow-y:auto; margin-bottom:12px;"></div>
+      <div class="studio-field">
+        <label for="add-scripts-for">السكريبتات الجديدة لمين؟</label>
+        <select id="add-scripts-for">
+          <option value="any" selected>أي عضو (ولاد وبنات)</option>
+          <option value="male">الولاد بس</option>
+          <option value="female">البنات بس</option>
+        </select>
+      </div>
+      <div class="studio-field">
+        <label for="add-scripts-files">إضافة سكريبتات (.txt — كل ملف سكريبت)</label>
+        <input type="file" id="add-scripts-files" accept=".txt" multiple>
+      </div>
+      <p class="studio-error" id="scripts-error"></p>
+      <p class="studio-success" id="scripts-success"></p>
+      <button type="button" class="studio-btn studio-btn-secondary" id="add-scripts-btn">رفع السكريبتات</button>
+    </div>
+
+    <!-- 3c) codes -->
+    <div class="studio-card hidden" id="codes-card">
+      <h3 style="margin-top:0;">الأكواد</h3>
+      <p class="studio-hint" style="margin-top:0;">يبقى الرمز المحجوز لصاحبه، وتُضاف الرموز الجديدة دون تكرار.</p>
+      <p class="studio-hint" id="codes-summary"></p>
+      <div class="studio-grid cols-2">
+        <div class="studio-field">
+          <label for="add-codes-male">إضافة أكواد الولاد (.txt)</label>
+          <input type="file" id="add-codes-male" accept=".txt">
+        </div>
+        <div class="studio-field">
+          <label for="add-codes-female">إضافة أكواد البنات (.txt)</label>
+          <input type="file" id="add-codes-female" accept=".txt">
+        </div>
+      </div>
+      <div id="codes-split-card" class="hidden">
+        <p class="studio-hint" style="margin:6px 0;">أو ارفع الأكواد مقسّمة حسب الفئة العمرية (الفئات العمرية مفعّلة للتاسك ده):</p>
+        <div class="studio-grid cols-3">
+          <div class="studio-field"><label for="add-codes-male_child">ولاد — أطفال (.txt)</label><input type="file" id="add-codes-male_child" accept=".txt"></div>
+          <div class="studio-field"><label for="add-codes-male_adult">ولاد — بالغين (.txt)</label><input type="file" id="add-codes-male_adult" accept=".txt"></div>
+          <div class="studio-field"><label for="add-codes-male_elderly">ولاد — كبار سن (.txt)</label><input type="file" id="add-codes-male_elderly" accept=".txt"></div>
+          <div class="studio-field"><label for="add-codes-female_child">بنات — أطفال (.txt)</label><input type="file" id="add-codes-female_child" accept=".txt"></div>
+          <div class="studio-field"><label for="add-codes-female_adult">بنات — بالغين (.txt)</label><input type="file" id="add-codes-female_adult" accept=".txt"></div>
+          <div class="studio-field"><label for="add-codes-female_elderly">بنات — كبار سن (.txt)</label><input type="file" id="add-codes-female_elderly" accept=".txt"></div>
+        </div>
+      </div>
+      <label class="fb-check" style="margin-top:8px;"><input type="checkbox" id="add-codes-replace"> استبدال القايمة الحالية بالقايمة الجديدة (بدل الإضافة عليها) — لازم لو هتغيّر الشكل من قايمة واحدة لقوايم بالفئات أو العكس</label>
+      <p class="studio-error" id="codes-error"></p>
+      <p class="studio-success" id="codes-success"></p>
+      <button type="button" class="studio-btn studio-btn-secondary" id="add-codes-btn">رفع الأكواد</button>
+    </div>
+
+    <!-- 4) samples -->
+    <div class="studio-card" id="samples-card">
+      <h3 style="margin-top:0;">السامبلات الصوتية</h3>
+      <p class="studio-hint hidden" id="ref-off-note">لا تُستخدم عينة مرجعية حاليًا. فعّل الخيار من "الأساسيات" أعلاه.</p>
+      <div id="samples-section">
+        <div id="bulk-audio-bar" class="studio-card" style="padding:14px; background:var(--studio-surface-2); display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;">
+          <span class="studio-hint mb-0" id="bulk-audio-count">0 جملة متحددة</span>
+          <div style="display:flex; align-items:center; gap:8px;">
+            <input type="file" accept="audio/*" id="bulk-audio-file" class="hidden">
+            <button type="button" class="studio-btn studio-btn-primary" style="padding:8px 16px; font-size:0.85rem;" id="bulk-audio-btn" disabled> رفع سامبل مشترك للمحدّد</button>
+          </div>
+        </div>
+        <p class="studio-error" id="sample-error"></p>
+        <div id="samples-list" style="margin-top:14px;"></div>
+      </div>
+    </div>
+
+    <!-- 5) publish -->
+    <div class="studio-card" id="publish-card">
+      <h3 style="margin-top:0;">نشر التاسك</h3>
+      <p class="studio-hint" style="margin-top:0;" id="publish-status"></p>
+      <p class="studio-error" id="publish-error"></p>
+      <p class="studio-success" id="publish-success"></p>
+      <button type="button" class="studio-btn studio-btn-primary studio-btn-block" id="publish-btn"> نشر التاسك للأعضاء</button>
+      <a href="dashboard-head-leader.html" class="studio-btn studio-btn-secondary studio-btn-block" style="margin-top:10px;">الرجوع للوحة التحكم</a>
+    </div>
+
+  </div>
+</main>
+
+<script src="js/studio-price.js"></script>
+<script defer src="js/studio-leader-commission.js"></script>
+<script src="js/studio-deadline.js"></script>
+<script src="js/studio-shared.js"></script>
+<script src="js/studio-hours.js"></script>
+<script>
+  const user = NMStudio.requireStudioRole("head_leader");
+  document.getElementById("logout-link").addEventListener("click", (e) => {
+    e.preventDefault(); NMStudio.logout(); location.href = "login.html";
+  });
+
+  const $ = (id) => document.getElementById(id);
+  const taskId = new URLSearchParams(location.search).get("id");
+  let task = null, samples = [], taskLeaders = [], allLeaders = [], scripts = [];
+  let leaderQuotas = [], leaderSlots = {};          // v4: quota per leader (empty = the task only has its total)
+  StudioHours.mount($("e-rework"));                  // 12 / 24 / 36 / 48 / 72 or any number of hours
+  StudioHours.mount($("e-idle"), { value: 8, presets: StudioHours.IDLE_PRESETS });   // 8 / 10 / 12 / 16 / 24 or any number of hours
+
+  const GENDER_AR = { male: "ولاد", female: "بنات" };
+  const BRACKET_ROWS = [["child", "أطفال"], ["adult", "بالغين"], ["elderly", "كبار السن"]];
+
+  function escapeHtml(s) { const d = document.createElement("div"); d.textContent = s == null ? "" : s; return d.innerHTML; }
+  function showMsg(id, text) { const el = $(id); el.textContent = text; el.style.display = "block"; }
+  function clearMsgs(...ids) { ids.forEach((id) => { const el = $(id); el.textContent = ""; el.style.display = "none"; }); }
+  function flashOk(id, text) { showMsg(id, text); setTimeout(() => clearMsgs(id), 3500); }
+  async function busy(btn, label, fn) {
+    const old = btn.textContent; btn.disabled = true; btn.textContent = label;
+    try { return await fn(); } finally { btn.disabled = false; btn.textContent = old; }
+  }
+
+  // ------------------------------------------------------------- load
+  async function load() {
+    if (!taskId) { $("loading-text").textContent = "لم يتم تحديد مهمة. ارجع إلى لوحة التحكم واخترها."; return; }
+    try {
+      const [detail, leaders] = await Promise.all([NMStudio.apiGetTask(taskId), NMStudio.apiGetLeaders()]);
+      task = detail.task; samples = detail.samples || []; taskLeaders = detail.leaders || []; scripts = detail.scripts || [];
+      leaderQuotas = detail.leaderQuotas || []; leaderSlots = detail.leaderSlots || {};
+      allLeaders = (leaders || []).filter((l) => l.is_active !== false);
+      $("loading-card").classList.add("hidden");
+      $("edit-root").classList.remove("hidden");
+      fillBasics(); renderQuotaInputs(); renderLeaders(); renderSamples(); renderSystem();
+    } catch (err) {
+      $("loading-text").textContent = err.message;
+    }
+  }
+
+  // ------------------------------------------------------------- 1) basics
+  function fillBasics() {
+    $("task-title-h").textContent = task.title;
+    $("e-title").value = task.title || "";
+    $("e-instructions").value = task.instructions || "";
+    StudioHours.set($("e-rework"), task.rework_hours || 12);
+    StudioHours.set($("e-idle"), task.idle_hours || 8);
+    const hasPrice = NMPrice.num(task.price_usd) !== null;
+    $("e-has-price").checked = hasPrice;
+    $("e-price").value = hasPrice ? String(Number(task.price_usd)) : "";
+    $("e-price-box").classList.toggle("hidden", !hasPrice);
+    $("e-commission").value = task.leader_commission_usd == null ? "" : String(task.leader_commission_usd);
+    $("e-ref-audio").checked = task.use_reference_audio !== false;
+    $("e-skip-qa").checked = task.skip_qa === true;
+    NMDeadline.fillForm("e", task.deadline_at || null);     // v14
+    renderLock();
+    $("q-brackets").checked = !!task.use_age_brackets;
+    const rs = task.recording_settings || {};
+    $("e-difficulty").value = task.difficulty || "medium";
+    $("e-sample-rate").value = String(rs.sampleRate || 16000);
+    $("e-bit-depth").value = String(rs.bitDepth || 16);
+    $("e-format").value = rs.format || "wav";
+    $("e-channels").value = rs.channels || "mono";
+  }
+  // ------------------------------------------------------------- 1b) task password (v10)
+  function renderLock() {
+    const on = !!task.password_protected;
+    $("lock-state").textContent = on
+      ? " هذه المهمة محمية بكلمة مرور. كلمة السر مش بتتعرض، تقدر تحط واحدة جديدة أو تلغي الحماية."
+      : "المهمة دون كلمة مرور. إذا أضفتها فستُطلب من كل من يفتح المهمة.";
+    $("lock-save").textContent = on ? "تغيير كلمة السر" : "حفظ كلمة السر";
+    $("lock-remove").classList.toggle("hidden", !on);
+  }
+  // v14: the deadline form (the same one as the publish page)
+  NMDeadline.mountForm("e-deadline-mount", "e");
+  // v12: the price box opens with its checkbox
+  $("e-has-price").addEventListener("change", (e) => {
+    $("e-price-box").classList.toggle("hidden", !e.target.checked);
+    if (e.target.checked) $("e-price").focus();
+  });
+  $("e-password-gen").addEventListener("click", () => {
+    const abc = "abcdefghjkmnpqrstuvwxyz23456789", pick = new Uint32Array(8);
+    (window.crypto || window.msCrypto).getRandomValues(pick);
+    $("e-password").value = Array.from(pick, (n) => abc[n % abc.length]).join("");
+  });
+  $("lock-save").addEventListener("click", async function () {
+    clearMsgs("lock-error", "lock-success");
+    const pw = $("e-password").value.trim();
+    if (pw.length < 4) return showMsg("lock-error", "اكتب كلمة السر الجديدة (4 حروف أو أرقام على الأقل).");
+    await busy(this, "جاري الحفظ...", async () => {
+      try {
+        task = await NMStudio.apiUpdateTask(taskId, { accessPassword: pw });
+        $("e-password").value = "";
+        renderLock();
+        flashOk("lock-success", "✓ اتحفظت كلمة السر");
+      } catch (err) { showMsg("lock-error", err.message); }
+    });
+    renderLock();      // busy() puts the old button label back, so draw the right one again
+  });
+  $("lock-remove").addEventListener("click", async function () {
+    clearMsgs("lock-error", "lock-success");
+    if (!confirm("هل تريد إلغاء كلمة المرور؟ ستصبح المهمة متاحة للجميع.")) return;
+    await busy(this, "جاري الحفظ...", async () => {
+      try {
+        task = await NMStudio.apiUpdateTask(taskId, { accessPassword: null });
+        $("e-password").value = "";
+        renderLock();
+        flashOk("lock-success", "✓ اتلغت الحماية، التاسك بقى مفتوح");
+      } catch (err) { showMsg("lock-error", err.message); }
+    });
+    renderLock();      // busy() puts the old button label back, so draw the right one again
+  });
+
+  $("basic-save").addEventListener("click", async function () {
+    clearMsgs("basic-error", "basic-success");
+    const title = $("e-title").value.trim();
+    if (!title) return showMsg("basic-error", "اكتب اسم التاسك.");
+    const reworkHours = StudioHours.get($("e-rework"));
+    if (!StudioHours.valid(reworkHours)) return showMsg("basic-error", `اكتب مهلة الإعادة بالساعات (رقم صحيح من 1 لـ ${StudioHours.MAX}).`);
+    const idleHours = StudioHours.get($("e-idle"));
+    if (!StudioHours.valid(idleHours)) return showMsg("basic-error", `اكتب مهلة الجلسة الساكتة بالساعات (رقم صحيح من 1 لـ ${StudioHours.MAX}).`);
+    const priceOn = $("e-has-price").checked;
+    const priceText = priceOn ? $("e-price").value.trim().replace(/^\$/, "").trim() : "";
+    if (priceOn && !NMPrice.valid(priceText)) return showMsg("basic-error", "اكتب سعر التاسك بالدولار (رقم أكبر من صفر، مثال: 5 أو 12.50) أو شيل علامة إضافة السعر.");
+    const commissionText = $("e-commission").value.trim().replace(/^\$/, "").trim();
+    if (commissionText && !NMPrice.valid(commissionText)) return showMsg("basic-error", "العمولة لازم تكون رقم أكبر من صفر.");
+    // v14: deadline. Unticked = no deadline. Saving without touching it sends the same moment back, which changes nothing.
+    const dl = NMDeadline.readForm("e");
+    if (dl.error) return showMsg("basic-error", dl.error);
+    await busy(this, "جاري الحفظ...", async () => {
+      try {
+        task = await NMStudio.apiUpdateTask(taskId, {
+          title, instructions: $("e-instructions").value,
+          price: priceOn ? priceText : null,
+          commission: commissionText || null,
+          deadlineAt: dl.on ? dl.iso : null,
+          skipQa: $("e-skip-qa").checked,
+          reworkHours, idleHours, useReferenceAudio: $("e-ref-audio").checked,
+          difficulty: $("e-difficulty").value, sampleRate: Number($("e-sample-rate").value), bitDepth: Number($("e-bit-depth").value),
+          format: $("e-format").value, channels: $("e-channels").value,
+        });
+        $("task-title-h").textContent = task.title;
+        NMDeadline.fillForm("e", task.deadline_at || null);
+        renderSamples();
+        flashOk("basic-success", "✓ اتحفظت الأساسيات");
+      } catch (err) { showMsg("basic-error", err.message); }
+    });
+  });
+
+  // ------------------------------------------------------------- 2) quotas
+  function slotOf(gender, bracket) {
+    return (task.slots || []).find((s) => !s.synthetic && s.gender === gender && (s.ageBracket || "") === bracket) || null;
+  }
+  function renderQuotaInputs() {
+    const box = $("quota-inputs");
+    const keep = {}; box.querySelectorAll("input").forEach((i) => { keep[i.dataset.k] = i.value; });
+    const cell = (gender, bracket) => {
+      const k = `${gender}|${bracket}`, s = slotOf(gender, bracket);
+      const v = k in keep ? keep[k] : (s ? s.max : 0);
+      return `<input type="number" min="0" data-k="${k}" value="${v}" style="max-width:110px;">` +
+        (s ? `<div class="studio-hint"><span>المسجّلين حاليًا:</span> <span dir="ltr">${s.used}</span></div>` : "");
+    };
+    if ($("q-brackets").checked) {
+      box.innerHTML = `<div class="studio-table-wrap"><table class="studio-table"><thead><tr><th></th><th>ولاد</th><th>بنات</th></tr></thead><tbody>` +
+        BRACKET_ROWS.map(([b, label]) => `<tr><td>${label}</td><td>${cell("male", b)}</td><td>${cell("female", b)}</td></tr>`).join("") +
+        `</tbody></table></div>`;
+    } else {
+      box.innerHTML = `<div class="studio-grid cols-2">
+        <div class="studio-field" style="margin:0;"><label>عدد الأولاد</label>${cell("male", "")}</div>
+        <div class="studio-field" style="margin:0;"><label>عدد البنات</label>${cell("female", "")}</div></div>`;
+    }
+  }
+  $("q-brackets").addEventListener("change", renderQuotaInputs);
+  function collectQuotas() {
+    const rows = Array.from(document.querySelectorAll("#quota-inputs input")).map((i) => {
+      const [gender, ageBracket] = i.dataset.k.split("|");
+      return { gender, ageBracket, max: Number(i.value) || 0 };
+    });
+    return rows.some((r) => r.max > 0) ? rows : [];     // every box 0 -> no limit
+  }
+  $("quota-save").addEventListener("click", async function () {
+    clearMsgs("quota-error", "quota-success");
+    await busy(this, "جاري الحفظ...", async () => {
+      try {
+        task = await NMStudio.apiUpdateQuotas(taskId, { useAgeBrackets: $("q-brackets").checked, quotas: collectQuotas() });
+        $("q-brackets").checked = !!task.use_age_brackets;
+        $("quota-inputs").innerHTML = "";               // drop the typed values, show what the server kept
+        renderQuotaInputs();
+        flashOk("quota-success", "✓ اتحفظت الأعداد");
+      } catch (err) { showMsg("quota-error", err.message); }   // e.g. 409: not below the number already registered
+    });
+  });
+
+  // ------------------------------------------------------------- 3·) quota per leader (v4)
+  function renderLeaderQuotas() {
+    const card = $("leader-quota-card");
+    card.classList.toggle("hidden", !!task.direct);
+    const active = leaderQuotas.length > 0;
+    $("lq-clear").classList.toggle("hidden", !active);
+    // with a quota per leader the task total is the sum of theirs: the single total can't be edited on its own any more
+    $("quota-save").disabled = active;
+    const box = $("lq-inputs");
+    const keep = {}; box.querySelectorAll("input").forEach((i) => { keep[i.closest("[data-leader]").dataset.leader + "#" + i.dataset.k] = i.value; });
+    if (!taskLeaders.length) { box.innerHTML = `<p class="studio-hint mb-0">ضيف قائد فريق للتاسك الأول وبعدين حدد حصته.</p>`; return; }
+    const brackets = !!task.use_age_brackets;
+    const rowOf = (lid, g, b) => leaderQuotas.find((r) => r.leaderId === lid && r.gender === g && (r.ageBracket || "") === b) || null;
+    const usedOf = (lid, g, b) => { const sl = leaderSlots[lid]; const s = sl && sl.slots.find((x) => x.gender === g && (x.ageBracket || "") === b); return s ? s.used : 0; };
+    const cell = (lid, g, b) => {
+      const k = `${g}|${b}`, r = rowOf(lid, g, b);
+      const v = (lid + "#" + k) in keep ? keep[lid + "#" + k] : (r ? r.max : 0);
+      return `<input type="number" min="0" data-k="${k}" value="${v}" style="max-width:110px;">` +
+        (active ? `<div class="studio-hint"><span>المسجّلين حاليًا:</span> <span dir="ltr">${usedOf(lid, g, b)}</span></div>` : "");
+    };
+    box.innerHTML = taskLeaders.map((l) => {
+      const head = `<div style="display:flex; align-items:center; gap:8px; margin-bottom:8px;"><span class="studio-code" style="font-size:0.8rem;">${escapeHtml(l.leader_code)}</span><strong>${escapeHtml(l.name)}</strong></div>`;
+      const body = brackets
+        ? `<div class="studio-table-wrap"><table class="studio-table"><thead><tr><th></th><th>ولاد</th><th>بنات</th></tr></thead><tbody>` +
+          BRACKET_ROWS.map(([b, label]) => `<tr><td>${label}</td><td>${cell(l.id, "male", b)}</td><td>${cell(l.id, "female", b)}</td></tr>`).join("") + `</tbody></table></div>`
+        : `<div class="studio-grid cols-2"><div class="studio-field" style="margin:0;"><label>عدد الأولاد</label>${cell(l.id, "male", "")}</div>
+           <div class="studio-field" style="margin:0;"><label>عدد البنات</label>${cell(l.id, "female", "")}</div></div>`;
+      return `<div data-leader="${l.id}" style="padding:10px 0; border-bottom:1px solid var(--studio-border);">${head}${body}</div>`;
+    }).join("");
+  }
+  function collectLeaderQuotas() {
+    return Array.from(document.querySelectorAll("#lq-inputs [data-leader]")).map((block) => ({
+      leaderId: block.dataset.leader,
+      quotas: Array.from(block.querySelectorAll("input")).map((i) => {
+        const [gender, ageBracket] = i.dataset.k.split("|");
+        return { gender, ageBracket, max: Number(i.value) || 0 };
+      }),
+    }));
+  }
+  async function saveLeaderQuotas(list, btn, okText) {
+    clearMsgs("lq-error", "lq-success");
+    await busy(btn, "جاري الحفظ...", async () => {
+      try {
+        await NMStudio.apiUpdateLeaderQuotas(taskId, { useAgeBrackets: !!task.use_age_brackets, leaderQuotas: list });
+        const d = await NMStudio.apiGetTask(taskId);                       // fresh totals + the people already under each leader
+        task = d.task; leaderQuotas = d.leaderQuotas || []; leaderSlots = d.leaderSlots || {};
+        $("quota-inputs").innerHTML = ""; renderQuotaInputs();
+        $("lq-inputs").innerHTML = ""; renderLeaderQuotas();
+        flashOk("lq-success", okText);
+      } catch (err) { showMsg("lq-error", err.message); }                  // e.g. 409: not below the number already registered
+    });
+    renderLeaderQuotas();                                                  // busy() re-enabled the buttons; the render decides what stays off
+  }
+  $("lq-save").addEventListener("click", function () {
+    const list = collectLeaderQuotas();
+    if (!list.some((l) => l.quotas.some((q) => q.max > 0))) return showMsg("lq-error", "اكتب عدد أكبر من صفر لقائد الفريق واحد على الأقل (أو دوس \"إلغاء حصص قادة الفرق\").");
+    saveLeaderQuotas(list, this, "✓ اتحفظت حصص قادة الفرق");
+  });
+  $("lq-clear").addEventListener("click", function () {
+    if (!confirm("ستُلغى حصص قادة الفرق ويبقى العدد الإجمالي فقط. هل تريد المتابعة؟")) return;
+    saveLeaderQuotas([], this, "✓ اتلغت حصص قادة الفرق");
+  });
+
+  // ------------------------------------------------------------- 3) leaders
+  function renderLeaders() {
+    $("leaders-list").innerHTML = taskLeaders.length
+      ? taskLeaders.map((l) => `<div style="display:flex; align-items:center; gap:10px; padding:8px 4px; border-bottom:1px solid var(--studio-border);">
+          <span class="studio-code" style="font-size:0.8rem;">${escapeHtml(l.leader_code)}</span><span style="flex:1;">${escapeHtml(l.name)}</span>
+          <button type="button" class="studio-btn studio-btn-secondary" style="padding:4px 10px; font-size:0.75rem;" data-rm-leader="${l.id}">شيل</button></div>`).join("")
+      : `<p class="studio-error" style="display:block;">المهمة بلا قائد فريق حتى الآن.</p>`;
+    const have = new Set(taskLeaders.map((l) => l.id));
+    const rest = allLeaders.filter((l) => !have.has(l.id));
+    $("add-leader-select").innerHTML = rest.map((l) => `<option value="${l.id}">${escapeHtml(l.leader_code)} — ${escapeHtml(l.name)}</option>`).join("");
+    $("add-leader-select").disabled = $("add-leader-btn").disabled = !rest.length;
+    renderLeaderQuotas();
+  }
+  $("add-leader-btn").addEventListener("click", async function () {
+    clearMsgs("leader-error", "leader-success");
+    const id = $("add-leader-select").value; if (!id) return;
+    await busy(this, "جاري الإضافة...", async () => {
+      try {
+        taskLeaders = (await NMStudio.apiAddTaskLeader(taskId, id)).leaders;
+        flashOk("leader-success", "✓ اتضاف قائد الفريق");
+      } catch (err) { showMsg("leader-error", err.message); }
+    });
+    renderLeaders();                       // after busy(): it re-enables the button, render decides if it stays off
+  });
+
+  // ------------------------------------------------------------- 4) samples
+  function refAudioUrl(id) { return `${window.STUDIO_CONFIG.apiBase}/api/studio/talent/samples/${encodeURIComponent(id)}/reference-audio?v=${Date.now()}`; }
+  function renderSamples() {
+    const on = task.use_reference_audio !== false;
+    $("samples-section").classList.toggle("hidden", !on);
+    $("ref-off-note").classList.toggle("hidden", on);
+    $("samples-list").innerHTML = samples.map((s, i) => `
+      <div class="studio-card" style="padding:14px; margin-bottom:10px;">
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;">
+          <label style="display:flex; align-items:center; gap:10px; cursor:pointer;">
+            <input type="checkbox" class="sample-select-checkbox" value="${s.id}" style="width:17px; height:17px; accent-color:var(--studio-accent);">
+            <span><strong>#${i + 1}</strong> — ${escapeHtml(s.sentence_name)}</span>
+          </label>
+          <div style="display:flex; align-items:center; gap:8px;">
+            ${s.audio_url ? `<span class="studio-pill status-approved">✓ اترفع</span>` : ""}
+            <input type="file" accept="audio/*" class="hidden" data-up="${s.id}">
+            <button type="button" class="studio-btn studio-btn-secondary" style="padding:6px 12px; font-size:0.8rem;" data-edit-text="${s.id}">✏️ نص الجملة</button>
+            <button type="button" class="studio-btn studio-btn-secondary" style="padding:6px 12px; font-size:0.8rem;" data-pick="${s.id}"> ${s.audio_url ? "استبدال" : "إضافة سامبل"}</button>
+          </div>
+        </div>
+        ${s.audio_url ? `<audio controls preload="none" style="width:100%; margin-top:10px;" src="${refAudioUrl(s.id)}"></audio>` : ""}
+      </div>`).join("");
+    updateBulkCount();
+  }
+  function updateBulkCount() {
+    const n = document.querySelectorAll(".sample-select-checkbox:checked").length;
+    $("bulk-audio-count").textContent = `${n} جملة متحددة`;
+    $("bulk-audio-btn").disabled = n === 0;
+  }
+  async function refreshSamples() { samples = (await NMStudio.apiGetTask(taskId)).samples || []; renderSamples(); }
+
+  $("samples-list").addEventListener("change", async (e) => {
+    const t = e.target;
+    if (t.classList.contains("sample-select-checkbox")) return updateBulkCount();
+    if (t.dataset && t.dataset.up && t.files[0]) {
+      clearMsgs("sample-error");
+      t.disabled = true;
+      try { await NMStudio.apiUploadSampleAudio(taskId, t.dataset.up, t.files[0]); await refreshSamples(); }
+      catch (err) { showMsg("sample-error", err.message); t.disabled = false; }
+    }
+  });
+  $("samples-list").addEventListener("click", (e) => {
+    const b = e.target.closest && e.target.closest("button[data-pick]");
+    if (!b) return;
+    const input = document.querySelector(`input[data-up="${b.dataset.pick}"]`);
+    if (input) input.click();
+  });
+  $("bulk-audio-btn").addEventListener("click", () => { if (document.querySelector(".sample-select-checkbox:checked")) $("bulk-audio-file").click(); });
+  $("bulk-audio-file").addEventListener("change", async function () {
+    const file = this.files[0];
+    const ids = Array.from(document.querySelectorAll(".sample-select-checkbox:checked")).map((c) => c.value);
+    if (!file || !ids.length) return;
+    clearMsgs("sample-error");
+    const btn = $("bulk-audio-btn"); btn.disabled = true; btn.textContent = "جاري الرفع...";
+    try { samples = (await NMStudio.apiUploadBulkSampleAudio(taskId, ids, file)).samples; renderSamples(); }
+    catch (err) { showMsg("sample-error", err.message); }
+    finally { btn.textContent = " رفع سامبل مشترك للمحدّد"; this.value = ""; updateBulkCount(); }
+  });
+
+  // ------------------------------------------------------------- 3b/3c) system, scripts, codes
+  const isPerPerson = () => task.script_mode === "per_person";
+  const isCodes = () => task.identity_mode === "codes";
+  const isReal = () => task.identity_mode === "real";
+  function renderSystem() {
+    renderPublish();
+    const pill = (t) => `<span class="studio-pill status-approved">${t}</span>`;
+    $("system-line").innerHTML = pill(isPerPerson() ? "سكريبت مختلف لكل عضو" : "سكريبت واحد لكل الأعضاء") + pill(isReal() ? "أسامي حقيقية" : isCodes() ? "أكواد" : "أسامي مستعارة") + (task.direct ? pill("نشر مباشر من غير قائد فريق") : "");
+    $("leaders-card").classList.toggle("hidden", !!task.direct);
+    $("samples-card").classList.toggle("hidden", isPerPerson());
+    $("scripts-card").classList.toggle("hidden", !isPerPerson());
+    $("codes-card").classList.toggle("hidden", !isCodes());
+    $("shared-script-card").classList.toggle("hidden", isPerPerson());
+    $("names-card").classList.toggle("hidden", isCodes() || isReal());
+    $("m-script-mode").value = task.script_mode || "shared";
+    $("m-identity-mode").value = task.identity_mode || "names";
+    $("m-direct").checked = !!task.direct;
+    $("shared-script-summary").innerHTML = `<span>عدد الجمل الحالي:</span> <span dir="ltr">${samples.length}</span>` + (task.script_file_name ? ` • <span dir="ltr">${escapeHtml(task.script_file_name)}</span>` : "");
+    $("names-summary").innerHTML = `<span>عدد الأسامي في القايمة:</span> <span dir="ltr">${(task.fake_names || []).length}</span>`;
+    if (isPerPerson()) {
+      const sg = task.scripts_by_gender || { male: { total: 0, left: 0 }, female: { total: 0, left: 0 }, any: { total: scripts.length, left: task.scripts_left } };
+      $("scripts-summary").innerHTML = `<span>المتاح من السكريبتات:</span> <span dir="ltr">${task.scripts_left} / ${task.scripts_total}</span>` +
+        ` • <span>للولاد</span> <span dir="ltr">${sg.male.left} / ${sg.male.total}</span>` +
+        ` • <span>للبنات</span> <span dir="ltr">${sg.female.left} / ${sg.female.total}</span>` +
+        ` • <span>لأي حد</span> <span dir="ltr">${sg.any.left} / ${sg.any.total}</span>`;
+      const forWho = { male: ["للولاد", "status-pending"], female: ["للبنات", "status-pending"] };
+      $("scripts-list").innerHTML = scripts.map((s) => `<div style="display:flex; align-items:center; gap:10px; padding:6px 4px; border-bottom:1px solid var(--studio-border);">
+          ${s.taken ? `<span style="width:16px;"></span>` : `<input type="checkbox" data-pick-script="${s.id}">`}
+          <span dir="ltr" style="flex:1;">${escapeHtml(s.filename || "")}</span>
+          <span dir="ltr">${s.sentence_count}</span><span>جملة</span>
+          ${s.gender ? `<span class="studio-pill ${forWho[s.gender][1]}">${forWho[s.gender][0]}</span>` : `<span class="studio-pill">لأي حد</span>`}
+          ${s.taken ? `<span class="studio-pill status-rejected">محجوز</span>` : `<span class="studio-pill status-approved">متاح</span> <button type="button" class="studio-btn studio-btn-secondary" style="padding:4px 10px; font-size:0.75rem;" data-rm-script="${s.id}">مسح</button>`}</div>`).join("");
+      updatePicked();
+    }
+    if (isCodes()) {
+      const cb = task.codes_by_bracket || {}, BRK = { child: "أطفال", adult: "بالغين", elderly: "كبار سن" };
+      const line = (g) => `<span dir="ltr">${task.codes_left[g]} / ${task.codes_total[g]}</span>` +
+        (cb[g] ? ` (` + ["child", "adult", "elderly"].map((b) => `<span>${BRK[b]}</span> <span dir="ltr">${cb[g][b].left} / ${cb[g][b].total}</span>`).join(" • ") + `)` : "");
+      $("codes-summary").innerHTML = `<span>أكواد الولاد المتاحة:</span> ` + line("male") + ` • <span>أكواد البنات المتاحة:</span> ` + line("female");
+      $("codes-split-card").classList.toggle("hidden", !task.use_age_brackets);
+    }
+  }
+  function pickedScripts() { return Array.from($("scripts-list").querySelectorAll("input[data-pick-script]:checked")).map((c) => c.dataset.pickScript); }
+  function updatePicked() { $("scripts-picked").innerHTML = `<span dir="ltr">${pickedScripts().length}</span> <span>سكريبت متحدد</span>`; }
+  async function reloadTask() {
+    const d = await NMStudio.apiGetTask(taskId);
+    task = d.task; scripts = d.scripts || []; samples = d.samples || [];
+    leaderQuotas = d.leaderQuotas || []; leaderSlots = d.leaderSlots || {};
+    $("quota-inputs").innerHTML = ""; renderQuotaInputs(); renderLeaderQuotas(); renderSystem();
+  }
+  $("add-scripts-btn").addEventListener("click", async function () {
+    clearMsgs("scripts-error", "scripts-success");
+    const files = $("add-scripts-files").files;
+    if (!files.length) return showMsg("scripts-error", "اختار ملفات txt الأول.");
+    const btn = this;
+    await busy(this, "جاري الرفع...", async () => {
+      try {
+        const r = await NMStudio.apiUploadScripts(taskId, files, "append", $("add-scripts-for").value,
+          (done, total) => { btn.textContent = `جاري الرفع ${done} من ${total} ملف...`; });
+        $("add-scripts-files").value = "";
+        await reloadTask();
+        $("scripts-success").innerHTML = `<span>✓ اتضاف عدد السكريبتات:</span> <span dir="ltr">${r.added}</span>`;
+        $("scripts-success").style.display = "block"; setTimeout(() => clearMsgs("scripts-success"), 3500);
+      } catch (err) {
+        if (err.uploadedCount > 0) {
+          // part of the files already went in: keep ONLY the rest selected so pressing the button again doesn't add the same ones twice
+          try { const dt = new DataTransfer(); err.remaining.forEach((f) => dt.items.add(f)); $("add-scripts-files").files = dt.files; } catch (_) {}
+          try { await reloadTask(); } catch (_) {}
+          showMsg("scripts-error", `اترفع ${err.uploadedCount} من ${err.totalCount} ملف قبل ما يحصل خطأ. الملفات المتبقية لسه مختارة — اضغط رفع تاني.`);
+        } else showMsg("scripts-error", err.message);
+      }
+    });
+  });
+  const CODE_KEYS = ["male", "female", "male_child", "male_adult", "male_elderly", "female_child", "female_adult", "female_elderly"];
+  $("add-codes-btn").addEventListener("click", async function () {
+    clearMsgs("codes-error", "codes-success");
+    const lists = {};
+    CODE_KEYS.forEach((k) => { const f = $("add-codes-" + k).files[0]; if (f) lists[k] = f; });
+    if (!Object.keys(lists).length) return showMsg("codes-error", "اختار قايمة أكواد واحدة على الأقل.");
+    await busy(this, "جاري الرفع...", async () => {
+      try {
+        const r = await NMStudio.apiUploadCodes(taskId, lists, $("add-codes-replace").checked ? "replace" : "append");
+        CODE_KEYS.forEach((k) => { $("add-codes-" + k).value = ""; });
+        $("add-codes-replace").checked = false;
+        await reloadTask();
+        $("codes-success").innerHTML = `<span>✓ اتحدّثت الأكواد.</span>` + (r.skipped ? ` <span>مكرر واتجاهل:</span> <span dir="ltr">${r.skipped}</span>` : "");
+        $("codes-success").style.display = "block"; setTimeout(() => clearMsgs("codes-success"), 3500);
+      } catch (err) { showMsg("codes-error", err.message); }
+    });
+  });
+
+  // scripts: tick some (or all the free ones) and decide who they are for
+  $("scripts-list").addEventListener("change", (e) => { if (e.target.matches && e.target.matches("input[data-pick-script]")) updatePicked(); });
+  $("scripts-pick-all").addEventListener("change", function () {
+    $("scripts-list").querySelectorAll("input[data-pick-script]").forEach((c) => { c.checked = this.checked; });
+    updatePicked();
+  });
+  $("scripts-assign-bar").addEventListener("click", async (e) => {
+    const b = e.target.closest && e.target.closest("button[data-assign]");
+    if (!b) return;
+    clearMsgs("scripts-error", "scripts-success");
+    const ids = pickedScripts();
+    if (!ids.length) return showMsg("scripts-error", "حدّد سكريبت واحد على الأقل الأول.");
+    await busy(b, "...", async () => {
+      try {
+        await NMStudio.apiAssignScripts(taskId, ids, b.dataset.assign);
+        $("scripts-pick-all").checked = false;
+        await reloadTask();
+        $("scripts-success").innerHTML = `<span>✓ اتغيّر نوع السكريبتات:</span> <span dir="ltr">${ids.length}</span>`;
+        $("scripts-success").style.display = "block"; setTimeout(() => clearMsgs("scripts-success"), 3500);
+      } catch (err) { showMsg("scripts-error", err.message); }
+    });
+  });
+
+  // ------------------------------------------------------------- new: modes, leaders, sentences, scripts, files
+  $("modes-save").addEventListener("click", async function () {
+    clearMsgs("modes-error", "modes-success");
+    const body = { scriptMode: $("m-script-mode").value, identityMode: $("m-identity-mode").value, direct: $("m-direct").checked };
+    const changed = body.scriptMode !== task.script_mode || body.identityMode !== task.identity_mode || body.direct !== !!task.direct;
+    if (!changed) return showMsg("modes-error", "لا توجد تغييرات.");
+    if (!confirm("سيؤدي تغيير النظام إلى حذف الجمل والنصوص المرفوعة وإعادة المهمة مسودة. متأكد؟")) return;
+    await busy(this, "جاري الحفظ...", async () => {
+      try {
+        task = await NMStudio.apiUpdateTask(taskId, body);
+        const d = await NMStudio.apiGetTask(taskId);
+        task = d.task; samples = d.samples || []; scripts = d.scripts || []; taskLeaders = d.leaders || [];
+        leaderQuotas = d.leaderQuotas || []; leaderSlots = d.leaderSlots || {};
+        $("quota-inputs").innerHTML = ""; renderQuotaInputs(); renderLeaders(); renderSamples(); renderSystem();
+        flashOk("modes-success", "✓ حُفظ نظام المهمة. ارفع الجمل أو الرموز أدناه ثم أعد النشر.");
+      } catch (err) { showMsg("modes-error", err.message); }
+    });
+  });
+
+  $("leaders-list").addEventListener("click", async (e) => {
+    const b = e.target.closest && e.target.closest("button[data-rm-leader]");
+    if (!b) return;
+    clearMsgs("leader-error", "leader-success");
+    if (!confirm("هل تريد إزالة قائد الفريق من المهمة؟ لن تتأثر التسجيلات السابقة.")) return;
+    b.disabled = true;
+    try { taskLeaders = (await NMStudio.apiRemoveTaskLeader(taskId, b.dataset.rmLeader)).leaders; flashOk("leader-success", "✓ اتشال قائد الفريق"); }
+    catch (err) { showMsg("leader-error", err.message); }
+    renderLeaders();
+  });
+
+  $("scripts-list").addEventListener("click", async (e) => {
+    const b = e.target.closest && e.target.closest("button[data-rm-script]");
+    if (!b) return;
+    clearMsgs("scripts-error");
+    if (!confirm("هل تريد حذف هذا النص؟")) return;
+    b.disabled = true;
+    try { await NMStudio.apiDeleteScript(taskId, b.dataset.rmScript); await reloadTask(); }
+    catch (err) { showMsg("scripts-error", err.message); b.disabled = false; }
+  });
+
+  $("samples-list").addEventListener("click", async (e) => {
+    const b = e.target.closest && e.target.closest("button[data-edit-text]");
+    if (!b) return;
+    clearMsgs("sample-error");
+    const s = samples.find((x) => x.id === b.dataset.editText); if (!s) return;
+    const text = prompt("نص الجملة:", s.sentence_name);
+    if (text == null || !text.trim() || text.trim() === s.sentence_name) return;
+    try { const r = await NMStudio.apiUpdateSample(taskId, s.id, text.trim()); s.sentence_name = r.sentence_name; renderSamples(); }
+    catch (err) { showMsg("sample-error", err.message); }
+  });
+
+  $("shared-script-btn").addEventListener("click", async function () {
+    clearMsgs("shared-script-error", "shared-script-success");
+    const f = $("shared-script-file").files[0];
+    if (!f) return showMsg("shared-script-error", "اختار ملف txt الأول.");
+    if (!confirm("سيؤدي استبدال ملف الجمل إلى حذف الجمل السابقة وعيناتها. هل أنت متأكد؟")) return;
+    await busy(this, "جاري الرفع...", async () => {
+      try {
+        const r = await NMStudio.apiUploadScript(taskId, f);
+        $("shared-script-file").value = "";
+        const d = await NMStudio.apiGetTask(taskId); task = d.task; samples = d.samples || [];
+        renderSamples(); renderSystem();
+        flashOk("shared-script-success", `✓ اتحدّث الملف (${r.sampleCount} جملة)`);
+      } catch (err) { showMsg("shared-script-error", err.message); }
+    });
+  });
+
+  $("names-btn").addEventListener("click", async function () {
+    clearMsgs("names-error", "names-success");
+    const f = $("names-file").files[0];
+    if (!f) return showMsg("names-error", "اختار ملف txt الأول.");
+    await busy(this, "جاري الرفع...", async () => {
+      try {
+        const r = await NMStudio.apiUploadFakeNames(taskId, f);
+        $("names-file").value = "";
+        const d = await NMStudio.apiGetTask(taskId); task = d.task; renderSystem();
+        flashOk("names-success", `✓ اتحدّثت القايمة (${r.nameCount} اسم)`);
+      } catch (err) { showMsg("names-error", err.message); }
+    });
+  });
+
+  // ------------------------------------------------------------- publish
+  function renderPublish() {
+    const draft = task.status !== "published";
+    $("publish-status").textContent = draft
+      ? "المهمة الآن مسودة غير ظاهرة للأعضاء. اضغط «نشر» بعد إنهاء التعديلات."
+      : "✓ المهمة منشورة وظاهرة للأعضاء، وتُطبَّق تعديلاتك فورًا.";
+    $("publish-btn").classList.toggle("hidden", !draft);
+  }
+  $("publish-btn").addEventListener("click", async function () {
+    clearMsgs("publish-error", "publish-success");
+    await busy(this, "جاري النشر...", async () => {
+      try {
+        await NMStudio.apiPublishTask(taskId);
+        const d = await NMStudio.apiGetTask(taskId); task = d.task;
+        renderSystem();
+        flashOk("publish-success", "✓ اتنشرت التاسك وظهر للأعضاء");
+      } catch (err) { showMsg("publish-error", err.message); }   // e.g. no sentences / names / leader yet
+    });
+  });
+
+  load();
+</script>
+</body>
+</html>

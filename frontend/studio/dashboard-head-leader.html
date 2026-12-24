@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex,nofollow">
+<title>لوحة مدير البرنامج — Studio</title>
+<meta name="description" content="سجّل جملك الصوتية وسلّمها بسهولة · Record and submit voice tasks">
+<meta name="theme-color" content="#EAF0FF">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Questverse Studio">
+<meta property="og:locale" content="ar_AR">
+<meta property="og:title" content="لوحة مدير البرنامج — Studio">
+<meta property="og:description" content="سجّل جملك الصوتية وسلّمها بسهولة · Record and submit voice tasks">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="لوحة مدير البرنامج — Studio">
+<meta name="twitter:description" content="سجّل جملك الصوتية وسلّمها بسهولة · Record and submit voice tasks">
+<link rel="stylesheet" href="css/studio.css">
+<link rel="stylesheet" href="../workspace/css/shell.css">
+<link rel="stylesheet" href="css/studio-redesign.css">
+  <link rel="stylesheet" href="../workspace/css/qv-pro.css"><link rel="stylesheet" href="../workspace/css/qv-elite.css">
+<script src="../workspace/js/shell.js"></script>
+<script src="../workspace/js/config.js"></script>
+<script src="js/config.js"></script>
+<script src="js/studio-session.js"></script>
+<script src="js/studio-i18n-load.js"></script>
+</head>
+<body class="studio">
+
+<header class="studio-header">
+  <div class="studio-logo"><img class="studio-logo-mark" src="assets/favicon.svg" alt="" width="26" height="26"> <span>Questverse</span> <span class="sub">Studio</span></div>
+  <nav>
+    <span id="hl-name" style="color:var(--studio-text-muted);"></span>
+    <a href="#" id="logout-link" class="studio-btn studio-btn-secondary" style="padding:8px 16px;">خروج</a>
+  </nav>
+</header>
+
+<main class="studio-shell wide">
+  <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:18px; flex-wrap:wrap; gap:12px;">
+    <div>
+      <div class="studio-eyebrow">لوحة مدير البرنامج</div>
+      <h1 class="studio-title" style="margin:0;">كل التاسكات المنشورة</h1>
+    </div>
+    <div style="display:flex; gap:10px; flex-wrap:wrap;">
+      <a href="publish-task.html" class="studio-btn studio-btn-primary">+ نشر تاسك جديد</a>
+    </div>
+  </div>
+
+  <div id="share-links"></div>
+
+  <div class="studio-card" style="margin-bottom:18px;">
+    <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap;">
+      <div>
+        <h3 style="margin:0 0 4px;"> Google Drive</h3>
+        <p class="studio-hint" id="drive-status" style="margin:0;">جاري الفحص...</p>
+      </div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button type="button" class="studio-btn studio-btn-secondary" id="drive-btn" style="padding:8px 16px;">ربط Google Drive</button>
+        <button type="button" class="studio-btn studio-btn-secondary hidden" id="drive-change-btn" style="padding:8px 16px;">تغيير الحساب</button>
+      </div>
+    </div>
+    <p class="studio-error" id="drive-error"></p>
+  </div>
+
+  <div class="studio-card" id="tasks-wrap">
+    <div class="studio-empty"><p>جاري التحميل...</p></div>
+  </div>
+
+  <div class="studio-card" style="margin-top:18px;">
+    <h3 style="margin-top:0;">قادة الفرق</h3>
+    <p class="studio-hint" style="margin-top:-6px;">دعوة قادة الفرق ومراجعي الجودة بقت من صفحة الدعوات في الـ Workspace.</p>
+    <a class="studio-btn studio-btn-primary" href="../workspace/invitations.html">فتح صفحة الدعوات</a>
+    <div id="leaders-list" style="margin-top:18px;"></div>
+  </div>
+
+  <div class="studio-card" style="margin-top:18px;">
+    <h3 style="margin-top:0;">مراجعي الجودة</h3>
+    <p class="studio-subtitle">دعوة قادة الفرق ومراجعي الجودة بقت من صفحة الدعوات في الـ Workspace.</p>
+    <a class="studio-btn studio-btn-primary" href="../workspace/invitations.html">فتح صفحة الدعوات</a>
+    <div id="qa-reviewers-list" style="margin-top:18px;"></div>
+  </div>
+</main>
+
+<script src="js/studio-price.js"></script>
+<script src="js/studio-deadline.js"></script>
+<script src="js/studio-shared.js"></script>
+<script src="js/studio-share.js"></script>
+<script>
+  const user = NMStudio.requireStudioRole("head_leader");
+  if (user) document.getElementById("hl-name").textContent = user.name;
+  if (user) StudioShare.mount("share-links");
+  document.getElementById("logout-link").addEventListener("click", (e) => {
+    e.preventDefault();
+    NMStudio.logout();
+    location.href = "login.html";
+  });
+
+  const STATUS_LABELS = { draft: "مسودة", published: "منشورة", closed: "مقفولة" };
+
+  async function loadTasks() {
+    const wrap = document.getElementById("tasks-wrap");
+    try {
+      const tasks = await NMStudio.apiGetMyTasks();
+      if (!tasks.length) {
+        wrap.innerHTML = `<div class="studio-empty"><div class="icon"></div><p>لا توجد مهام منشورة بعد. اضغط "نشر مهمة جديدة" للبدء.</p></div>`;
+        return;
+      }
+      wrap.innerHTML = `
+        <div class="studio-table-wrap">
+          <table class="studio-table">
+            <thead><tr><th>التاسك</th><th>السعر</th><th>الحالة</th><th>الجمل</th><th>قادة الفرق</th><th>تسليمات</th><th>المطلوب</th><th>مراجعو الجودة</th><th>ذكور معتمدة</th><th>إناث معتمدة</th><th>المساحة</th><th>إجراءات</th></tr></thead>
+            <tbody>
+              ${tasks.map(t => `
+                <tr>
+                  <td>${escapeHtml(t.title)}${t.password_protected ? ' <span title="محمية بكلمة سر"></span>' : ""}${t.deadline_at ? `<br>${NMDeadline.pill(t.deadline_at)}` : ""}</td>
+                  <td>${NMPrice.num(t.price_usd) !== null ? NMPrice.badge(t.price_usd) : "—"}</td>
+                  <td><span class="studio-pill ${t.status === "published" ? "status-approved" : ""}">${STATUS_LABELS[t.status] || t.status}</span></td>
+                  <td>${t.script_mode === "per_person" ? `<span dir="ltr">${t.script_count}</span> <span>سكريبت</span>` : t.sample_count}</td>
+                  <td>${t.direct ? "<span>مباشر</span>" : t.leader_count}</td>
+                  <td>${t.submission_count}</td>
+                  <td>${quotaCell(t)}</td>
+                  <td>${qaCell(t)}</td>
+                  <td>${t.approved_male_count}</td>
+                  <td>${t.approved_female_count}</td>
+                  <td>${storageCell(t)}</td>
+                  <td><div style="display:flex; gap:6px; flex-wrap:nowrap;">
+                    <a class="studio-btn studio-btn-secondary" style="padding:6px 12px; font-size:0.8rem; white-space:nowrap;" href="edit-task.html?id=${encodeURIComponent(t.id)}">✏️ تعديل</a>
+                    <button type="button" class="studio-btn studio-btn-secondary" style="padding:6px 12px; font-size:0.8rem; white-space:nowrap; color:var(--studio-danger); border-color:currentColor;" data-delete="${t.id}" data-title="${escapeHtml(t.title)}"> حذف نهائي</button>
+                  </div></td>
+                </tr>`).join("")}
+            </tbody>
+          </table>
+        </div>`;
+    } catch (err) {
+      wrap.innerHTML = `<div class="studio-empty"><p>${err.message}</p></div>`;
+    }
+  }
+
+  // ---- places wanted / taken, and which QA reviewers handled the task ----
+  const GENDER_WORD = { male: "ولاد", female: "بنات" };
+  const BRACKET_WORD = { child: "أطفال", adult: "بالغين", elderly: "كبار السن" };
+  function quotaCell(t) {
+    if (!t.limited) return `<span class="studio-hint">—</span>`;
+    return t.slots.map(s => `<div><span>${GENDER_WORD[s.gender]}</span>${s.ageBracket ? ` <span>${BRACKET_WORD[s.ageBracket]}</span>` : ""}
+      <span dir="ltr" class="${s.full ? "studio-error" : ""}" style="${s.full ? "display:inline; background:none; border:none; padding:0;" : ""}">${s.used} / ${s.max}</span></div>`).join("");
+  }
+  function qaCell(t) {
+    if (t.skip_qa === true) return `<span class="studio-pill status-approved" title="تُرسل التسليمات إلى صفحة التسليم مباشرة">⏭️ بدون مراجعة الجودة</span>`;   // v13
+    const list = t.qa_summary || [];
+    return list.length ? list.map(q => `<div>${escapeHtml(q.name)} <span dir="ltr" class="studio-hint">(${q.n})</span></div>`).join("") : `<span class="studio-hint">—</span>`;
+  }
+
+  // ---- "finish the task for good" ---------------------------------------
+  function fmtBytes(n) {
+    n = Number(n) || 0;
+    if (n >= 1073741824) return (n / 1073741824).toFixed(1) + " GB";
+    if (n >= 1048576) return (n / 1048576).toFixed(0) + " MB";
+    return Math.max(1, Math.round(n / 1024)) + " KB";
+  }
+  function storageCell(t) {
+    if (t.storage_cleared_at) {
+      return `<span class="studio-pill status-approved"> اتفضّت</span>${Number(t.storage_freed_bytes) ? `<div class="studio-hint">${fmtBytes(t.storage_freed_bytes)}</div>` : ""}`;
+    }
+    if (t.status === "draft") return `<span class="studio-hint">—</span>`;
+    return `<button type="button" class="studio-btn studio-btn-secondary" style="padding:6px 12px; font-size:0.8rem; white-space:nowrap;" data-finalize="${t.id}" data-title="${escapeHtml(t.title)}"> إنهاء نهائي</button>`;
+  }
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest && e.target.closest("button[data-finalize]");
+    if (b) openFinalize(b.dataset.finalize, b.dataset.title);
+  });
+
+  function closeFinalize() { const o = document.getElementById("finalize-overlay"); if (o) o.remove(); }
+  function showFinalize(html) {
+    let o = document.getElementById("finalize-overlay");
+    if (!o) {
+      o = document.createElement("div");
+      o.id = "finalize-overlay";
+      o.style.cssText = "position:fixed; inset:0; background:rgba(0,0,0,0.65); display:flex; align-items:center; justify-content:center; padding:20px; z-index:80;";
+      document.body.appendChild(o);
+    }
+    o.innerHTML = `<div class="studio-card" style="max-width:480px; width:100%; max-height:90vh; overflow:auto; margin:0;">${html}</div>`;
+    return o;
+  }
+
+
+  // ---- delete a task for good --------------------------------------------
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest && e.target.closest("button[data-delete]");
+    if (b) openDelete(b.dataset.delete, b.dataset.title);
+  });
+  function openDelete(taskId, title) {
+    showFinalize(`<h3 style="margin-top:0;"> حذف التاسك نهائيًا</h3>
+      <p class="studio-subtitle" style="margin-top:-6px;"><strong>${escapeHtml(title)}</strong></p>
+      <p class="studio-error" style="display:block;">الحذف نهائي ويشمل الجمل والتسجيلات والمراجعات والملاحظات وملفات Drive.</p>
+      <div class="studio-field"><label for="del-confirm">اكتب اسم المهمة مطابقًا للتأكيد</label><input type="text" id="del-confirm" autocomplete="off"></div>
+      <p class="studio-error" id="del-error"></p>
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <button class="studio-btn studio-btn-danger" id="del-go" disabled>احذف نهائيًا</button>
+        <button class="studio-btn studio-btn-secondary" id="del-cancel">إلغاء</button>
+      </div>`);
+    const input = document.getElementById("del-confirm"), go = document.getElementById("del-go");
+    input.addEventListener("input", () => { go.disabled = input.value.trim() !== String(title).trim(); });
+    document.getElementById("del-cancel").onclick = closeFinalize;
+    go.onclick = async () => {
+      go.disabled = true; go.textContent = "جاري الحذف...";
+      try {
+        const r = await NMStudio.apiDeleteTask(taskId, input.value);
+        showFinalize(`<h3 style="margin-top:0;"> اتحذفت التاسك</h3>
+          ${r.storageWarning ? `<p class="studio-error" style="display:block;">${escapeHtml(r.storageWarning)}</p>` : ""}
+          <button class="studio-btn studio-btn-primary studio-btn-block" id="del-close">تمام</button>`);
+        document.getElementById("del-close").onclick = closeFinalize;
+        loadTasks();
+      } catch (err) {
+        const box = document.getElementById("del-error");
+        box.textContent = err.message; box.style.display = "block";
+        go.textContent = "احذف نهائيًا"; go.disabled = input.value.trim() !== String(title).trim();
+      }
+    };
+  }
+
+  async function openFinalize(taskId, title) {
+    showFinalize(`<h3 style="margin-top:0;"> إنهاء التاسك نهائيًا</h3><p class="studio-hint">جاري الفحص...</p>`);
+    try {
+      const info = await NMStudio.apiFinalizeInfo(taskId);
+      const header = `<h3 style="margin-top:0;"> إنهاء التاسك نهائيًا</h3><p class="studio-subtitle" style="margin-top:-6px;"><strong>${escapeHtml(title)}</strong></p>`;
+      if (info.alreadyCleared) {
+        showFinalize(header + `<p>تم إفراغ هذه المهمة من قبل.</p><button class="studio-btn studio-btn-secondary studio-btn-block" id="fin-close">إغلاق</button>`);
+        document.getElementById("fin-close").onclick = closeFinalize;
+        return;
+      }
+      if (info.blockers.length) {
+        showFinalize(header +
+          `<p>المهمة غير جاهزة بعد، ويلزم أولًا:</p>
+           <ul style="padding-inline-start:20px; line-height:1.9;">${info.blockers.map(b => `<li class="studio-error" style="display:list-item; background:none; border:none; padding:0;">${escapeHtml(b.message)}</li>`).join("")}</ul>
+           <button class="studio-btn studio-btn-secondary studio-btn-block" id="fin-close">إغلاق</button>`);
+        document.getElementById("fin-close").onclick = closeFinalize;
+        return;
+      }
+      showFinalize(header +
+        `<p>ستُحذف ملفات الصوت وZIP الخاصة بالمهمة نهائيًا وتُسترد المساحة.</p>
+         <p class="studio-hint">يبقى: أسماء الجمل والأرقام والحالات وملفات Excel. يُحذف: التسجيلات.</p>
+         ${info.warnings.map(w => `<p class="studio-hint" style="color:var(--studio-warn);"> ${escapeHtml(w.message)}</p>`).join("")}
+         <p style="color:var(--studio-danger); font-weight:700;">هذا الإجراء نهائي ولا يمكن التراجع عنه.</p>
+         <label style="display:flex; gap:10px; align-items:flex-start; margin:14px 0; cursor:pointer;">
+           <input type="checkbox" id="fin-ok" style="margin-top:4px;">
+           <span>أنا شايف إن التاسك خلص تمامًا (الفيدباك خلص، والملفات اتحمّلت عندي).</span>
+         </label>
+         <p class="studio-error" id="fin-error"></p>
+         <div style="display:flex; gap:10px;">
+           <button class="studio-btn studio-btn-secondary studio-btn-block" id="fin-cancel">إلغاء</button>
+           <button class="studio-btn studio-btn-danger studio-btn-block" id="fin-go" disabled>امسح وفضّي المساحة</button>
+         </div>`);
+      const ok = document.getElementById("fin-ok"), go = document.getElementById("fin-go");
+      ok.onchange = () => { go.disabled = !ok.checked; };
+      document.getElementById("fin-cancel").onclick = closeFinalize;
+      go.onclick = () => runFinalize(taskId, title);
+    } catch (err) {
+      showFinalize(`<h3 style="margin-top:0;"> إنهاء التاسك نهائيًا</h3><p class="studio-error" style="display:block;">${escapeHtml(err.message)}</p><button class="studio-btn studio-btn-secondary studio-btn-block" id="fin-close">إغلاق</button>`);
+      document.getElementById("fin-close").onclick = closeFinalize;
+    }
+  }
+
+  async function runFinalize(taskId, title) {
+    let freed = 0;
+    showFinalize(`<h3 style="margin-top:0;"> جاري التفضية...</h3><p class="studio-hint">لا تغلق الصفحة. قد يستغرق الأمر من ثوانٍ إلى دقائق حسب حجم الملفات.</p>`);
+    try {
+      for (let i = 0; i < 40; i++) {
+        const r = await NMStudio.apiFinalizeRun(taskId);
+        freed += Number(r.freedBytes) || 0;
+        if (r.done) {
+          showFinalize(`<h3 style="margin-top:0;"> التاسك اتفضّ</h3>
+            <p>اتمسحت كل ملفات ${escapeHtml(title)} من التخزين.</p>
+            ${freed > 0 ? `<p class="studio-hint">المساحة المحررة: ${fmtBytes(freed)}</p>` : ""}
+            <button class="studio-btn studio-btn-primary studio-btn-block" id="fin-close">تمام</button>`);
+          document.getElementById("fin-close").onclick = closeFinalize;
+          loadTasks();
+          return;
+        }
+      }
+      throw new Error("لم تكتمل العملية. اضغط الزر مجددًا للمتابعة من حيث توقفت.");
+    } catch (err) {
+      showFinalize(`<h3 style="margin-top:0;"> مكمّلتش</h3><p class="studio-error" style="display:block;">${escapeHtml(err.message)}</p>
+        <p class="studio-hint">لن يتأثر ما حُذف. اضغط "إنهاء نهائي" مجددًا للإكمال.</p>
+        <button class="studio-btn studio-btn-secondary studio-btn-block" id="fin-close">إغلاق</button>`);
+      document.getElementById("fin-close").onclick = closeFinalize;
+      loadTasks();
+    }
+  }
+
+  // ---- Google Drive connection (scripts + reference audio live there) ----
+  // Reconnecting always goes back to the SAME Google account the files are stored on.
+  // Using a different account is a separate, deliberate action ("change account").
+  async function loadDrive() {
+    const st = document.getElementById("drive-status"), btn = document.getElementById("drive-btn"), chg = document.getElementById("drive-change-btn");
+    try {
+      const s = await NMStudio.apiDriveStatus();
+      if (s.connected) {
+        st.textContent = `متصل: ${s.email}`;
+        btn.classList.add("hidden");
+        chg.textContent = "تغيير الحساب"; chg.classList.remove("hidden");
+      } else if (s.accountEmail) {
+        st.textContent = `انتهى الاتصال بالحساب: ${s.accountEmail}. أعد الربط بالحساب نفسه.`;
+        btn.textContent = "إعادة الربط بنفس الحساب"; btn.classList.remove("hidden");
+        chg.textContent = "ربط حساب مختلف"; chg.classList.remove("hidden");
+      } else {
+        st.textContent = "غير متصل. اربط حساب Google لحفظ النصوص والعينات الصوتية.";
+        btn.textContent = "ربط Google Drive"; btn.classList.remove("hidden");
+        chg.classList.add("hidden");
+      }
+    } catch (err) {
+      if (err.status === 404) { st.closest(".studio-card").classList.add("hidden"); return; }   // this backend has no Drive connect endpoint
+      st.textContent = err.message;
+    }
+  }
+  // Messages in this card must be made visible explicitly (.studio-error / .studio-success are display:none by default).
+  function showDriveMsg(text, ok) {
+    const e = document.getElementById("drive-error");
+    e.className = ok ? "studio-success" : "studio-error";
+    e.textContent = text; e.style.display = "block";
+    e.style.fontSize = ok ? "1rem" : ""; e.style.fontWeight = ok ? "700" : "";
+  }
+  async function startDriveConnect(mode) {
+    const e = document.getElementById("drive-error"); e.textContent = ""; e.style.display = "none";
+    try { const { url } = await NMStudio.apiDriveConnectUrl(mode); location.href = url; }
+    catch (err) { showDriveMsg(err.message, false); }
+  }
+  document.getElementById("drive-btn").addEventListener("click", () => startDriveConnect("reconnect"));
+  document.getElementById("drive-change-btn").addEventListener("click", () => {
+    if (!confirm("ستُرفع الملفات الجديدة إلى الحساب الجديد وتبقى القديمة في السابق. متابعة؟")) return;
+    startDriveConnect("change");
+  });
+  (() => {
+    const q = new URLSearchParams(location.search), r = q.get("drive");
+    const msg = {
+      connected: "اتربط Google Drive بنجاح ", denied: "اتلغى ربط Google Drive.", failed: "تعذر ربط Google Drive. يُرجى المحاولة مجددًا.",
+      mismatch: `اخترت حساب مختلف (${q.get("got") || ""}). الحساب المربوط هو ${q.get("expected") || ""}. أعد الربط بنفس الحساب، أو دوس "ربط حساب مختلف" لو عايز تبدّل الحساب.`,
+    }[r];
+    if (msg) { showDriveMsg(msg, r === "connected"); history.replaceState(null, "", location.pathname); }
+  })();
+  loadDrive();
+
+  function escapeHtml(s) {
+    const div = document.createElement("div");
+    div.textContent = s;
+    return div.innerHTML;
+  }
+
+  loadTasks();
+
+  async function loadQaReviewers() {
+    const wrap = document.getElementById("qa-reviewers-list");
+    try {
+      const reviewers = await NMStudio.apiQaStats();
+      wrap.innerHTML = reviewers.length
+        ? `<div class="studio-table-wrap"><table class="studio-table">
+            <thead><tr><th>الاسم</th><th>الإيميل</th><th>تسليمات اتراجعت</th><th>معتمدة</th><th>مرفوضة</th></tr></thead>
+            <tbody>${reviewers.map(r => `<tr><td>${escapeHtml(r.name)}</td><td>${escapeHtml(r.email)}</td>
+              <td>${r.reviewed}</td><td>${r.approved}</td><td>${r.rejected}</td></tr>`).join("")}</tbody>
+          </table></div>`
+        : `<p class="studio-hint mb-0">لم يتم إنشاء أي حساب مراجع بعد.</p>`;
+    } catch (err) {
+      wrap.innerHTML = `<p class="studio-error" style="display:block;">${err.message}</p>`;
+    }
+  }
+  loadQaReviewers();
+
+  // ---- leaders (invited from the Workspace) ----
+  async function loadLeaders() {
+    const wrap = document.getElementById("leaders-list");
+    try {
+      const leaders = await NMStudio.apiGetLeaders();
+      wrap.innerHTML = leaders.length
+        ? `<div class="studio-table-wrap"><table class="studio-table">
+            <thead><tr><th>الكود</th><th>الاسم</th><th>الإيميل</th><th>الفريق</th><th>التسليمات</th><th>التاسكات</th><th>الحالة</th><th></th></tr></thead>
+            <tbody>${leaders.map(l => `<tr>
+              <td><span class="studio-code">${escapeHtml(l.leader_code)}</span></td>
+              <td>${escapeHtml(l.name)}</td>
+              <td><span style="font-family:var(--studio-mono); font-size:0.8rem; direction:ltr; unicode-bidi:plaintext;">${escapeHtml(l.email)}</span></td>
+              <td>${l.talents}</td><td>${l.sessions}</td><td>${l.tasks}</td>
+              <td><span class="studio-pill ${l.is_active ? "status-approved" : "status-rejected"}">${l.is_active ? "شغّال" : "متوقف"}</span></td>
+              <td style="white-space:nowrap;">
+                <button type="button" class="studio-btn studio-btn-secondary" style="padding:4px 10px; font-size:0.8rem;" data-ld-toggle="${l.id}" data-active="${l.is_active}">${l.is_active ? "إيقاف" : "تشغيل"}</button>
+              </td></tr>`).join("")}</tbody></table></div>`
+        : `<p class="studio-hint mb-0">لم تنشئ أي قائد فريق بعد.</p>`;
+    } catch (err) {
+      wrap.innerHTML = `<p class="studio-error" style="display:block;">${err.message}</p>`;
+    }
+  }
+  loadLeaders();
+  document.getElementById("leaders-list").addEventListener("click", async (e) => {
+    const tg = e.target.closest("button[data-ld-toggle]");
+    try {
+      if (tg) { await NMStudio.apiUpdateLeader(tg.dataset.ldToggle, { isActive: tg.dataset.active !== "true" }); loadLeaders(); }
+    } catch (err) { alert(err.message); }
+  });
+</script>
+</body>
+</html>

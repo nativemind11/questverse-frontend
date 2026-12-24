@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex,nofollow">
+<title>لوحة قائد الفريق — Studio</title>
+<meta name="description" content="سجّل جملك الصوتية وسلّمها بسهولة · Record and submit voice tasks">
+<meta name="theme-color" content="#EAF0FF">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Questverse Studio">
+<meta property="og:locale" content="ar_AR">
+<meta property="og:title" content="لوحة قائد الفريق — Studio">
+<meta property="og:description" content="سجّل جملك الصوتية وسلّمها بسهولة · Record and submit voice tasks">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="لوحة قائد الفريق — Studio">
+<meta name="twitter:description" content="سجّل جملك الصوتية وسلّمها بسهولة · Record and submit voice tasks">
+<link rel="stylesheet" href="css/studio.css">
+<link rel="stylesheet" href="../workspace/css/shell.css">
+<link rel="stylesheet" href="css/studio-redesign.css">
+  <link rel="stylesheet" href="../workspace/css/qv-pro.css"><link rel="stylesheet" href="../workspace/css/qv-elite.css">
+<script src="../workspace/js/shell.js"></script>
+<script src="../workspace/js/config.js"></script>
+<script src="js/config.js"></script>
+<script src="js/studio-session.js"></script>
+<script src="js/studio-i18n-load.js"></script>
+</head>
+<body class="studio">
+
+<header class="studio-header">
+  <div class="studio-logo"><img class="studio-logo-mark" src="assets/favicon.svg" alt="" width="26" height="26"> <span>Questverse</span> <span class="sub">Studio</span></div>
+  <nav>
+    <span id="leader-name" class="studio-text-muted" style="color:var(--studio-text-muted);"></span>
+    <a href="#" id="logout-link" class="studio-btn studio-btn-secondary" style="padding:8px 16px;">خروج</a>
+  </nav>
+</header>
+
+<main class="studio-shell wide">
+  <div class="studio-card" style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:16px;">
+    <div>
+      <div class="studio-eyebrow">رمز قائد فريقك</div>
+      <div class="studio-code" style="font-size:1.3rem;" id="leader-code">—</div>
+    </div>
+    <p class="studio-subtitle" style="margin:0; max-width:360px;">شارك هذا الرمز مع مهامك، فترتبط بك التسليمات الواردة به تلقائيًا.</p>
+  </div>
+
+  <div id="share-links" style="margin-top:18px;"></div>
+
+  <div class="studio-card" style="margin-top:18px; display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;">
+    <div><div class="studio-eyebrow">تاسكات مفتوحة ليك</div><div class="studio-title" style="font-size:1.8rem; margin:0;" id="stat-open">—</div></div>
+    <p class="studio-hint" style="margin:0; max-width:420px;">الأرقام تحت متفصّلة لكل تاسك لوحده.</p>
+  </div>
+
+  <div id="earnings-wrap"><p><a href="../workspace/earnings.html">عمولتي</a></p></div>
+
+  <div id="task-boxes"><p class="studio-hint" style="margin-top:18px;">جاري التحميل...</p></div>
+
+
+  <div class="studio-card" style="margin-top:18px;">
+    <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap;">
+      <h3 style="margin:0;"> فريقك</h3>
+      <button type="button" class="studio-btn studio-btn-secondary" style="padding:6px 14px; font-size:0.85rem;" id="refresh-btn">تحديث</button>
+    </div>
+    <div id="team-wrap" style="margin-top:12px;"><p class="studio-hint">جاري التحميل...</p></div>
+  </div>
+
+  <div class="studio-card" style="margin-top:18px;">
+    <h3 style="margin-top:0;"> فيدباك الشركة على فريقك</h3>
+    <div id="feedback-wrap"><p class="studio-hint">جاري التحميل...</p></div>
+  </div>
+
+  <div class="studio-card" style="margin-top:18px;">
+    <h3 style="margin-top:0;">تاسكات متاحة ليك</h3>
+    <div id="tasks-wrap"><p class="studio-hint">جاري التحميل...</p></div>
+  </div>
+</main>
+
+<script src="js/studio-price.js"></script>
+<script src="js/studio-workitem.js"></script>
+<script src="js/studio-deadline.js"></script>
+<script src="js/studio-shared.js"></script>
+<script src="js/studio-share.js"></script>
+<script>
+  const user = NMStudio.requireStudioRole("leader");
+  if (user) {
+    document.getElementById("leader-name").textContent = user.name;
+    document.getElementById("leader-code").textContent = user.leader_code;
+    StudioShare.mount("share-links", { leaderCode: user.leader_code });
+  }
+  const esc = (s) => { const d = document.createElement("div"); d.textContent = s == null ? "" : String(s); return d.innerHTML; };
+  const FB_STATUS = {
+    pending: ["status-pending", " مستني العضو"],
+    acknowledged: ["status-pending", " العضو فتح الإعادة"],
+    reworked: ["status-approved", " اتعادت"],
+    expired: ["status-rejected", " اتسحب الاسم"],
+  };
+  async function loadFeedback() {
+    const wrap = document.getElementById("feedback-wrap");
+    try {
+      const { items } = await NMStudio.apiMyFeedback();
+      if (!items.length) { wrap.innerHTML = `<div class="studio-empty"><div class="icon"></div><p>لا توجد ملاحظات على فريقك حتى الآن.</p></div>`; return; }
+      wrap.innerHTML = `<div class="studio-table-wrap"><table class="studio-table">
+        <thead><tr><th>العضو</th><th>التاسك</th><th>التسجيلات</th><th>المشكلة</th><th>الحالة</th><th>المهلة</th></tr></thead>
+        <tbody>${items.slice(0, 50).map((i) => {
+          const st = i.is_final ? ["status-rejected", " رفض نهائي"] : i.overdue ? ["status-rejected", "⏰ متأخر"] : (FB_STATUS[i.status] || ["", i.status]);
+          const left = (i.status === "reworked" || i.status === "expired") ? null : NMStudio.timeLeft(i.rework_deadline);
+          return `<tr>
+            <td><span class="studio-code">${esc(i.fake_name)}</span><br>${esc(i.real_name || "")}<br><span style="font-family:var(--studio-mono); font-size:0.8rem; direction:ltr; unicode-bidi:plaintext;">${esc(i.email || "")}</span>${NMWork.tag(i.work_item)}</td>
+            <td>${esc(i.task_title)}${NMPrice.num(i.task_price) !== null ? `<br>${NMPrice.badge(i.task_price)}` : ""}</td>
+            <td>${(i.recording_numbers || []).map((n) => `<span class="studio-code" style="margin:0 2px;">${n}</span>`).join("")}</td>
+            <td>${esc(i.issue_description || "—")}</td>
+            <td><span class="studio-pill ${st[0]}">${st[1]}</span></td>
+            <td style="${left && left.overdue ? "color:var(--studio-danger); font-weight:700;" : ""}">${left ? esc(left.text) : "—"}</td>
+          </tr>`;
+        }).join("")}</tbody></table></div>`;
+    } catch (err) { wrap.innerHTML = `<div class="studio-empty"><p>${esc(err.message)}</p></div>`; }
+  }
+  if (user) loadFeedback();
+
+  // ---- team + tasks (the talents who signed up under this leader's code) ----
+  const SESSION_STATUS = {
+    in_progress: ["status-pending", " بيسجّل"],
+    submitted: ["status-pending", " مستني مراجعة الجودة"],
+    reviewing: ["status-pending", " قيد مراجعة الجودة"],
+    approved: ["status-approved", " معتمد"],
+    rejected: ["status-rejected", "↩️ مرفوض — محتاج إعادة"],
+  };
+  const TASK_STATUS = { published: ["status-approved", "منشورة"], closed: ["status-pending", "مقفولة"] };
+  const setStat = (id, v) => { document.getElementById(id).textContent = v; };
+  const ltr = "font-family:var(--studio-mono); font-size:0.8rem; direction:ltr; unicode-bidi:plaintext;";
+
+  async function loadOverview() {
+    const team = document.getElementById("team-wrap"), tasks = document.getElementById("tasks-wrap");
+    try {
+      const { stats, tasks: tl, sessions } = await NMStudio.apiLeaderOverview();
+      setStat("stat-open", stats.openTasks);
+      // v15: total earning of the whole team (display only; a failure here never touches the rest of the page)
+      // one block of boxes PER TASK (not one total for everything)
+      const box = (label, v, sub) => `<div class="studio-card"><div class="studio-eyebrow">${label}</div><div class="studio-title" style="font-size:1.8rem;">${v}</div>${sub ? `<div class="studio-hint" style="margin-top:4px;">${sub}</div>` : ""}</div>`;
+      document.getElementById("task-boxes").innerHTML = !tl.length
+        ? `<div class="studio-card" style="margin-top:18px;"><div class="studio-empty"><div class="icon"></div><p>لم يربط مدير البرنامج رمزك بأي مهمة بعد.</p></div></div>`
+        : tl.map((t) => {
+            const ts = TASK_STATUS[t.status] || ["", t.status];
+            return `<div class="studio-card" style="margin-top:18px;">
+              <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;"><h3 style="margin:0;">${esc(t.title)}</h3><span class="studio-pill ${ts[0]}">${ts[1]}</span>${NMPrice.badge(t.price_usd)}${t.deadline_at ? NMDeadline.pill(t.deadline_at) : ""}${t.skip_qa === true ? `<span class="studio-pill" title="تُرسل التسليمات إلى مدير البرنامج مباشرة دون مراجعة الجودة">⏭️ بدون مراجعة الجودة</span>` : ""}</div>
+              <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(150px, 1fr)); gap:14px; margin-top:14px;">
+                ${box("التسجيل جارٍ لديهم", t.in_progress)}
+                ${box("اتراجع من خلالنا", t.reviewed_by_us, t.reviewed_by_us_delivered ? `منهم اتسلّم للشركة: ${t.reviewed_by_us_delivered}` : "")}
+                ${box("اتراجع من الشركة (فيه جمل إعادة)", t.reviewed_by_company)}
+                ${box("رفض نهائي", t.final_rejected)}
+                ${box("تسليمات مرفوضة", t.rejected)}
+              </div></div>`;
+          }).join("");
+
+      team.innerHTML = !sessions.length
+        ? `<div class="studio-empty"><div class="icon"></div><p>لم يسجل أحد برمزك بعد. أرسل رابط الأعضاء أعلاه.</p></div>`
+        : `<div class="studio-table-wrap"><table class="studio-table">
+            <thead><tr><th>العضو</th><th>التاسك</th><th>التقدّم</th><th>الحالة</th><th>ملاحظة</th></tr></thead>
+            <tbody>${sessions.map((x) => {
+              const CAT = {
+                company: ["status-rejected", "↩️ اتراجع من الشركة — محتاج إعادة"],
+                final: ["status-rejected", " رفض نهائي"],
+              };
+              const st = CAT[x.cat] || (x.status === "approved" && x.delivered ? ["status-approved", "📦 اتسلّم للشركة"] : x.status === "approved" ? (x.accepted_at ? ["status-approved", "✅ اكتملت"] : ["status-pending", "⏳ في انتظار الفيدباك"]) : (SESSION_STATUS[x.status] || ["", x.status]));
+              const showNote = x.status === "rejected" || x.cat === "company";
+              const left = showNote && x.rework_deadline ? NMStudio.timeLeft(x.rework_deadline) : null;
+              const note = showNote
+                ? `${esc(x.rejection_reason || "")}${left ? `<br><span style="${left.overdue ? "color:var(--studio-danger); font-weight:700;" : ""}">${esc(left.text)}</span>` : ""}`
+                : "—";
+              return `<tr>
+                <td><span class="studio-code">${esc(x.fake_name)}</span><br>${esc(x.real_name || "")}
+                  ${x.whatsapp ? `<br><span style="${ltr}">${esc(x.whatsapp)}</span>` : ""}
+                  ${x.email ? `<br><span style="${ltr}">${esc(x.email)}</span>` : ""}
+                  ${NMWork.tag(x.work_item)}</td>
+                <td>${esc(x.task_title)}${NMPrice.num(x.task_price) !== null ? `<br>${NMPrice.badge(x.task_price)}` : ""}</td>
+                <td><span style="${ltr}">${x.recorded} / ${x.total}</span></td>
+                <td><span class="studio-pill ${st[0]}">${st[1]}</span>${x.accepted_at ? `<div style="margin-top:6px;"><span class="studio-pill status-approved"> مقبول من الشركة</span></div>` : ""}</td>
+                <td>${note}</td>
+              </tr>`;
+            }).join("")}</tbody></table></div>`;
+
+      tasks.innerHTML = !tl.length
+        ? `<div class="studio-empty"><div class="icon"></div><p>لم يربط مدير البرنامج رمزك بأي مهمة بعد.</p></div>`
+        : `<div class="studio-table-wrap"><table class="studio-table">
+            <thead><tr><th>التاسك</th><th>السعر</th><th>الحالة</th><th>الأعضاء</th><th>بيسجّلوا</th><th>اتراجع من خلالنا</th><th>اتراجع من الشركة</th><th>رفض نهائي</th><th>مرفوضة</th><th>مقبول من الشركة</th></tr></thead>
+            <tbody>${tl.map((t) => {
+              const ts = TASK_STATUS[t.status] || ["", t.status];
+              return `<tr><td>${esc(t.title)}${t.skip_qa === true ? `<br><span class="studio-pill" title="تُرسل التسليمات إلى مدير البرنامج مباشرة دون مراجعة الجودة">⏭️ بدون مراجعة الجودة</span>` : ""}</td><td>${NMPrice.num(t.price_usd) !== null ? NMPrice.badge(t.price_usd) : "—"}</td><td><span class="studio-pill ${ts[0]}">${ts[1]}</span></td>
+                <td>${t.sessions}</td><td>${t.in_progress}</td><td>${t.reviewed_by_us}</td><td>${t.reviewed_by_company}</td><td>${t.final_rejected}</td><td>${t.rejected}</td><td>${t.accepted || 0}</td></tr>`;
+            }).join("")}</tbody></table></div>`;
+    } catch (err) {
+      const msg = `<div class="studio-empty"><p>${esc(err.message)}</p></div>`;
+      team.innerHTML = msg; tasks.innerHTML = msg; document.getElementById("task-boxes").innerHTML = msg;
+    }
+  }
+  if (user) loadOverview();
+  document.getElementById("refresh-btn").addEventListener("click", () => { loadOverview(); loadFeedback(); });
+
+  document.getElementById("logout-link").addEventListener("click", (e) => {
+    e.preventDefault();
+    NMStudio.logout();
+    location.href = "login.html";
+  });
+</script>
+</body>
+</html>

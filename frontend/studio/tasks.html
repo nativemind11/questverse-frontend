@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex,nofollow">
+<title>التاسكات المتاحة — Studio</title>
+<meta name="description" content="سجّل جملك الصوتية وسلّمها بسهولة · Record and submit voice tasks">
+<meta name="theme-color" content="#EAF0FF">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Questverse Studio">
+<meta property="og:locale" content="ar_AR">
+<meta property="og:title" content="التاسكات المتاحة — Studio">
+<meta property="og:description" content="سجّل جملك الصوتية وسلّمها بسهولة · Record and submit voice tasks">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="التاسكات المتاحة — Studio">
+<meta name="twitter:description" content="سجّل جملك الصوتية وسلّمها بسهولة · Record and submit voice tasks">
+<link rel="stylesheet" href="css/studio.css">
+<link rel="stylesheet" href="../workspace/css/shell.css">
+<link rel="stylesheet" href="css/studio-redesign.css">
+  <link rel="stylesheet" href="../workspace/css/qv-pro.css"><link rel="stylesheet" href="../workspace/css/qv-elite.css">
+<script src="../workspace/js/shell.js"></script>
+<script src="../workspace/js/config.js"></script>
+<script src="js/config.js"></script>
+<script src="js/studio-session.js"></script>
+<script src="js/studio-i18n-load.js"></script>
+</head>
+<body class="studio">
+
+<header class="studio-header">
+  <a href="index.html" style="text-decoration:none; color:inherit;"><div class="studio-logo"><img class="studio-logo-mark" src="assets/favicon.svg" alt="" width="26" height="26"> <span>Questverse</span> <span class="sub">Studio</span></div></a>
+  <nav id="header-account"></nav>
+</header>
+
+<main class="studio-shell wide">
+  <div class="studio-eyebrow">التاسكات المتاحة</div>
+  <h1 class="studio-title">اختار تاسك وابدأ تسجّل</h1>
+  <p class="studio-subtitle">اعمل حساب أو سجّل دخول، اختار تاسك، اختر رمز قائد فريقك، وابدأ تسجّل.</p>
+
+  <div id="tasks-wrap" class="tc-grid" style="margin-top:20px;">
+    <p class="studio-hint">جاري تحميل التاسكات...</p>
+  </div>
+
+  <!-- leader-code picker popup -->
+  <div id="picker-overlay" class="hidden" style="position:fixed; inset:0; background:rgba(0,0,0,0.6); display:flex; align-items:center; justify-content:center; padding:20px; z-index:50;">
+    <div class="studio-card" style="max-width:420px; width:100%; max-height:calc(100vh - 40px); max-height:calc(100dvh - 40px); display:flex; flex-direction:column;">
+      <h3 style="margin-top:0;" id="picker-title">اختر رمز قائد فريقك</h3>
+      <div id="picker-leaders" style="flex:1 1 auto; min-height:0; overflow-y:auto; -webkit-overflow-scrolling:touch; overscroll-behavior:contain;"></div>
+      <button class="studio-btn studio-btn-secondary studio-btn-block" style="margin-top:14px;" id="picker-close">إلغاء</button>
+    </div>
+  </div>
+</main>
+
+<script src="js/studio-talent.js"></script>
+<script src="js/studio-price.js"></script>
+<script src="js/studio-deadline.js"></script>
+<script src="js/studio-task-card.js"></script>
+<script>
+  let tasksCache = [];
+
+  async function loadTasks() {
+    const wrap = document.getElementById("tasks-wrap");
+    try {
+      tasksCache = await NMTalent.getTasks();
+      if (!tasksCache.length) {
+        wrap.innerHTML = `<div class="studio-empty"><div class="icon"></div><p>لا توجد مهام متاحة حاليًا. يُرجى العودة لاحقًا.</p></div>`;
+        return;
+      }
+      const wanted = new URLSearchParams(location.search).get("task");
+      tasksCache.sort((a, b) => (b.id === wanted) - (a.id === wanted));
+      wrap.innerHTML = tasksCache.map(t => NMTaskCard.html(t, {
+        button: `<button class="studio-btn studio-btn-primary studio-btn-block" onclick="openPicker('${t.id}')"><span>ابدأ التسجيل</span></button>`,
+      })).join("");
+      if (!wrap.innerHTML.trim()) wrap.innerHTML = `<div class="studio-empty"><div class="icon"></div><p>لا توجد مهام متاحة حاليًا. يُرجى العودة لاحقًا.</p></div>`;
+    } catch (err) {
+      wrap.innerHTML = `<div class="studio-empty" style="grid-column:1/-1"><div class="icon"></div><p>${err.message}</p><button type="button" class="studio-btn studio-btn-secondary" id="tasks-retry">إعادة المحاولة</button></div>`;
+      document.getElementById("tasks-retry").onclick = () => { wrap.innerHTML = `<p class="studio-hint">جاري تحميل التاسكات...</p>`; loadTasks(); };
+    }
+  }
+
+  async function openPicker(taskId) {
+    const overlay = document.getElementById("picker-overlay");
+    const leadersBox = document.getElementById("picker-leaders");
+    leadersBox.innerHTML = `<p class="studio-hint">جاري التحميل...</p>`;
+    overlay.classList.remove("hidden");
+    try {
+      const detail = await NMTalent.getTaskDetail(taskId);
+      if (detail.task.direct) { goToSetup(taskId, null); return; }      // direct task: no leader to pick
+      if (!detail.leaders.length) {
+        leadersBox.innerHTML = `<p class="studio-hint mb-0">لا توجد رموز قادة فرق متاحة لهذه المهمة حاليًا.</p>`;
+        return;
+      }
+      // Link from a leader (tasks.html?leader=L001): go straight in with that leader's code.
+      const wanted = (new URLSearchParams(location.search).get("leader") || "").trim().toUpperCase();
+      const match = wanted && detail.leaders.find(l => String(l.leader_code).toUpperCase() === wanted);
+      if (match) { goToSetup(taskId, match.id); return; }
+      // v4: a leader whose quota is used up (every boys / girls slot full or 0) is shown as full, not clickable
+      const leaderFull = (id) => { const ls = detail.leaderSlots && detail.leaderSlots[id]; return !!(ls && ls.limited && ls.slots.every(x => x.max === 0 || x.remaining <= 0)); };
+      leadersBox.innerHTML = detail.leaders.map(l => leaderFull(l.id) ? `
+        <button type="button" class="studio-btn studio-btn-secondary studio-btn-block" style="margin-bottom:8px; justify-content:flex-start;" disabled>
+          <span class="studio-code">${l.leader_code}</span> <small><span>تم الاكتفاء</span></small>
+        </button>` : `
+        <button type="button" class="studio-btn studio-btn-secondary studio-btn-block" style="margin-bottom:8px; justify-content:flex-start;"
+          onclick="goToSetup('${taskId}', '${l.id}')">
+          <span class="studio-code">${l.leader_code}</span>
+        </button>`).join("");
+    } catch (err) {
+      leadersBox.innerHTML = `<p class="studio-error" style="display:block;">${err.message}</p>`;
+    }
+  }
+
+  function goToSetup(taskId, leaderId) {
+    const setupUrl = `talent-setup.html?taskId=${taskId}` + (leaderId ? `&leaderId=${leaderId}` : "");
+    if (!NMTalent.authToken()) {
+      QVStudio.toSignIn(new URL(setupUrl, location.href).pathname + new URL(setupUrl, location.href).search);
+      return;
+    }
+    location.href = setupUrl;
+  }
+
+  document.getElementById("picker-close").addEventListener("click", () => {
+    document.getElementById("picker-overlay").classList.add("hidden");
+  });
+
+  function escapeHtml(s) {
+    const div = document.createElement("div");
+    div.textContent = s;
+    return div.innerHTML;
+  }
+
+  // v14: a task whose deadline just ran out was removed by the countdown; reload so the list (and the empty message) is right
+  window.nmOnTaskExpired = loadTasks;
+  window.openPicker = openPicker;
+  window.goToSetup = goToSetup;
+  loadTasks();
+
+  function renderAccount() {
+    const talent = NMTalent.currentTalent();
+    document.getElementById("header-account").innerHTML = talent
+      ? `<a href="talent-dashboard.html"> ${escapeHtml(talent.name)}</a>`
+      : QVStudio.read()
+        ? `<a href="index.html"> حسابي</a>`
+        : `<a href="login.html?next=${encodeURIComponent("tasks.html" + location.search)}">تسجيل الدخول</a>`;
+  }
+  renderAccount();
+  if (QVStudio.read() && !QVStudio.cached()) QVStudio.me().then(renderAccount).catch(() => {});
+</script>
+</body>
+</html>

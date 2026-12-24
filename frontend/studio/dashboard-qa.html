@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex,nofollow">
+<title>لوحة مراجع جودة — Studio</title>
+<meta name="description" content="سجّل جملك الصوتية وسلّمها بسهولة · Record and submit voice tasks">
+<meta name="theme-color" content="#EAF0FF">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Questverse Studio">
+<meta property="og:locale" content="ar_AR">
+<meta property="og:title" content="لوحة مراجع جودة — Studio">
+<meta property="og:description" content="سجّل جملك الصوتية وسلّمها بسهولة · Record and submit voice tasks">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="لوحة مراجع جودة — Studio">
+<meta name="twitter:description" content="سجّل جملك الصوتية وسلّمها بسهولة · Record and submit voice tasks">
+<link rel="stylesheet" href="css/studio.css">
+<link rel="stylesheet" href="../workspace/css/shell.css">
+<link rel="stylesheet" href="css/studio-redesign.css">
+  <link rel="stylesheet" href="../workspace/css/qv-pro.css"><link rel="stylesheet" href="../workspace/css/qv-elite.css">
+<script src="../workspace/js/shell.js"></script>
+<script src="../workspace/js/config.js"></script>
+<script src="js/config.js"></script>
+<script src="js/studio-session.js"></script>
+<script src="js/studio-i18n-load.js"></script>
+<style>
+  .qa-toolbar { display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-top:18px; }
+  .qa-toolbar input[type=search] { flex:1; min-width:180px; background:var(--studio-surface-2); border:1px solid var(--studio-border); color:var(--studio-text); border-radius:10px; padding:10px 13px; font-family:inherit; font-size:0.92rem; }
+  .qa-summary { color:var(--studio-text-muted); font-size:0.88rem; margin-top:12px; }
+  .qa-box { padding:0; margin-top:14px; overflow:hidden; }
+  .qa-box-head { display:flex; align-items:center; gap:12px; flex-wrap:wrap; width:100%; background:transparent; border:0; color:inherit; font-family:inherit; text-align:start; padding:16px 20px; cursor:pointer; }
+  .qa-box-head:hover { background:var(--studio-surface-2); }
+  .qa-box-title { font-weight:800; font-size:1.05rem; flex:1; min-width:160px; }
+  .qa-box-meta { display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+  .qa-chevron { color:var(--studio-text-muted); transition:transform .15s; }
+  html[dir=ltr] .qa-chevron { transform:rotate(180deg); }   /* closed: points forward (right in English, left in Arabic) */
+  .qa-box.open .qa-chevron { transform:rotate(-90deg); }      /* open: points down in both */
+  .qa-box-body { display:none; border-top:1px solid var(--studio-border); padding:14px 20px 18px; }
+  .qa-box.open .qa-box-body { display:block; }
+  .qa-chips { display:flex; gap:6px; flex-wrap:wrap; margin-bottom:12px; align-items:center; }
+  .qa-chip { cursor:pointer; font-family:inherit; }
+  .qa-chip.active { color:var(--studio-accent-text); border-color:var(--studio-accent); background:var(--studio-accent-dim); }
+  .qa-box-actions { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px; }
+  .qa-resub { color:var(--studio-warn); border-color:var(--studio-warn); }
+</style>
+</head>
+<body class="studio">
+
+<header class="studio-header">
+  <div class="studio-logo"><img class="studio-logo-mark" src="assets/favicon.svg" alt="" width="26" height="26"> <span>Questverse</span> <span class="sub">Studio</span></div>
+  <nav>
+    <span id="qa-name" style="color:var(--studio-text-muted);"></span>
+    <a href="#" id="logout-link" class="studio-btn studio-btn-secondary" style="padding:8px 16px;">خروج</a>
+  </nav>
+</header>
+
+<main class="studio-shell wide">
+  <div class="studio-eyebrow">لوحة المراجعة</div>
+  <h1 class="studio-title">تسليمات بانتظار المراجعة</h1>
+
+  <div id="share-links" style="margin-top:18px;"></div>
+
+  <div class="qa-toolbar" id="qa-toolbar" style="display:none;">
+    <input type="search" id="qa-search" placeholder="ابحث باسم التاسك..." autocomplete="off">
+    <button type="button" class="studio-btn studio-btn-secondary" id="qa-open-all" style="padding:8px 14px;">فتح الكل</button>
+    <button type="button" class="studio-btn studio-btn-secondary" id="qa-close-all" style="padding:8px 14px;">قفل الكل</button>
+  </div>
+  <div class="qa-summary" id="qa-summary"></div>
+
+  <div id="pending-wrap" style="margin-top:6px;">
+    <div class="studio-card"><p class="studio-hint">جاري التحميل...</p></div>
+  </div>
+
+  <!-- quick "reject fully" reason prompt -->
+  <div id="reject-overlay" class="hidden" style="position:fixed; inset:0; background:rgba(0,0,0,0.6); display:flex; align-items:center; justify-content:center; padding:20px; z-index:50;">
+    <div class="studio-card" style="max-width:420px; width:100%;">
+      <h3 style="margin-top:0;">رفض التسليم كله</h3>
+      <div class="studio-field">
+        <label for="reject-reason-input">السبب (اختياري)</label>
+        <textarea id="reject-reason-input" rows="3"></textarea>
+      </div>
+      <p class="studio-error" id="reject-error"></p>
+      <div style="display:flex; gap:10px;">
+        <button type="button" class="studio-btn studio-btn-secondary studio-btn-block" id="reject-cancel">إلغاء</button>
+        <button type="button" class="studio-btn studio-btn-danger studio-btn-block" id="reject-confirm">تأكيد الرفض</button>
+      </div>
+    </div>
+  </div>
+</main>
+
+<script src="js/studio-shared.js"></script>
+<script src="js/studio-share.js"></script>
+<script>
+  const user = NMStudio.requireStudioRole("qa");
+  if (user) document.getElementById("qa-name").textContent = user.name;
+  if (user) StudioShare.mount("share-links");
+  document.getElementById("logout-link").addEventListener("click", (e) => {
+    e.preventDefault();
+    NMStudio.logout();
+    location.href = "login.html";
+  });
+
+  const GENDER_LABELS = { male: "ذكر", female: "أنثى" };
+  let rejectTargetId = null;
+
+  // ---- boxes: ONE BOX PER TASK NAME (every submission of every task with that name, from any leader) ----
+  const state = { boxes: [], open: loadOpen(), filter: {}, q: "" };
+  let hadSavedOpen = state.open.size > 0;
+
+  function loadOpen() { try { return new Set(JSON.parse(sessionStorage.getItem("qa_open_boxes") || "[]")); } catch (_) { return new Set(); } }
+  function saveOpen() { try { sessionStorage.setItem("qa_open_boxes", JSON.stringify(Array.from(state.open))); } catch (_) {} }
+  const norm = (t) => String(t || "").normalize("NFKC").replace(/\s+/g, " ").trim().toLowerCase();
+
+  // minutes -> hours -> days; every text sits in its own <span> so the English switch can translate it
+  function waitHtml(iso) {
+    const ms = Date.now() - new Date(iso).getTime();
+    if (!isFinite(ms)) return "";
+    const m = Math.max(Math.floor(ms / 60000), 1);
+    if (m < 60) return `<span>منتظر من ${m} دقيقة</span>`;
+    const h = Math.floor(m / 60);
+    if (h < 48) return `<span>منتظر من ${h} ساعة</span>`;
+    return `<span>منتظر من ${Math.floor(h / 24)} يوم</span>`;
+  }
+
+  async function fetchBoxes() {
+    try {
+      const d = await NMStudio.apiGetPendingBoxes();
+      return d.boxes || [];
+    } catch (err) {
+      if (err.status !== 404) throw err;
+      // the server has not been updated yet: build the same boxes here from the old flat list
+      const flat = await NMStudio.apiGetPendingReviews();
+      const map = new Map();
+      for (const r of flat) {
+        const key = norm(r.task_title) || "__untitled__";
+        if (!map.has(key)) map.set(key, { key, title: String(r.task_title || "").replace(/\s+/g, " ").trim() || "—", taskCount: null, sessions: [] });
+        map.get(key).sessions.push({ ...r, resubmitted: false });
+      }
+      const boxes = Array.from(map.values());
+      boxes.forEach((b) => {
+        b.pending = b.sessions.length;
+        b.leaders = Array.from(new Set(b.sessions.map((x) => x.leader_code))).sort();
+        b.oldest = b.sessions[0] && b.sessions[0].updated_at;
+      });
+      return boxes;
+    }
+  }
+
+  async function loadPending() {
+    const wrap = document.getElementById("pending-wrap");
+    try {
+      state.boxes = await fetchBoxes();
+      if (!hadSavedOpen && state.boxes.length) state.open.add(state.boxes[0].key);   // first visit: the box that waited longest is open
+      hadSavedOpen = true;
+      render();
+    } catch (err) {
+      wrap.innerHTML = `<div class="studio-empty"><p>${escapeHtml(err.message)}</p></div>`;
+    }
+  }
+
+  function render() {
+    const wrap = document.getElementById("pending-wrap");
+    const total = state.boxes.reduce((n, b) => n + b.sessions.length, 0);
+    document.getElementById("qa-toolbar").style.display = state.boxes.length ? "flex" : "none";
+    document.getElementById("qa-summary").innerHTML = state.boxes.length
+      ? `<span>${total} تسليم منتظر في ${state.boxes.length} تاسك</span>` : "";
+    if (!state.boxes.length) {
+      wrap.innerHTML = `<div class="studio-card"><div class="studio-empty"><div class="icon"></div><p>لا توجد تسليمات بانتظار المراجعة حاليًا.</p></div></div>`;
+      return;
+    }
+    const q = norm(state.q);
+    const shown = state.boxes.filter((b) => !q || norm(b.title).includes(q));
+    if (!shown.length) {
+      wrap.innerHTML = `<div class="studio-card"><div class="studio-empty"><p>لا توجد نتائج بهذا الاسم.</p></div></div>`;
+      return;
+    }
+    wrap.innerHTML = shown.map((b) => boxHtml(b, state.boxes.indexOf(b))).join("");
+  }
+
+  function boxHtml(b, i) {
+    const open = state.open.has(b.key);
+    const f = state.filter[b.key] || "";
+    const sessions = b.sessions.filter((s) => !f || s.leader_code === f);
+    const multiLeader = (b.leaders || []).length > 1;
+    const oldest = b.sessions[0] ? waitHtml(b.sessions[0].updated_at || b.sessions[0].created_at) : "";
+    const head = `
+      <button type="button" class="qa-box-head" data-act="toggle" data-bi="${i}">
+        <span class="qa-chevron">◀</span>
+        <span class="qa-box-title">${escapeHtml(b.title)}</span>
+        <span class="qa-box-meta">
+          <span class="studio-pill status-pending">${b.sessions.length} تسليم</span>
+          ${b.taskCount > 1 ? `<span class="studio-pill">${b.taskCount} تاسكات بنفس الاسم</span>` : ""}
+          ${(b.leaders || []).map((c) => `<span class="studio-code">${escapeHtml(c)}</span>`).join("")}
+          <span class="studio-hint" style="margin:0;">${oldest}</span>
+        </span>
+      </button>`;
+    if (!open) return `<div class="studio-card qa-box" id="box-${i}">${head}</div>`;
+
+    const chips = multiLeader ? `
+      <div class="qa-chips">
+        <button type="button" class="studio-pill qa-chip ${f ? "" : "active"}" data-act="leader" data-bi="${i}" data-leader=""><span>الكل</span></button>
+        ${b.leaders.map((c) => `<button type="button" class="studio-pill qa-chip ${f === c ? "active" : ""}" data-act="leader" data-bi="${i}" data-leader="${escapeHtml(c)}">${escapeHtml(c)}</button>`).join("")}
+      </div>` : "";
+    const first = sessions[0];
+    const body = `
+      <div class="qa-box-body">
+        ${chips}
+        ${first ? `<div class="qa-box-actions"><a class="studio-btn studio-btn-primary" style="padding:7px 14px; font-size:0.82rem;" href="qa-review.html?session=${first.id}">▶ <span>ابدأ بأقدم تسليم</span></a></div>` : ""}
+        <div class="studio-table-wrap">
+          <table class="studio-table">
+            <thead><tr><th>قائد الفريق</th><th>الاسم المستعار</th><th>النوع</th><th>الجمل</th><th>الانتظار</th><th></th></tr></thead>
+            <tbody>
+              ${sessions.map((s) => `
+                <tr id="row-${s.id}">
+                  <td><span class="studio-code">${escapeHtml(s.leader_code)}</span></td>
+                  <td>${escapeHtml(s.fake_name)} ${s.resubmitted ? `<span class="studio-pill qa-resub">إعادة تسليم</span>` : ""}</td>
+                  <td>${GENDER_LABELS[s.gender] || escapeHtml(s.gender)}</td>
+                  <td>${s.sample_count}</td>
+                  <td>${waitHtml(s.updated_at || s.created_at)}</td>
+                  <td style="display:flex; gap:6px; flex-wrap:wrap;">
+                    <a href="qa-review.html?session=${s.id}" class="studio-btn studio-btn-secondary" style="padding:5px 10px; font-size:0.75rem;"> دخول</a>
+                    <button class="studio-btn studio-btn-primary" style="padding:5px 10px; font-size:0.75rem;" onclick="quickApprove('${s.id}')"> قبول</button>
+                    <button class="studio-btn studio-btn-danger" style="padding:5px 10px; font-size:0.75rem;" onclick="openRejectPrompt('${s.id}')"> رفض تمامًا</button>
+                    <a href="qa-review.html?session=${s.id}" class="studio-btn studio-btn-secondary" style="padding:5px 10px; font-size:0.75rem;"> رفض مع سبب</a>
+                  </td>
+                </tr>`).join("")}
+            </tbody>
+          </table>
+        </div>
+      </div>`;
+    return `<div class="studio-card qa-box open" id="box-${i}">${head}${body}</div>`;
+  }
+
+  // a decided submission leaves its box; an empty box disappears
+  function removeSession(sessionId) {
+    for (const b of state.boxes) {
+      const idx = b.sessions.findIndex((s) => s.id === sessionId);
+      if (idx === -1) continue;
+      b.sessions.splice(idx, 1);
+      b.pending = b.sessions.length;
+      b.leaders = Array.from(new Set(b.sessions.map((s) => s.leader_code))).sort();
+      if (state.filter[b.key] && !b.leaders.includes(state.filter[b.key])) delete state.filter[b.key];
+      break;
+    }
+    state.boxes = state.boxes.filter((b) => b.sessions.length);
+    render();
+  }
+
+  document.getElementById("pending-wrap").addEventListener("click", (e) => {
+    const el = e.target.closest("[data-act]");
+    if (!el) return;
+    const b = state.boxes[Number(el.dataset.bi)];
+    if (!b) return;
+    if (el.dataset.act === "toggle") {
+      if (state.open.has(b.key)) state.open.delete(b.key); else state.open.add(b.key);
+      saveOpen();
+    } else if (el.dataset.act === "leader") {
+      if (el.dataset.leader) state.filter[b.key] = el.dataset.leader; else delete state.filter[b.key];
+    }
+    render();
+  });
+  document.getElementById("qa-search").addEventListener("input", (e) => { state.q = e.target.value; render(); });
+  document.getElementById("qa-open-all").addEventListener("click", () => { state.boxes.forEach((b) => state.open.add(b.key)); saveOpen(); render(); });
+  document.getElementById("qa-close-all").addEventListener("click", () => { state.open.clear(); saveOpen(); render(); });
+
+  async function quickApprove(sessionId) {
+    if (!confirm("هل تريد قبول هذا التسليم بجميع تسجيلاته؟")) return;
+    try {
+      await NMStudio.apiApproveSession(sessionId);
+      removeSession(sessionId);
+    } catch (err) {
+      alert(err.message);
+    }
+  }
+
+  function openRejectPrompt(sessionId) {
+    rejectTargetId = sessionId;
+    document.getElementById("reject-reason-input").value = "";
+    document.getElementById("reject-error").style.display = "none";
+    document.getElementById("reject-overlay").classList.remove("hidden");
+  }
+
+  document.getElementById("reject-cancel").addEventListener("click", () => {
+    document.getElementById("reject-overlay").classList.add("hidden");
+  });
+
+  document.getElementById("reject-confirm").addEventListener("click", async () => {
+    const errorBox = document.getElementById("reject-error");
+    errorBox.style.display = "none";
+    const btn = document.getElementById("reject-confirm");
+    btn.disabled = true; btn.textContent = "جاري الرفض...";
+    try {
+      const reason = document.getElementById("reject-reason-input").value.trim();
+      await NMStudio.apiRejectAllSession(rejectTargetId, reason || "التسجيل كله محتاج إعادة");
+      removeSession(rejectTargetId);
+      document.getElementById("reject-overlay").classList.add("hidden");
+    } catch (err) {
+      errorBox.textContent = err.message;
+      errorBox.style.display = "block";
+    } finally {
+      btn.disabled = false; btn.textContent = "تأكيد الرفض";
+    }
+  });
+
+  function escapeHtml(s) {
+    const div = document.createElement("div");
+    div.textContent = s;
+    return div.innerHTML;
+  }
+
+  window.quickApprove = quickApprove;
+  window.openRejectPrompt = openRejectPrompt;
+  loadPending();
+</script>
+</body>
+</html>
