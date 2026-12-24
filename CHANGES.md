@@ -251,3 +251,10 @@ RUN: a script confirmed all 18 pages with a header carry the new logo, all 21 pa
 - Services hero cubes: fewer (90) and a tighter orbit so they no longer run under the headline; scene shifted right.
 - About "A community, not a crowd": globe pulled back a little and a soft scrim sits behind the caption text in dark mode.
 - Sticky "Request a quote" pill now appears only while scrolling up, so it stops covering content while reading.
+
+## Studio + Workspace redesign
+- New `workspace/css/qv-pro.css`, linked last in every Studio and Workspace page (the 4 Studio redirect stubs have no CSS and are untouched). Same blue family as the main site, dark by default, light supported.
+- Sign-in / sign-up / reset pages: split screen with a brand panel (glow, rings, dots, tagline in English or Arabic) and a larger glass card; single-column on mobile.
+- Cards (hairline highlight, glass), gradient primary buttons, 12px fields with a soft blue focus glow, calmer tables, pill badges, segmented tabs, gradient avatar, sidebar active item with accent bar, blurred top bar.
+- `workspace/js/ui.js`: `authPage()` adds the decorative brand statement.
+- To revert: remove the `qv-pro.css` link line from the HTML files.

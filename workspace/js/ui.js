@@ -44,6 +44,7 @@
     var app = $("#app");
     app.className = "auth";
     app.innerHTML = '<div class="auth-top">' + brand("signin.html") + '<span class="actions">' + langSelect() + window.QVShell.themeButton() + "</span></div>" +
+      '<aside class="auth-art" aria-hidden="true"><b>' + (document.documentElement.lang === "ar" ? "\u0627\u0644\u0637\u0644\u0627\u0642\u0629 \u0627\u0644\u0628\u0634\u0631\u064a\u0629\u060c<br>\u0645\u062f\u0645\u062c\u0629 \u0641\u064a \u0628\u064a\u0627\u0646\u0627\u062a \u0627\u0644\u0630\u0643\u0627\u0621 \u0627\u0644\u0627\u0635\u0637\u0646\u0627\u0639\u064a." : "Human fluency,<br>engineered into AI data.") + "</b></aside>" +
       '<div class="card">' + html + "</div>" +
       '<p class="auth-foot">' + esc(t("foot.line", { year: new Date().getFullYear() })) + "</p>";
     wireLang();
