@@ -130,3 +130,14 @@ html[lang="ar"] #recorder-box #submit-card::before{content:"الخطوة ٣: ا�
 #sample-number{font-size:1rem;font-variant-numeric:tabular-nums}
 .rec-keys,.rec-privacy{font-size:.82rem;color:var(--a-faint);text-align:center;margin-block:1rem 0}
 @media (hover:none){.rec-keys{display:none}}
+/* compact sidebar so every item fits on short laptop screens */
+@media (min-width:961px) and (max-height:820px){
+  .qvs-side{padding-block:10px}
+  .qvs-side nav{padding-block:0;gap:0;margin:0}
+  .qvs-side nav a,.qvs-side nav a:link{padding-block:.34rem;font-size:.88rem}
+  .qvs-side .qvs-group{margin-block:.5rem .15rem;font-size:.7rem}
+}
+.qvs-side{scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.18) transparent}
+.home-actions{display:flex;flex-wrap:wrap;gap:10px;margin-block-start:1rem}
+.home-actions .btn{display:inline-flex;align-items:center;text-decoration:none}
+.home-actions .btn-primary,.home-actions .btn-primary:hover{color:var(--a-accent-ink)}
