@@ -323,7 +323,7 @@
           <span class="studio-hint mb-0" id="bulk-audio-count">0 جملة متحددة</span>
           <div style="display:flex; align-items:center; gap:8px;">
             <input type="file" accept="audio/*" id="bulk-audio-file" class="hidden">
-            <button type="button" class="studio-btn studio-btn-primary" style="padding:8px 16px; font-size:0.85rem;" id="bulk-audio-btn" disabled>🎵 رفع سامبل مشترك للمحدّد</button>
+            <button type="button" class="studio-btn studio-btn-primary" style="padding:8px 16px; font-size:0.85rem;" id="bulk-audio-btn" disabled> رفع سامبل مشترك للمحدّد</button>
           </div>
         </div>
         <p class="studio-error" id="sample-error"></p>
@@ -337,7 +337,7 @@
       <p class="studio-hint" style="margin-top:0;" id="publish-status"></p>
       <p class="studio-error" id="publish-error"></p>
       <p class="studio-success" id="publish-success"></p>
-      <button type="button" class="studio-btn studio-btn-primary studio-btn-block" id="publish-btn">🚀 نشر التاسك للأعضاء</button>
+      <button type="button" class="studio-btn studio-btn-primary studio-btn-block" id="publish-btn"> نشر التاسك للأعضاء</button>
       <a href="dashboard-head-leader.html" class="studio-btn studio-btn-secondary studio-btn-block" style="margin-top:10px;">الرجوع للوحة التحكم</a>
     </div>
 
@@ -418,7 +418,7 @@
   function renderLock() {
     const on = !!task.password_protected;
     $("lock-state").textContent = on
-      ? "🔒 التاسك ده محمي بكلمة سر. كلمة السر مش بتتعرض، تقدر تحط واحدة جديدة أو تلغي الحماية."
+      ? " التاسك ده محمي بكلمة سر. كلمة السر مش بتتعرض، تقدر تحط واحدة جديدة أو تلغي الحماية."
       : "التاسك ده مفتوح من غير كلمة سر. لو حطيت كلمة سر، أي حد يفتح التاسك هيتطلب منه يكتبه الأول.";
     $("lock-save").textContent = on ? "تغيير كلمة السر" : "حفظ كلمة السر";
     $("lock-remove").classList.toggle("hidden", !on);
@@ -648,7 +648,7 @@
             ${s.audio_url ? `<span class="studio-pill status-approved">✓ اترفع</span>` : ""}
             <input type="file" accept="audio/*" class="hidden" data-up="${s.id}">
             <button type="button" class="studio-btn studio-btn-secondary" style="padding:6px 12px; font-size:0.8rem;" data-edit-text="${s.id}">✏️ نص الجملة</button>
-            <button type="button" class="studio-btn studio-btn-secondary" style="padding:6px 12px; font-size:0.8rem;" data-pick="${s.id}">🎵 ${s.audio_url ? "استبدال" : "إضافة سامبل"}</button>
+            <button type="button" class="studio-btn studio-btn-secondary" style="padding:6px 12px; font-size:0.8rem;" data-pick="${s.id}"> ${s.audio_url ? "استبدال" : "إضافة سامبل"}</button>
           </div>
         </div>
         ${s.audio_url ? `<audio controls preload="none" style="width:100%; margin-top:10px;" src="${refAudioUrl(s.id)}"></audio>` : ""}
@@ -687,7 +687,7 @@
     const btn = $("bulk-audio-btn"); btn.disabled = true; btn.textContent = "جاري الرفع...";
     try { samples = (await NMStudio.apiUploadBulkSampleAudio(taskId, ids, file)).samples; renderSamples(); }
     catch (err) { showMsg("sample-error", err.message); }
-    finally { btn.textContent = "🎵 رفع سامبل مشترك للمحدّد"; this.value = ""; updateBulkCount(); }
+    finally { btn.textContent = " رفع سامبل مشترك للمحدّد"; this.value = ""; updateBulkCount(); }
   });
 
   // ------------------------------------------------------------- 3b/3c) system, scripts, codes

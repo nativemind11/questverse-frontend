@@ -74,7 +74,7 @@
 
   <div id="recorder-box" class="hidden">
     <div id="rework-banner" class="hidden studio-card" style="background:#FFF4DD; border-color:var(--studio-warn); margin-bottom:16px;">
-      <p class="mb-0" style="color:var(--studio-warn); font-weight:700;">⚠️ التاسك ده محتاج إعادة لبعض الجمل بس</p>
+      <p class="mb-0" style="color:var(--studio-warn); font-weight:700;"> التاسك ده محتاج إعادة لبعض الجمل بس</p>
       <p class="studio-hint mb-0" id="rework-reason-text" style="margin-top:4px;"></p>
       <ol id="rework-list" style="list-style:none; padding:0; margin:10px 0 0;"></ol>
       <p class="mb-0" id="rework-deadline-text" style="margin-top:6px; font-weight:700;"></p>
@@ -83,7 +83,7 @@
     <div id="task-price-line" class="hidden" style="margin-bottom:12px;"></div>
 
     <div class="studio-card hidden" id="instructions-card" style="margin-bottom:16px; border-color:var(--studio-accent);">
-      <div class="studio-eyebrow">📋 تعليمات التاسك</div>
+      <div class="studio-eyebrow"> تعليمات التاسك</div>
       <p id="instructions-text" style="white-space:pre-wrap; line-height:1.9; margin:8px 0 16px;"></p>
       <button type="button" class="studio-btn studio-btn-primary studio-btn-block" id="instructions-ok">فهمت — ابدأ التسجيل</button>
     </div>
@@ -97,7 +97,7 @@
         <select id="mic-select"><option value="">الافتراضي</option></select>
       </div>
       <div class="rec-meter"><div class="rec-meter-fill" id="meter-fill"></div></div>
-      <button type="button" class="studio-btn studio-btn-secondary" id="mic-test-btn">🎚️ اختبار الميكروفون والضوضاء</button>
+      <button type="button" class="studio-btn studio-btn-secondary" id="mic-test-btn"> اختبار الميكروفون والضوضاء</button>
       <div id="mic-test-result" class="rec-note"></div>
       <p class="studio-error" id="setup-error"></p>
     </div>
@@ -111,10 +111,10 @@
       <div class="rec-sentence" id="sentence-text">—</div>
 
       <div id="reference-audio-wrap" class="hidden text-center" style="margin-bottom:18px;">
-        <p class="studio-hint">🔊 اسمع السامبل المرجعي الأول:</p>
+        <p class="studio-hint"> اسمع السامبل المرجعي الأول:</p>
         <audio id="reference-audio" controls preload="auto" style="width:100%;"></audio>
         <p class="studio-error hidden" id="reference-error" style="display:block;">تعذر تحميل السامبل.</p>
-        <button type="button" class="studio-btn studio-btn-secondary hidden" id="reference-retry" style="margin-top:6px;">🔄 إعادة تحميل السامبل</button>
+        <button type="button" class="studio-btn studio-btn-secondary hidden" id="reference-retry" style="margin-top:6px;"> إعادة تحميل السامبل</button>
       </div>
 
       <canvas id="waveform-canvas" style="width:100%; height:80px; display:block; margin-bottom:10px;"></canvas>
@@ -131,8 +131,8 @@
         <audio id="playback-audio" style="display:none;"></audio>
         <div class="rec-controls-row">
           <button type="button" class="studio-btn studio-btn-secondary" id="play-btn">▶️ اسمع</button>
-          <button type="button" class="studio-btn studio-btn-secondary" id="retake-btn">🔁 إعادة</button>
-          <button type="button" class="studio-btn studio-btn-primary" id="confirm-btn">✅ استخدم التسجيل ده</button>
+          <button type="button" class="studio-btn studio-btn-secondary" id="retake-btn"> إعادة</button>
+          <button type="button" class="studio-btn studio-btn-primary" id="confirm-btn"> استخدم التسجيل ده</button>
         </div>
       </div>
 
@@ -148,20 +148,20 @@
 
     <div class="studio-card" id="submit-card" style="margin-top:18px; text-align:center;">
       <p class="studio-subtitle" id="submit-hint">خلّص كل الجمل عشان تقدر تسلّم التاسك.</p>
-      <button type="button" class="studio-btn studio-btn-primary studio-btn-block" id="submit-btn" disabled>📦 تجهيز وتسليم التاسك</button>
+      <button type="button" class="studio-btn studio-btn-primary studio-btn-block" id="submit-btn" disabled> تجهيز وتسليم التاسك</button>
       <p class="studio-error" id="submit-error"></p>
     </div>
   </div>
 
   <div id="expired-box" class="hidden studio-card text-center" style="border-color:var(--studio-danger);">
-    <div style="font-size:2.6rem;">⛔</div>
+    <div style="font-size:2.6rem;"></div>
     <h2 class="studio-title" id="expired-title">انتهت مهلة الإعادة</h2>
     <p class="studio-subtitle" id="expired-text">مهلة الإعادة خلصت من غير ما التسجيلات المطلوبة تتسلّم، فالاسم اتسحب منك واتاح لحد تاني. تقدر تبدأ تسجيل جديد من قايمة التاسكات.</p>
     <a href="tasks.html" class="studio-btn studio-btn-primary">قايمة التاسكات</a>
   </div>
 
   <div id="done-box" class="hidden studio-card text-center">
-    <div style="font-size:2.6rem;">🎉</div>
+    <div style="font-size:2.6rem;"></div>
     <h2 class="studio-title">تم التسليم بنجاح!</h2>
     <p class="studio-subtitle" id="done-text-qa">شكرًا على وقتك. التسجيلات بتاعتك راحت للمراجعة دلوقتي.</p>
     <p class="studio-subtitle hidden" id="done-text-direct">شكرًا على وقتك. التسجيلات بتاعتك اتسلّمت.</p>
@@ -243,7 +243,7 @@
         format: String(rs.format || "wav").toLowerCase(),
         channels: rs.channels === "stereo" ? "stereo" : "mono",
       };
-      $("fake-name-pill").textContent = `🎭 ${session.fake_name}`;
+      $("fake-name-pill").textContent = ` ${session.fake_name}`;
       $("loading-box").classList.add("hidden");
 
       if (session.status === "expired") {
@@ -322,7 +322,7 @@
         <span class="studio-code">${i + 1}</span>
         <div style="flex:1;"><div>${reasonHtml(String(s.sentence_name || ""))}</div>
           ${s.qa_reason ? `<div class="studio-hint"><span>السبب:</span> ${reasonHtml(s.qa_reason)}</div>` : ""}</div>
-        <span>${isSampleDone(s) ? "✅" : s.queued ? "⏫" : ""}</span>
+        <span>${isSampleDone(s) ? "" : s.queued ? "⏫" : ""}</span>
       </li>`).join("");
     box.querySelectorAll("li").forEach((li) => li.addEventListener("click", () => {
       if (isRecording) return;
@@ -350,7 +350,7 @@
         : (reworkMode ? "كل الجمل المطلوبة اتسجّلت! جاهز تبعتها تاني." : "كل الجمل اتسجّلت! جاهز تسلّم."));
     const banner = $("pending-banner");
     if (queued) {
-      banner.textContent = `📡 ${queued} تسجيل محفوظ على جهازك ومستني اتصال النت — هيترفع لوحده أول ما النت يرجع. متقفلش الصفحة لحد ما يخلص.`;
+      banner.textContent = ` ${queued} تسجيل محفوظ على جهازك ومستني اتصال النت — هيترفع لوحده أول ما النت يرجع. متقفلش الصفحة لحد ما يخلص.`;
       banner.classList.remove("hidden");
     } else {
       banner.classList.add("hidden");
@@ -408,7 +408,7 @@
     $("sample-number").textContent = `جملة ${currentIndex + 1} من ${activeSamples.length}`;
     $("sentence-text").textContent = s.sentence_name;
     const rs = $("sample-reason");
-    if (reworkMode && s.qa_reason) { rs.innerHTML = `⚠️ <span>السبب:</span> ${reasonHtml(s.qa_reason)}`; rs.classList.remove("hidden"); } else rs.classList.add("hidden");
+    if (reworkMode && s.qa_reason) { rs.innerHTML = ` <span>السبب:</span> ${reasonHtml(s.qa_reason)}`; rs.classList.remove("hidden"); } else rs.classList.add("hidden");
 
     loadReference(s);
 
@@ -535,9 +535,9 @@
     btn.disabled = true;
     try {
       const r = await ensureOpen();
-      setNote(out, "", "🤫 اسكت تمامًا لمدة ثانيتين...");
+      setNote(out, "", " اسكت تمامًا لمدة ثانيتين...");
       const quiet = await r.measure(2000);
-      setNote(out, "", "🗣️ دلوقتي قول أي جملة بصوتك العادي...");
+      setNote(out, "", " دلوقتي قول أي جملة بصوتك العادي...");
       const talk = await r.measure(3000);
 
       if (quiet.peakDb < -75 && talk.peakDb < -60) {
@@ -682,11 +682,11 @@
     const confirmBtn = $("confirm-btn");
     confirmBtn.disabled = errors.length > 0;
     if (errors.length) {
-      setNote(box, "bad", "❌ " + errors.map(v => QUALITY_TEXT[v.code]).join(" "));
+      setNote(box, "bad", " " + errors.map(v => QUALITY_TEXT[v.code]).join(" "));
     } else if (warns.length) {
-      setNote(box, "warn", "⚠️ " + warns.map(v => QUALITY_TEXT[v.code]).join(" ") + " تقدر تكمّل، أو تعيد التسجيل لو حابب.");
+      setNote(box, "warn", " " + warns.map(v => QUALITY_TEXT[v.code]).join(" ") + " تقدر تكمّل، أو تعيد التسجيل لو حابب.");
     } else {
-      setNote(box, "ok", `✅ جودة التسجيل كويسة (${result.durationSec.toFixed(1)} ثانية).`);
+      setNote(box, "ok", ` جودة التسجيل كويسة (${result.durationSec.toFixed(1)} ثانية).`);
     }
   }
 
@@ -721,7 +721,7 @@
       duration: result.durationSec,
     }, uploadFn);
 
-    btn.disabled = false; btn.textContent = "✅ استخدم التسجيل ده";
+    btn.disabled = false; btn.textContent = " استخدم التسجيل ده";
     if (outcome.ok) {
       sample.audio_file_url = "uploaded"; sample.qa_status = "pending"; sample.queued = false;
     } else if (outcome.permanent) {
@@ -787,7 +787,7 @@
     } catch (err) {
       errorBox.textContent = err.message;
       errorBox.style.display = "block";
-      btn.disabled = false; btn.textContent = "📦 تجهيز وتسليم التاسك";
+      btn.disabled = false; btn.textContent = " تجهيز وتسليم التاسك";
     }
   });
 

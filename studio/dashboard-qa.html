@@ -169,7 +169,7 @@
     document.getElementById("qa-summary").innerHTML = state.boxes.length
       ? `<span>${total} تسليم منتظر في ${state.boxes.length} تاسك</span>` : "";
     if (!state.boxes.length) {
-      wrap.innerHTML = `<div class="studio-card"><div class="studio-empty"><div class="icon">✅</div><p>مفيش تسليمات منتظرة المراجعة دلوقتي.</p></div></div>`;
+      wrap.innerHTML = `<div class="studio-card"><div class="studio-empty"><div class="icon"></div><p>مفيش تسليمات منتظرة المراجعة دلوقتي.</p></div></div>`;
       return;
     }
     const q = norm(state.q);
@@ -222,10 +222,10 @@
                   <td>${s.sample_count}</td>
                   <td>${waitHtml(s.updated_at || s.created_at)}</td>
                   <td style="display:flex; gap:6px; flex-wrap:wrap;">
-                    <a href="qa-review.html?session=${s.id}" class="studio-btn studio-btn-secondary" style="padding:5px 10px; font-size:0.75rem;">🎧 دخول</a>
-                    <button class="studio-btn studio-btn-primary" style="padding:5px 10px; font-size:0.75rem;" onclick="quickApprove('${s.id}')">✅ قبول</button>
-                    <button class="studio-btn studio-btn-danger" style="padding:5px 10px; font-size:0.75rem;" onclick="openRejectPrompt('${s.id}')">❌ رفض تمامًا</button>
-                    <a href="qa-review.html?session=${s.id}" class="studio-btn studio-btn-secondary" style="padding:5px 10px; font-size:0.75rem;">⚠️ رفض مع سبب</a>
+                    <a href="qa-review.html?session=${s.id}" class="studio-btn studio-btn-secondary" style="padding:5px 10px; font-size:0.75rem;"> دخول</a>
+                    <button class="studio-btn studio-btn-primary" style="padding:5px 10px; font-size:0.75rem;" onclick="quickApprove('${s.id}')"> قبول</button>
+                    <button class="studio-btn studio-btn-danger" style="padding:5px 10px; font-size:0.75rem;" onclick="openRejectPrompt('${s.id}')"> رفض تمامًا</button>
+                    <a href="qa-review.html?session=${s.id}" class="studio-btn studio-btn-secondary" style="padding:5px 10px; font-size:0.75rem;"> رفض مع سبب</a>
                   </td>
                 </tr>`).join("")}
             </tbody>

@@ -1,7 +1,7 @@
 // Studio — the optional task price (US dollars), shown the same way everywhere.
 //   NMPrice.num(p)     -> a positive number, or null when the task has no price
 //   NMPrice.fmt(p)     -> "$12.50" / "$5" / ""   (empty when there is no price)
-//   NMPrice.badge(p)   -> small "💵 $12.50" pill markup, or "" when there is no price
+//   NMPrice.badge(p)   -> small " $12.50" pill markup, or "" when there is no price
 //   NMPrice.valid(s)   -> true for "5" / "12.50" (a positive amount with at most 2 decimals)
 (function () {
   function num(p) {
@@ -16,7 +16,7 @@
   }
   function badge(p) {
     var t = fmt(p);
-    return t ? '<span class="price-badge" dir="ltr" title="سعر التاسك">💵 ' + t + "</span>" : "";
+    return t ? '<span class="price-badge" dir="ltr" title="سعر التاسك"> ' + t + "</span>" : "";
   }
   function valid(s) {
     s = String(s == null ? "" : s).trim().replace(/^\$/, "").trim();
@@ -36,12 +36,12 @@
         "<td>" + t.pendingCount + "</td><td dir=\"ltr\">" + money(t.pendingUsd) + "</td></tr>";
     }).join("");
     return '<div class="studio-card" style="margin-top:18px;">' +
-      '<div class="studio-eyebrow">' + (opts.title || "💰 إجمالي الأرباح") + "</div>" +
+      '<div class="studio-eyebrow">' + (opts.title || " إجمالي الأرباح") + "</div>" +
       '<div style="display:flex; gap:28px; flex-wrap:wrap; margin-top:6px;">' +
         '<div><div class="studio-title" style="font-size:1.8rem; margin:0;" dir="ltr">' + money(e.confirmedUsd) + "</div>" +
         '<div class="studio-hint">مؤكد — الشركة قبلته (' + (e.confirmedCount || 0) + ")</div></div>" +
         '<div><div class="studio-title" style="font-size:1.8rem; margin:0; opacity:.75;" dir="ltr">' + money(e.pendingUsd) + "</div>" +
-        '<div class="studio-hint">⏳ مستني قبول الشركة (' + (e.pendingCount || 0) + ")</div></div>" +
+        '<div class="studio-hint"> مستني قبول الشركة (' + (e.pendingCount || 0) + ")</div></div>" +
       "</div>" +
       (e.unpricedCount ? '<div class="studio-hint" style="margin-top:8px;"><span>تسليمات على تاسكات بدون سعر (مش محسوبة):</span> <b>' + e.unpricedCount + "</b></div>" : "") +
       (rows ? '<details style="margin-top:10px;"><summary style="cursor:pointer;">تفاصيل كل تاسك</summary>' +

@@ -296,7 +296,7 @@
       <span class="studio-hint mb-0" id="bulk-audio-count">0 جملة متحددة</span>
       <div style="display:flex; align-items:center; gap:8px;">
         <input type="file" accept="audio/*" id="bulk-audio-file" class="hidden">
-        <button type="button" class="studio-btn studio-btn-primary" style="padding:8px 16px; font-size:0.85rem;" id="bulk-audio-btn">🎵 رفع سامبل مشترك للمحدّد</button>
+        <button type="button" class="studio-btn studio-btn-primary" style="padding:8px 16px; font-size:0.85rem;" id="bulk-audio-btn"> رفع سامبل مشترك للمحدّد</button>
       </div>
     </div>
     <p class="studio-error" id="bulk-audio-error"></p>
@@ -315,7 +315,7 @@
     <div id="review-box" class="studio-card" style="background:var(--studio-surface-2);"></div>
     <p class="studio-error" id="publish-error"></p>
     <p class="studio-success" id="publish-success"></p>
-    <button class="studio-btn studio-btn-primary studio-btn-block" id="publish-btn" style="margin-top:18px;">🚀 نشر التاسك</button>
+    <button class="studio-btn studio-btn-primary studio-btn-block" id="publish-btn" style="margin-top:18px;"> نشر التاسك</button>
   </div>
 
 </main>
@@ -717,7 +717,7 @@
           <div style="display:flex; align-items:center; gap:8px;">
             ${s.audio_url ? `<span class="studio-pill status-approved">✓ اترفع</span>` : ""}
             <input type="file" accept="audio/*" class="hidden" id="audio-${s.id}" onchange="uploadSampleAudio('${s.id}', this)">
-            <button type="button" class="studio-btn studio-btn-secondary" style="padding:6px 12px; font-size:0.8rem;" onclick="document.getElementById('audio-${s.id}').click()">🎵 ${s.audio_url ? "استبدال" : "إضافة سامبل"}</button>
+            <button type="button" class="studio-btn studio-btn-secondary" style="padding:6px 12px; font-size:0.8rem;" onclick="document.getElementById('audio-${s.id}').click()"> ${s.audio_url ? "استبدال" : "إضافة سامبل"}</button>
           </div>
         </div>`).join("");
     updateBulkAudioCount();
@@ -755,7 +755,7 @@
       errorBox.textContent = err.message;
       errorBox.style.display = "block";
     } finally {
-      btn.disabled = false; btn.textContent = "🎵 رفع سامبل مشترك للمحدّد";
+      btn.disabled = false; btn.textContent = " رفع سامبل مشترك للمحدّد";
       this.value = "";
     }
   });
@@ -833,13 +833,13 @@
       const dl = NMDeadline.readForm("t");
       if (dl.error) throw new Error(dl.error);
       await NMStudio.apiPublishTask(createdTask.id, dl.on && dl.iso ? { deadlineAt: dl.iso } : undefined);
-      successBox.textContent = "✅ اتنشرت التاسك بنجاح!";
+      successBox.textContent = " اتنشرت التاسك بنجاح!";
       successBox.style.display = "block";
       setTimeout(() => location.href = "dashboard-head-leader.html", 1200);
     } catch (err) {
       errorBox.textContent = err.message;
       errorBox.style.display = "block";
-      btn.disabled = false; btn.textContent = "🚀 نشر التاسك";
+      btn.disabled = false; btn.textContent = " نشر التاسك";
     }
   });
 

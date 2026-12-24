@@ -116,13 +116,13 @@
     const wrap = $("tasks-wrap");
     setCount("count-available", tasks.length);
     if (!tasks.length) {
-      wrap.innerHTML = `<div class="studio-empty"><div class="icon">🎙️</div><p>مفيش تاسكات متاحة ليك دلوقتي. لما تنزل تاسك جديد هيظهر هنا.</p></div>`;
+      wrap.innerHTML = `<div class="studio-empty"><div class="icon"></div><p>مفيش تاسكات متاحة ليك دلوقتي. لما تنزل تاسك جديد هيظهر هنا.</p></div>`;
       return;
     }
     wrap.innerHTML = tasks.map(t => NMTaskCard.html(t, {
       button: `<button class="studio-btn studio-btn-primary studio-btn-block" onclick="openPicker('${t.id}')"><span>ابدأ التسجيل</span></button>`,
     })).join("");
-    if (!wrap.innerHTML.trim()) wrap.innerHTML = `<div class="studio-empty"><div class="icon">🎙️</div><p>مفيش تاسكات متاحة ليك دلوقتي. لما تنزل تاسك جديد هيظهر هنا.</p></div>`;
+    if (!wrap.innerHTML.trim()) wrap.innerHTML = `<div class="studio-empty"><div class="icon"></div><p>مفيش تاسكات متاحة ليك دلوقتي. لما تنزل تاسك جديد هيظهر هنا.</p></div>`;
   }
   // v14: a task whose deadline just ran out was removed by the countdown; reload the list so the count and the empty message are right
   window.nmOnTaskExpired = () => NMTalent.getTasks().then(renderAvailable).catch(() => {});
@@ -164,9 +164,9 @@
     in_progress: "لسه بتسجّل",
     submitted: "اتسلّمت — في انتظار المراجعة",
     reviewing: "بتتراجع دلوقتي",
-    approved: "⏳ في انتظار الفيدباك",
-    rejected: "❌ محتاجة إعادة",
-    expired: "⛔ انتهت مهلة الإعادة — الاسم اتسحب",
+    approved: " في انتظار الفيدباك",
+    rejected: " محتاجة إعادة",
+    expired: " انتهت مهلة الإعادة — الاسم اتسحب",
   };
   const STATUS_CLASS = { approved: "status-pending", rejected: "status-rejected", expired: "status-rejected", submitted: "status-pending", reviewing: "status-pending" };
   // a session withdrawn for sitting idle (never submitted, so it never had a rework deadline)
@@ -179,7 +179,7 @@
     const wrap = $("sessions-wrap");
     setCount("count-mine", sessions.length);
     if (!sessions.length) {
-      wrap.innerHTML = `<div class="studio-empty"><div class="icon">🎙️</div><p>لسه مسجّلتش أي حاجة. افتح تبويب "المتاحة" وابدأ.</p></div>`;
+      wrap.innerHTML = `<div class="studio-empty"><div class="icon"></div><p>لسه مسجّلتش أي حاجة. افتح تبويب "المتاحة" وابدأ.</p></div>`;
       return;
     }
     wrap.innerHTML = `
@@ -195,7 +195,7 @@
                 <td>${s.recorded_count} / ${s.sample_count}</td>
                 <td>
                   <span class="studio-pill ${s.status === "approved" && s.accepted_at ? "status-approved" : (STATUS_CLASS[s.status] || "")}">${statusLabel(s)}</span>
-                  ${s.accepted_at ? `<div style="margin-top:6px;"><span class="studio-pill status-approved">🏆 تم قبوله من الشركة</span></div>` : ""}
+                  ${s.accepted_at ? `<div style="margin-top:6px;"><span class="studio-pill status-approved"> تم قبوله من الشركة</span></div>` : ""}
                   ${s.status === "rejected" ? `<div class="studio-hint" style="margin-top:4px; max-width:260px;">⚠️ ${escapeHtml(s.rejection_reason || "")}</div>` : ""}
                 </td>
                 <td>
@@ -239,7 +239,7 @@
           ${bodyHtml}
           ${deadline ? `<div style="font-weight:700; color:${t.overdue ? "var(--studio-danger)" : "var(--studio-warn)"};">⏰ ${escapeHtml(t.text)}</div>` : ""}
         </div>
-        ${token ? `<a href="recording.html?session=${encodeURIComponent(token)}" class="studio-btn studio-btn-primary" style="padding:8px 16px;">🔁 إعادة التسجيل</a>` : ""}
+        ${token ? `<a href="recording.html?session=${encodeURIComponent(token)}" class="studio-btn studio-btn-primary" style="padding:8px 16px;"> إعادة التسجيل</a>` : ""}
       </div>`;
     };
 
@@ -247,7 +247,7 @@
     if (groups.length) {
       parts.push(`
         <div class="studio-card" style="border-color:var(--studio-warn); margin-bottom:16px;">
-          <h3 style="margin-top:0;">📩 فيدباك من الشركة على شغلك</h3>
+          <h3 style="margin-top:0;"> فيدباك من الشركة على شغلك</h3>
           <p class="studio-hint">الشركة طلبت إعادة تسجيلات معيّنة. سجّلها وسلّمها <b>قبل ما المهلة تخلص</b> — لو خلصت من غير تسليم، الاسم بيتسحب منك ويتاح لحد تاني.</p>
           ${groups.map(g => card(g.title, `<div style="margin:6px 0;"><b>${g.numbers.size}</b> <span>تسجيل محتاج إعادة</span></div>`, g.deadline, g.canRework ? g.token : null, g.price)).join("")}
         </div>`);
@@ -255,8 +255,8 @@
     if (qaBack.length) {
       parts.push(`
         <div class="studio-card" style="margin-bottom:16px;">
-          <h3 style="margin-top:0;">❌ تسليمات محتاجة إعادة (من المراجعة)</h3>
-          ${qaBack.map(s => card(s.task_title, `<div class="studio-hint" style="margin:6px 0; max-width:420px;">⚠️ ${escapeHtml(s.rejection_reason || "")}</div>`, s.rework_deadline, s.session_token, s.task_price)).join("")}
+          <h3 style="margin-top:0;"> تسليمات محتاجة إعادة (من المراجعة)</h3>
+          ${qaBack.map(s => card(s.task_title, `<div class="studio-hint" style="margin:6px 0; max-width:420px;"> ${escapeHtml(s.rejection_reason || "")}</div>`, s.rework_deadline, s.session_token, s.task_price)).join("")}
         </div>`);
     }
     if (finals.length || withdrawn.length) {
@@ -272,7 +272,7 @@
             </div>`).join("")}
         </div>`);
     }
-    wrap.innerHTML = parts.length ? parts.join("") : `<div class="studio-empty"><div class="icon">✅</div><p>مفيش فيدباك ولا ريورك عليك دلوقتي.</p></div>`;
+    wrap.innerHTML = parts.length ? parts.join("") : `<div class="studio-empty"><div class="icon"></div><p>مفيش فيدباك ولا ريورك عليك دلوقتي.</p></div>`;
     return todo;
   }
 

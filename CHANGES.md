@@ -269,3 +269,16 @@ RUN: a script confirmed all 18 pages with a header carry the new logo, all 21 pa
 - `workspace/js/shell.js`: for every role except admin the side menu is now ONE flat list (Home, Studio work items, then Workspace items, Announcements and Profile last; "Projects" is hidden for contributors; no "Workspace / Studio" headings). Admin keeps two groups because of the longer list. Pages and permissions are unchanged; only what the menu shows changed.
 - `workspace/css/qv-pro.css`: Studio task cards (flat, accent edge, small status tag, mono numbers, calm deadline box), same style for the progress bars and tables.
 - To revert the menu: restore the previous `groups()` return in shell.js (the added block is marked with the "one account, one menu" comment).
+
+## Studio + Workspace: single menu for every role + consistency pass
+- `shell.js`: the admin menu is now one flat list too (12 items fit without scrolling); the sidebar/top-bar brand label is always "Workspace" (Studio pages no longer say "Studio"); logo recoloured to the green palette.
+- `qv-pro.css`: one accent colour (green; amber only for warnings), eyebrow labels neutral and the duplicate "WORKSPACE" eyebrow above page titles hidden, all selects share one height/chevron (RTL-aware), admin/leader/QA badges unified, title and description stacked in page headers.
+
+## Studio + Workspace merge pass (checked with signed-in pages)
+Checked on the real pages with a fake session and sample data (admin, contributor; dark, Arabic): Workspace home/team, Studio head-leader dashboard and talent dashboard.
+- Workspace home: the cards that repeated the side menu (Team, Invitations, Announcements, Profile) are gone. One primary "Studio" card remains and opens the person's own Studio home (dashboard / my work / reviews). Admin numbers sit in one responsive row.
+- Studio dashboard (head leader): the three buttons that repeated the menu (Delivery, Feedback, Acceptance) are removed; only "Publish a new task" stays.
+- Studio pages read like Workspace pages: the small eyebrow above Studio titles is hidden, same card/table/tab/button styles.
+- Decorative emoji removed from Studio pages and render strings (static HTML + `studio/js`); the male/female markers used by `delivery-ui.test.js` and `delivery.html` are untouched. Theme button now uses clean SVG sun/moon icons.
+- Dense Studio tables: title column wider, other columns on one line, horizontal scroll inside the card.
+- Backend tests that read the front (`recorder`, `deadline`, `price`, `work-item`) pass on this front. `delivery-ui` and `feedback-ui` fail identically on the ORIGINAL front too (not caused by these changes).

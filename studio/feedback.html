@@ -90,7 +90,7 @@
   <div class="studio-tabs" id="main-tabs">
     <div class="studio-tab active" data-tab="board">الفيدباك الجاري <span id="cnt-board"></span></div>
     <div class="studio-tab" data-tab="delivered">الريورك المتسلّم</div>
-    <div class="studio-tab" data-tab="new">➕ رفع ملف فيدباك جديد</div>
+    <div class="studio-tab" data-tab="new"> رفع ملف فيدباك جديد</div>
   </div>
 
   <div class="studio-field fb-filter" id="filter-box">
@@ -130,7 +130,7 @@
   <div class="studio-card fb-step hidden" id="step-map">
     <h3>2) حدّد الأعمدة</h3>
     <p class="studio-hint">كل شركة شكل ملفها مختلف، فحدّد بنفسك. اخترتلك الأعمدة اللي شبه المطلوب، عدّلها لو غلط.</p>
-    <p class="studio-hint hidden" id="detect-note" style="color:var(--studio-accent-text);">✨ النظام عرف الأعمدة من اللي جواها (الأسماء، أسماء الملفات، نصوص الجمل) مش من عناوينها — راجعها قبل المعاينة.</p>
+    <p class="studio-hint hidden" id="detect-note" style="color:var(--studio-accent-text);"> النظام عرف الأعمدة من اللي جواها (الأسماء، أسماء الملفات، نصوص الجمل) مش من عناوينها — راجعها قبل المعاينة.</p>
     <div class="fb-grid">
       <div class="studio-field" style="margin:0;" id="sheet-field">
         <label for="sheet-select">الشيت</label>
@@ -180,7 +180,7 @@
       </div>
       <div class="studio-field" style="margin:0;">
         <label>نوع الفيدباك</label>
-        <label class="fb-check"><input type="checkbox" id="all-final"> 🚫 رفض نهائي — من غير إعادة (كل صفوف الملف)</label>
+        <label class="fb-check"><input type="checkbox" id="all-final"> رفض نهائي — من غير إعادة (كل صفوف الملف)</label>
         <p class="studio-hint" style="margin:4px 0 0;">مفيش حاجة بترجع للعضو ولا بيبدأ عداد. بيتسجّل في لوحة قائد الفريق في "رفض نهائي". لو الشيت فيه عمود حالة، تقدر تعلّم "نهائي" على قيم معينة بس.</p>
       </div>
     </div>
@@ -202,7 +202,7 @@
       <p class="studio-hint" style="margin-top:6px;">لو سبتها "زي إعداد التاسك" هتتطبق المهلة اللي اتحددت وقت النشر.</p>
     </div>
     <div style="margin-top:14px;">
-      <button class="studio-btn studio-btn-primary" id="apply-btn">✅ تطبيق الفيدباك</button>
+      <button class="studio-btn studio-btn-primary" id="apply-btn"> تطبيق الفيدباك</button>
       <span class="studio-hint" id="apply-hint" style="margin-inline-start:10px;"></span>
     </div>
     <p class="studio-error" id="apply-error"></p>
@@ -395,15 +395,15 @@
   // talents only — to change it. Problems come first (the server sorts them).
   const SYM = { male: "♂", female: "♀" };
   const HOW = {
-    exact: "✅ الاسم كامل", prefix: "✅ الاسم كامل", first: "✅ بالاسم الأول", second: "✅ بالاسم الأول والتاني",
-    extras: "⚠️ بالسن/النوع", manual: "✋ اخترته بإيدك",
+    exact: " الاسم كامل", prefix: " الاسم كامل", first: " بالاسم الأول", second: " بالاسم الأول والتاني",
+    extras: " بالسن/النوع", manual: "✋ اخترته بإيدك",
   };
   function renderNames() {
     const box = $("names-box");
     const names = lastPreview.names || [];
     if (!names.length) { box.innerHTML = ""; return; }
     const people = lastPreview.people || [];
-    const ST = { submitted: "⏳QA", reviewing: "🔍QA", approved: "✅", rejected: "↩️" };   // where this talent's task is now
+    const ST = { submitted: "QA", reviewing: "QA", approved: "", rejected: "↩️" };   // where this talent's task is now
     const lab = (p) => `${p.fakeName}${p.gender ? " — " + SYM[p.gender] : ""}${p.age != null ? " — " + p.age : ""}${ST[p.status] ? " — " + ST[p.status] : ""}`;
     const opt = (p) => `<option value="${esc(p.id)}">${esc(lab(p))}</option>`;
     const byId = new Map(people.map((p) => [p.id, p]));
@@ -420,18 +420,18 @@
       const sel = chosen && byId.get(chosen) && !nearIds.has(chosen) ? [byId.get(chosen)] : [];
       const first = [...sel, ...near];
       const badge = excluded ? `<span class="fb-err">🚫 ألغيت المطابقة</span>` : notDel ? `<span class="fb-how weak">⏳ لسه ما اتسلّمش للشركة</span><span class="fb-how weak">${esc(e.notDelivered.fakeName)}</span>` : !chosen ? `<span class="fb-err">❌ مش لاقي عضو</span>` : `<span class="${problem === "review" ? "fb-how weak" : "fb-ok"}">${HOW[e.how] || HOW.exact}</span>`;
-      const c = e.conflict ? `<span class="fb-how weak">⚠️ الملف بيقول: ${SYM[e.conflict.file.gender] || ""} ${esc(e.conflict.file.age || "")}</span><span class="fb-how weak">العضو: ${SYM[e.person.gender] || ""} ${e.person.age == null ? "" : esc(e.person.age)}</span>` : "";
+      const c = e.conflict ? `<span class="fb-how weak"> الملف بيقول: ${SYM[e.conflict.file.gender] || ""} ${esc(e.conflict.file.age || "")}</span><span class="fb-how weak">العضو: ${SYM[e.person.gender] || ""} ${e.person.age == null ? "" : esc(e.person.age)}</span>` : "";
       return `<tr><td class="fb-email">${esc(e.label)}</td><td>${e.rows} صف</td>
-        <td><select data-label="${esc(e.label)}"><option value="">${excluded ? "↺ رجّع المطابقة التلقائية" : "— اختار العضو —"}</option>${chosen ? `<option value="none">🚫 مش هو — إلغاء المطابقة</option>` : ""}${excluded ? `<option value="none">🚫 مش هو (ملغي)</option>` : ""}${first.length ? `<option disabled>الأقرب</option>${first.map(opt).join("")}` : ""}<option disabled>كل اللي تسليمهم وصل للشركة</option>${people.filter(can).map(opt).join("")}</select></td>
+        <td><select data-label="${esc(e.label)}"><option value="">${excluded ? "↺ رجّع المطابقة التلقائية" : "— اختار العضو —"}</option>${chosen ? `<option value="none"> مش هو — إلغاء المطابقة</option>` : ""}${excluded ? `<option value="none"> مش هو (ملغي)</option>` : ""}${first.length ? `<option disabled>الأقرب</option>${first.map(opt).join("")}` : ""}<option disabled>كل اللي تسليمهم وصل للشركة</option>${people.filter(can).map(opt).join("")}</select></td>
         <td>${badge}${c}</td></tr>`;
     });
     const isOpen = namesOpen === null ? none + review > 0 : namesOpen;
     box.innerHTML = `<details class="fb-names" ${isOpen ? "open" : ""}>
-      <summary><b>🔎 مطابقة الأسماء</b>
-        <span class="studio-pill status-approved">✅ ${sure} متأكد</span>
-        ${review ? `<span class="studio-pill status-pending">⚠️ ${review} محتاج مراجعة</span>` : ""}
-        ${pending ? `<span class="studio-pill status-pending">⏳ ${pending} لسه ما اتسلّموش للشركة</span>` : ""}
-        ${none ? `<span class="studio-pill status-rejected">❌ ${none} مش لاقيين</span>` : ""}</summary>
+      <summary><b> مطابقة الأسماء</b>
+        <span class="studio-pill status-approved"> ${sure} متأكد</span>
+        ${review ? `<span class="studio-pill status-pending"> ${review} محتاج مراجعة</span>` : ""}
+        ${pending ? `<span class="studio-pill status-pending"> ${pending} لسه ما اتسلّموش للشركة</span>` : ""}
+        ${none ? `<span class="studio-pill status-rejected"> ${none} مش لاقيين</span>` : ""}</summary>
       <p class="studio-hint" style="margin:8px 0;"><span>الفيدباك بيتبعت بس للناس اللي تسليمهم اتراجع واتجمّع واتسلّم للشركة فعلًا. أي اسم تاني بيظهر "لسه ما اتسلّمش للشركة" ومش بيتبعتله حاجة.</span></p>
       <p class="studio-hint" style="margin:8px 0;">راجع كل اسم. لو السيستم غلط، اختار العضو الصح من القايمة (فيها اللي تسليمهم وصل للشركة في التاسك ده بس)، والاختيار بيتطبق على كل صفوف الاسم ده.</p>
       <table><thead><tr><th>الاسم في الملف</th><th>الصفوف</th><th>العضو</th><th>المطابقة</th></tr></thead><tbody>${rows.join("")}</tbody></table></details>`;
@@ -453,11 +453,11 @@
     renderNames();
     const ign = Object.entries(summary.ignoredBy || {}).map(([v, n]) => `${esc(v)}: ${n}`).join(", ");
     $("summary").innerHTML = `
-      <span class="studio-pill status-approved">✅ ${summary.ok} صف صالح</span>
-      <span class="studio-pill ${summary.errors ? "status-rejected" : "status-pending"}">${summary.errors ? "❌" : "✓"} ${summary.errors} فيهم مشكلة (مش هيتطبقوا)</span>
-      <span class="studio-pill status-pending">👥 ${summary.sessions} عضو</span>
-      ${summary.final ? `<span class="studio-pill status-rejected">🚫 ${summary.final} رفض نهائي (من غير إعادة)</span>` : ""}
-      ${summary.ignored ? `<span class="studio-pill status-pending">🙈 ${summary.ignored} صف اتجاهل (${ign})</span>` : ""}
+      <span class="studio-pill status-approved"> ${summary.ok} صف صالح</span>
+      <span class="studio-pill ${summary.errors ? "status-rejected" : "status-pending"}">${summary.errors ? "" : "✓"} ${summary.errors} فيهم مشكلة (مش هيتطبقوا)</span>
+      <span class="studio-pill status-pending"> ${summary.sessions} عضو</span>
+      ${summary.final ? `<span class="studio-pill status-rejected"> ${summary.final} رفض نهائي (من غير إعادة)</span>` : ""}
+      ${summary.ignored ? `<span class="studio-pill status-pending"> ${summary.ignored} صف اتجاهل (${ign})</span>` : ""}
       <span class="studio-hint">التاسك "${esc(task.title)}" فيها ${sampleCount} تسجيل لكل عضو</span>`;
     // v7: ONE row per person — all of his recordings (with the sentence) side by side, nothing repeated
     const people = new Map();
@@ -497,10 +497,10 @@
       const g = bad.get(k); g.n++; if (g.rows.length < 6) g.rows.push(r.row);
     }
     $("bad-box").innerHTML = bad.size
-      ? `<div class="fb-warn"><b>❌ صفوف مش هتتبعت</b><ul>${[...bad].map(([m, g]) => `<li><span class="fb-err">${esc(m)}</span> — <b>${g.n}</b> <span>صف</span>${g.names ? "" : ` (<span>الصفوف:</span> ${g.rows.join("، ")}${g.n > g.rows.length ? "…" : ""})`}</li>`).join("")}</ul></div>`
+      ? `<div class="fb-warn"><b> صفوف مش هتتبعت</b><ul>${[...bad].map(([m, g]) => `<li><span class="fb-err">${esc(m)}</span> — <b>${g.n}</b> <span>صف</span>${g.names ? "" : ` (<span>الصفوف:</span> ${g.rows.join("، ")}${g.n > g.rows.length ? "…" : ""})`}</li>`).join("")}</ul></div>`
       : "";
     $("warn-box").innerHTML = warnings.length
-      ? `<div class="fb-warn"><b>⚠️ راجع قبل التطبيق</b><ul>${warnings.map((w) => `<li>${esc(w.message)}</li>`).join("")}</ul>
+      ? `<div class="fb-warn"><b> راجع قبل التطبيق</b><ul>${warnings.map((w) => `<li>${esc(w.message)}</li>`).join("")}</ul>
            <label class="fb-check"><input type="checkbox" id="warn-ok"> فاهم التحذيرات وعايز أكمّل</label></div>`
       : "";
     if (warnings.length) $("warn-ok").addEventListener("change", updateApply);
@@ -538,15 +538,15 @@
       if (hours !== null) m.reworkHours = String(hours);
       const r = await NMStudio.apiFeedbackApply(file, m);
       toast(r.finalItems && !r.samples
-        ? `✅ اتسجّل رفض نهائي على <b>${r.sessions}</b> عضو (${r.finalItems} صف).${r.skipped.length ? ` اتخطّينا ${r.skipped.length} صف فيه مشكلة.` : ""}`
-        : `✅ اتسجّل فيدباك على <b>${r.sessions}</b> عضو (${r.samples} تسجيل). عداد ${r.reworkHours} ساعة بدأ.${r.finalItems ? ` + ${r.finalItems} صف رفض نهائي.` : ""}${r.skipped.length ? ` اتخطّينا ${r.skipped.length} صف فيه مشكلة.` : ""}`);
+        ? ` اتسجّل رفض نهائي على <b>${r.sessions}</b> عضو (${r.finalItems} صف).${r.skipped.length ? ` اتخطّينا ${r.skipped.length} صف فيه مشكلة.` : ""}`
+        : ` اتسجّل فيدباك على <b>${r.sessions}</b> عضو (${r.samples} تسجيل). عداد ${r.reworkHours} ساعة بدأ.${r.finalItems ? ` + ${r.finalItems} صف رفض نهائي.` : ""}${r.skipped.length ? ` اتخطّينا ${r.skipped.length} صف فيه مشكلة.` : ""}`);
       $("step-preview").classList.add("hidden");
       $("step-map").classList.add("hidden");
       $("file-input").value = ""; file = null; lastPreview = null;
       showMainTab("board");
     } catch (err) {
       showErr("apply-error", err.message);
-    } finally { btn.textContent = "✅ تطبيق الفيدباك"; updateApply(); }
+    } finally { btn.textContent = " تطبيق الفيدباك"; updateApply(); }
   });
 
   // ======================================================= v7: tabs, live list, delivered rework
@@ -565,13 +565,13 @@
   $("filter-task").addEventListener("change", () => { if (!$("tab-board").classList.contains("hidden")) loadBoard(); else if (!$("tab-delivered").classList.contains("hidden")) loadDelivered(); });
 
   const STATE = {
-    redoing: ["status-pending", "⏳ بيعيد التسجيل"],
+    redoing: ["status-pending", " بيعيد التسجيل"],
     qa_returned: ["status-rejected", "↩️ مراجع الجودة رجّعه تاني"],
-    at_qa: ["status-pending", "📥 سلّم وعند مراجع الجودة"],
-    ready: ["status-approved", "✅ عمل الريورك"],
-    collecting: ["status-pending", "⏳ بيتجمّع"],
-    expired: ["status-rejected", "⛔ اتسحب الاسم"],
-    final: ["status-rejected", "🚫 رفض نهائي"],
+    at_qa: ["status-pending", " سلّم وعند مراجع الجودة"],
+    ready: ["status-approved", " عمل الريورك"],
+    collecting: ["status-pending", " بيتجمّع"],
+    expired: ["status-rejected", " اتسحب الاسم"],
+    final: ["status-rejected", " رفض نهائي"],
   };
   const chip = (n) => `<span class="fb-chip">${n}</span>`;
   const paneOf = new Map();          // feedback file id -> "zip" | "sheet" (what each file card shows under its people)
@@ -603,19 +603,19 @@
     const pane = paneOf.get(f.fileId) || "zip";
     const ready = f.people.filter((p) => p.state === "ready");
     const pills = [
-      c.redoing ? `<span class="studio-pill status-pending">⏳ ${c.redoing} بيعيدوا التسجيل</span>` : "",
+      c.redoing ? `<span class="studio-pill status-pending"> ${c.redoing} بيعيدوا التسجيل</span>` : "",
       c.qa_returned ? `<span class="studio-pill status-rejected">↩️ ${c.qa_returned} مراجع الجودة رجّعهم</span>` : "",
-      c.at_qa ? `<span class="studio-pill status-pending">📥 ${c.at_qa} عند مراجع الجودة</span>` : "",
-      c.ready ? `<span class="studio-pill status-approved">✅ ${c.ready} جاهزين للتجميع</span>` : "",
-      c.expired ? `<span class="studio-pill status-rejected">⛔ ${c.expired} اتسحب اسمهم</span>` : "",
-      c.final ? `<span class="studio-pill status-rejected">🚫 ${c.final} رفض نهائي</span>` : "",
-      c.collected ? `<span class="studio-pill status-pending">📦 ${c.collected} اتجمّعوا</span>` : "",
+      c.at_qa ? `<span class="studio-pill status-pending"> ${c.at_qa} عند مراجع الجودة</span>` : "",
+      c.ready ? `<span class="studio-pill status-approved"> ${c.ready} جاهزين للتجميع</span>` : "",
+      c.expired ? `<span class="studio-pill status-rejected"> ${c.expired} اتسحب اسمهم</span>` : "",
+      c.final ? `<span class="studio-pill status-rejected"> ${c.final} رفض نهائي</span>` : "",
+      c.collected ? `<span class="studio-pill status-pending"> ${c.collected} اتجمّعوا</span>` : "",
     ].join(" ");
     const zipPane = `
       <p class="studio-hint">هنا بس اللي <b>سلّم الريورك</b> ومراجع الجودة وافق عليه. الولاد والبنات في ZIP منفصل، واللي بيتجمّع بيختفي من هنا ويظهر في "الريورك المتسلّم" بتاريخه.</p>
       <div class="fb-btnrow">
-        <button class="studio-btn studio-btn-primary" data-collect data-file="${esc(f.fileId)}" data-gender="male" ${f.ready.male ? "" : "disabled"}>👦 تجميع الولاد (${f.ready.male})</button>
-        <button class="studio-btn studio-btn-primary" data-collect data-file="${esc(f.fileId)}" data-gender="female" ${f.ready.female ? "" : "disabled"}>👧 تجميع البنات (${f.ready.female})</button>
+        <button class="studio-btn studio-btn-primary" data-collect data-file="${esc(f.fileId)}" data-gender="male" ${f.ready.male ? "" : "disabled"}> تجميع الولاد (${f.ready.male})</button>
+        <button class="studio-btn studio-btn-primary" data-collect data-file="${esc(f.fileId)}" data-gender="female" ${f.ready.female ? "" : "disabled"}> تجميع البنات (${f.ready.female})</button>
       </div>`;
     const sheetPane = `
       <p class="studio-hint">إكسيل بأسماء اللي سلّموا الريورك زي ما هي مكتوبة في ملف الشركة، مع تاريخ التسليم واسم مراجع الجودة اللي راجع.</p>
@@ -627,7 +627,7 @@
     return `
     <div class="studio-card fb-file">
       <div class="fb-fhead">
-        <h4>📄 ${f.fileName ? esc(f.fileName) : "<span>ملف قديم</span>"} <span class="studio-hint">· <span>اترفع</span> ${esc(fmt(f.createdAt))}</span></h4>
+        <h4> ${f.fileName ? esc(f.fileName) : "<span>ملف قديم</span>"} <span class="studio-hint">· <span>اترفع</span> ${esc(fmt(f.createdAt))}</span></h4>
         <div>${pills}</div>
       </div>
       <div class="studio-table-wrap"><table class="studio-table">
@@ -648,7 +648,7 @@
     tasks.forEach((t) => t.files.forEach((f) => { live += f.counts.redoing + f.counts.qa_returned + f.counts.at_qa + f.counts.ready; }));
     $("cnt-board").textContent = live ? `(${live})` : "";
     if (!tasks.length) {
-      $("board-wrap").innerHTML = `<div class="studio-empty"><div class="icon">📝</div><p>مفيش فيدباك جاري دلوقتي. ارفع ملف فيدباك جديد من التبويب اللي فوق.</p></div>`;
+      $("board-wrap").innerHTML = `<div class="studio-empty"><div class="icon"></div><p>مفيش فيدباك جاري دلوقتي. ارفع ملف فيدباك جديد من التبويب اللي فوق.</p></div>`;
       return;
     }
     $("board-wrap").innerHTML = tasks.map((t) => `<h3 style="margin:20px 0 10px;">${esc(t.title)}</h3>${t.files.map(fileCard).join("")}`).join("");
@@ -673,7 +673,7 @@
       col.disabled = true; col.textContent = "جاري التجميع...";
       try {
         const r = await NMStudio.apiFeedbackCollect(col.dataset.file, col.dataset.gender);
-        toast(`✅ اتجمّع ريورك <b>${r.batch.session_count}</b> ${boys ? "ولد" : "بنت"} في ZIP واحد، وبقى في "الريورك المتسلّم".`);
+        toast(` اتجمّع ريورك <b>${r.batch.session_count}</b> ${boys ? "ولد" : "بنت"} في ZIP واحد، وبقى في "الريورك المتسلّم".`);
         await loadBoard();
       } catch (err) { toast(esc(err.message), true); col.disabled = false; col.textContent = old; }
     }
@@ -684,12 +684,12 @@
     try {
       const { tasks } = await NMStudio.apiFeedbackDelivered($("filter-task").value || null);
       if (!tasks.length) {
-        $("delivered-wrap").innerHTML = `<div class="studio-empty"><div class="icon">📦</div><p>لسه مفيش ريورك اتسلّم للشركة من هنا.</p></div>`;
+        $("delivered-wrap").innerHTML = `<div class="studio-empty"><div class="icon"></div><p>لسه مفيش ريورك اتسلّم للشركة من هنا.</p></div>`;
         return;
       }
       $("delivered-wrap").innerHTML = tasks.map((t) => `<h3 style="margin:20px 0 10px;">${esc(t.title)}</h3>${t.files.map((f) => `
         <div class="studio-card fb-file">
-          <div class="fb-fhead"><h4>📄 ${f.fileName ? esc(f.fileName) : "<span>ملف قديم</span>"} <span class="studio-hint">· <span>اترفع</span> ${esc(fmt(f.createdAt))}</span></h4></div>
+          <div class="fb-fhead"><h4> ${f.fileName ? esc(f.fileName) : "<span>ملف قديم</span>"} <span class="studio-hint">· <span>اترفع</span> ${esc(fmt(f.createdAt))}</span></h4></div>
           ${f.batches.map((b) => `
             <details class="fb-batch">
               <summary>

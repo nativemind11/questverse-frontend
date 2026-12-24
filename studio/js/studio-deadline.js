@@ -2,7 +2,7 @@
 //   NMDeadline.timerHtml(iso, serverNow)  -> the live countdown row for a task card ("" when there is no deadline)
 //   NMDeadline.passed(iso, serverNow)     -> true once the deadline has passed (judged with the SERVER's clock)
 //   NMDeadline.start()                    -> starts the one-second ticker (safe to call many times)
-//   NMDeadline.pill(iso)                  -> small static "⏳ ينتهي ..." / "⌛ انتهى" pill for the leaders' tables ("" = none)
+//   NMDeadline.pill(iso)                  -> small static " ينتهي ..." / " انتهى" pill for the leaders' tables ("" = none)
 //   NMDeadline.mountForm(boxId, prefix)   -> draws the "add a deadline" form (checkbox + after-a-duration / exact-date)
 //   NMDeadline.readForm(prefix)           -> { on, iso, error }   (iso = the exact moment, computed now for "after a duration")
 //   NMDeadline.fillForm(prefix, iso)      -> shows an existing deadline in the form
@@ -35,7 +35,7 @@
     var off = offsetOf(serverNow), r = remaining(iso, off);
     if (r === null || r <= 0) return "";
     return '<div class="tc-deadline ' + level(r) + '" data-deadline="' + iso + '" data-offset="' + off + '" title="' + when(iso) + '">' +
-      '<span class="tc-dl-label">⏳ <span>فاضل على الديدلاين</span></span> <b class="tc-timer" dir="ltr">' + fmtLeft(r) + "</b></div>";
+      '<span class="tc-dl-label"> <span>فاضل على الديدلاين</span></span> <b class="tc-timer" dir="ltr">' + fmtLeft(r) + "</b></div>";
   }
 
   var expiredSoon = null;
@@ -66,8 +66,8 @@
     if (!iso) return "";
     var r = remaining(iso, 0);
     if (r === null) return "";
-    if (r <= 0) return '<span class="studio-pill status-rejected" title="' + when(iso) + '">⌛ <span>انتهى الديدلاين</span></span>';
-    return '<span class="studio-pill" title="' + when(iso) + '">⏳ <span>الديدلاين:</span> <span dir="ltr">' + when(iso) + "</span></span>";
+    if (r <= 0) return '<span class="studio-pill status-rejected" title="' + when(iso) + '"> <span>انتهى الديدلاين</span></span>';
+    return '<span class="studio-pill" title="' + when(iso) + '"> <span>الديدلاين:</span> <span dir="ltr">' + when(iso) + "</span></span>";
   }
 
   // ---------------------------------------------------------------- the form (publish + edit pages)

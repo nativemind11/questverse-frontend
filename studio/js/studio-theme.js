@@ -1,6 +1,6 @@
 // Studio — dark mode. Loaded in <head> of every page so the saved theme is applied BEFORE the page paints (no white flash).
 //   - the choice is saved in localStorage ("studio_theme": "dark" | "light") and follows the person across pages;
-//   - a 🌙 / ☀️ button is added to the top bar (next to the AR / EN switch); pages without a top bar get a small floating one;
+//   - a  / ☀️ button is added to the top bar (next to the AR / EN switch); pages without a top bar get a small floating one;
 //   - all the colours live in css/studio.css under html[data-theme="dark"].
 (function () {
   var KEY = "studio_theme";

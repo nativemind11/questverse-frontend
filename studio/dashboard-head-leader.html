@@ -45,9 +45,6 @@
       <h1 class="studio-title" style="margin:0;">كل التاسكات المنشورة</h1>
     </div>
     <div style="display:flex; gap:10px; flex-wrap:wrap;">
-      <a href="delivery.html" class="studio-btn studio-btn-secondary">📦 التسليم للشركة</a>
-      <a href="feedback.html" class="studio-btn studio-btn-secondary">📝 فيدباك الشركة</a>
-      <a href="acceptance.html" class="studio-btn studio-btn-secondary">🏆 القبول من الشركة</a>
       <a href="publish-task.html" class="studio-btn studio-btn-primary">+ نشر تاسك جديد</a>
     </div>
   </div>
@@ -57,7 +54,7 @@
   <div class="studio-card" style="margin-bottom:18px;">
     <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap;">
       <div>
-        <h3 style="margin:0 0 4px;">☁️ Google Drive</h3>
+        <h3 style="margin:0 0 4px;"> Google Drive</h3>
         <p class="studio-hint" id="drive-status" style="margin:0;">جاري الفحص...</p>
       </div>
       <div style="display:flex; gap:8px; flex-wrap:wrap;">
@@ -108,7 +105,7 @@
     try {
       const tasks = await NMStudio.apiGetMyTasks();
       if (!tasks.length) {
-        wrap.innerHTML = `<div class="studio-empty"><div class="icon">🎙️</div><p>لسه مفيش تاسكات منشورة. دوس "نشر تاسك جديد" عشان تبدأ.</p></div>`;
+        wrap.innerHTML = `<div class="studio-empty"><div class="icon"></div><p>لسه مفيش تاسكات منشورة. دوس "نشر تاسك جديد" عشان تبدأ.</p></div>`;
         return;
       }
       wrap.innerHTML = `
@@ -118,7 +115,7 @@
             <tbody>
               ${tasks.map(t => `
                 <tr>
-                  <td>${escapeHtml(t.title)}${t.password_protected ? ' <span title="محمية بكلمة سر">🔒</span>' : ""}${t.deadline_at ? `<br>${NMDeadline.pill(t.deadline_at)}` : ""}</td>
+                  <td>${escapeHtml(t.title)}${t.password_protected ? ' <span title="محمية بكلمة سر"></span>' : ""}${t.deadline_at ? `<br>${NMDeadline.pill(t.deadline_at)}` : ""}</td>
                   <td>${NMPrice.num(t.price_usd) !== null ? NMPrice.badge(t.price_usd) : "—"}</td>
                   <td><span class="studio-pill ${t.status === "published" ? "status-approved" : ""}">${STATUS_LABELS[t.status] || t.status}</span></td>
                   <td>${t.script_mode === "per_person" ? `<span dir="ltr">${t.script_count}</span> <span>سكريبت</span>` : t.sample_count}</td>
@@ -131,7 +128,7 @@
                   <td>${storageCell(t)}</td>
                   <td><div style="display:flex; gap:6px; flex-wrap:nowrap;">
                     <a class="studio-btn studio-btn-secondary" style="padding:6px 12px; font-size:0.8rem; white-space:nowrap;" href="edit-task.html?id=${encodeURIComponent(t.id)}">✏️ تعديل</a>
-                    <button type="button" class="studio-btn studio-btn-secondary" style="padding:6px 12px; font-size:0.8rem; white-space:nowrap; color:var(--studio-danger); border-color:currentColor;" data-delete="${t.id}" data-title="${escapeHtml(t.title)}">🗑️ حذف نهائي</button>
+                    <button type="button" class="studio-btn studio-btn-secondary" style="padding:6px 12px; font-size:0.8rem; white-space:nowrap; color:var(--studio-danger); border-color:currentColor;" data-delete="${t.id}" data-title="${escapeHtml(t.title)}"> حذف نهائي</button>
                   </div></td>
                 </tr>`).join("")}
             </tbody>
@@ -165,10 +162,10 @@
   }
   function storageCell(t) {
     if (t.storage_cleared_at) {
-      return `<span class="studio-pill status-approved">✅ اتفضّت</span>${Number(t.storage_freed_bytes) ? `<div class="studio-hint">${fmtBytes(t.storage_freed_bytes)}</div>` : ""}`;
+      return `<span class="studio-pill status-approved"> اتفضّت</span>${Number(t.storage_freed_bytes) ? `<div class="studio-hint">${fmtBytes(t.storage_freed_bytes)}</div>` : ""}`;
     }
     if (t.status === "draft") return `<span class="studio-hint">—</span>`;
-    return `<button type="button" class="studio-btn studio-btn-secondary" style="padding:6px 12px; font-size:0.8rem; white-space:nowrap;" data-finalize="${t.id}" data-title="${escapeHtml(t.title)}">🧹 إنهاء نهائي</button>`;
+    return `<button type="button" class="studio-btn studio-btn-secondary" style="padding:6px 12px; font-size:0.8rem; white-space:nowrap;" data-finalize="${t.id}" data-title="${escapeHtml(t.title)}"> إنهاء نهائي</button>`;
   }
   document.addEventListener("click", (e) => {
     const b = e.target.closest && e.target.closest("button[data-finalize]");
@@ -195,7 +192,7 @@
     if (b) openDelete(b.dataset.delete, b.dataset.title);
   });
   function openDelete(taskId, title) {
-    showFinalize(`<h3 style="margin-top:0;">🗑️ حذف التاسك نهائيًا</h3>
+    showFinalize(`<h3 style="margin-top:0;"> حذف التاسك نهائيًا</h3>
       <p class="studio-subtitle" style="margin-top:-6px;"><strong>${escapeHtml(title)}</strong></p>
       <p class="studio-error" style="display:block;">الحذف مفيهوش رجوع. هيتمسح كل حاجة عن التاسك ده: الجمل والسكريبتات، تسجيلات الأعضاء، مراجعات الجودة، الفيدباك، وسجل التسليم، وكمان ملفاتها من جوجل درايف.</p>
       <div class="studio-field"><label for="del-confirm">اكتب اسم التاسك بالظبط عشان تأكّد</label><input type="text" id="del-confirm" autocomplete="off"></div>
@@ -211,7 +208,7 @@
       go.disabled = true; go.textContent = "جاري الحذف...";
       try {
         const r = await NMStudio.apiDeleteTask(taskId, input.value);
-        showFinalize(`<h3 style="margin-top:0;">✅ اتحذفت التاسك</h3>
+        showFinalize(`<h3 style="margin-top:0;"> اتحذفت التاسك</h3>
           ${r.storageWarning ? `<p class="studio-error" style="display:block;">${escapeHtml(r.storageWarning)}</p>` : ""}
           <button class="studio-btn studio-btn-primary studio-btn-block" id="del-close">تمام</button>`);
         document.getElementById("del-close").onclick = closeFinalize;
@@ -225,10 +222,10 @@
   }
 
   async function openFinalize(taskId, title) {
-    showFinalize(`<h3 style="margin-top:0;">🧹 إنهاء التاسك نهائيًا</h3><p class="studio-hint">جاري الفحص...</p>`);
+    showFinalize(`<h3 style="margin-top:0;"> إنهاء التاسك نهائيًا</h3><p class="studio-hint">جاري الفحص...</p>`);
     try {
       const info = await NMStudio.apiFinalizeInfo(taskId);
-      const header = `<h3 style="margin-top:0;">🧹 إنهاء التاسك نهائيًا</h3><p class="studio-subtitle" style="margin-top:-6px;"><strong>${escapeHtml(title)}</strong></p>`;
+      const header = `<h3 style="margin-top:0;"> إنهاء التاسك نهائيًا</h3><p class="studio-subtitle" style="margin-top:-6px;"><strong>${escapeHtml(title)}</strong></p>`;
       if (info.alreadyCleared) {
         showFinalize(header + `<p>التاسك ده اتفضّ قبل كده.</p><button class="studio-btn studio-btn-secondary studio-btn-block" id="fin-close">إغلاق</button>`);
         document.getElementById("fin-close").onclick = closeFinalize;
@@ -245,7 +242,7 @@
       showFinalize(header +
         `<p>هيتمسح كل ملفات الصوت والـ ZIP بتاعة التاسك ده من التخزين نهائيًا، والمساحة هترجع فاضية.</p>
          <p class="studio-hint">اللي هيفضل: أسماء الجمل والأرقام والحالات وملفات الإكسل. اللي هيتمسح: التسجيلات نفسها.</p>
-         ${info.warnings.map(w => `<p class="studio-hint" style="color:var(--studio-warn);">⚠️ ${escapeHtml(w.message)}</p>`).join("")}
+         ${info.warnings.map(w => `<p class="studio-hint" style="color:var(--studio-warn);"> ${escapeHtml(w.message)}</p>`).join("")}
          <p style="color:var(--studio-danger); font-weight:700;">ده نهائي ومفيش رجوع منه.</p>
          <label style="display:flex; gap:10px; align-items:flex-start; margin:14px 0; cursor:pointer;">
            <input type="checkbox" id="fin-ok" style="margin-top:4px;">
@@ -261,20 +258,20 @@
       document.getElementById("fin-cancel").onclick = closeFinalize;
       go.onclick = () => runFinalize(taskId, title);
     } catch (err) {
-      showFinalize(`<h3 style="margin-top:0;">🧹 إنهاء التاسك نهائيًا</h3><p class="studio-error" style="display:block;">${escapeHtml(err.message)}</p><button class="studio-btn studio-btn-secondary studio-btn-block" id="fin-close">إغلاق</button>`);
+      showFinalize(`<h3 style="margin-top:0;"> إنهاء التاسك نهائيًا</h3><p class="studio-error" style="display:block;">${escapeHtml(err.message)}</p><button class="studio-btn studio-btn-secondary studio-btn-block" id="fin-close">إغلاق</button>`);
       document.getElementById("fin-close").onclick = closeFinalize;
     }
   }
 
   async function runFinalize(taskId, title) {
     let freed = 0;
-    showFinalize(`<h3 style="margin-top:0;">🧹 جاري التفضية...</h3><p class="studio-hint">متقفلش الصفحة. ممكن ياخد من ثواني لدقايق على حسب حجم الملفات.</p>`);
+    showFinalize(`<h3 style="margin-top:0;"> جاري التفضية...</h3><p class="studio-hint">متقفلش الصفحة. ممكن ياخد من ثواني لدقايق على حسب حجم الملفات.</p>`);
     try {
       for (let i = 0; i < 40; i++) {
         const r = await NMStudio.apiFinalizeRun(taskId);
         freed += Number(r.freedBytes) || 0;
         if (r.done) {
-          showFinalize(`<h3 style="margin-top:0;">✅ التاسك اتفضّ</h3>
+          showFinalize(`<h3 style="margin-top:0;"> التاسك اتفضّ</h3>
             <p>اتمسحت كل ملفات ${escapeHtml(title)} من التخزين.</p>
             ${freed > 0 ? `<p class="studio-hint">المساحة اللي اتفضّت: ${fmtBytes(freed)}</p>` : ""}
             <button class="studio-btn studio-btn-primary studio-btn-block" id="fin-close">تمام</button>`);
@@ -285,7 +282,7 @@
       }
       throw new Error("العملية لسه مكمّلتش — دوس على الزرار تاني عشان تكمّل من مكان ما وقفت.");
     } catch (err) {
-      showFinalize(`<h3 style="margin-top:0;">⚠️ مكمّلتش</h3><p class="studio-error" style="display:block;">${escapeHtml(err.message)}</p>
+      showFinalize(`<h3 style="margin-top:0;"> مكمّلتش</h3><p class="studio-error" style="display:block;">${escapeHtml(err.message)}</p>
         <p class="studio-hint">اللي اتمسح فعلاً مش هيتأثر، وتقدر تدوس "إنهاء نهائي" تاني تكمّل.</p>
         <button class="studio-btn studio-btn-secondary studio-btn-block" id="fin-close">إغلاق</button>`);
       document.getElementById("fin-close").onclick = closeFinalize;
@@ -338,7 +335,7 @@
   (() => {
     const q = new URLSearchParams(location.search), r = q.get("drive");
     const msg = {
-      connected: "اتربط Google Drive بنجاح ✅", denied: "اتلغى ربط Google Drive.", failed: "تعذر ربط Google Drive — جرّب تاني.",
+      connected: "اتربط Google Drive بنجاح ", denied: "اتلغى ربط Google Drive.", failed: "تعذر ربط Google Drive — جرّب تاني.",
       mismatch: `اخترت حساب مختلف (${q.get("got") || ""}). الحساب المربوط هو ${q.get("expected") || ""}. أعد الربط بنفس الحساب، أو دوس "ربط حساب مختلف" لو عايز تبدّل الحساب.`,
     }[r];
     if (msg) { showDriveMsg(msg, r === "connected"); history.replaceState(null, "", location.pathname); }

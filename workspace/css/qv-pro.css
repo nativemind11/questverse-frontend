@@ -255,3 +255,53 @@ html[data-theme="dark"] body.studio .tc { background: var(--a-surface); border-c
 html[data-theme="dark"] body.studio .tc:hover { background: var(--a-surface2); border-color: var(--a-line-hi); box-shadow: none; }
 html[data-theme="dark"] body.studio .tc-table { background: var(--a-surface2); border-color: var(--a-line); }
 html[data-theme="dark"] body.studio .tc-cell { background: var(--a-surface); border-color: var(--a-line); }
+
+/* =====================================================================
+   Consistency pass: ONE accent (green). Amber only means "warning".
+   Same control height, radius and arrow everywhere. Logo recoloured to match.
+   ===================================================================== */
+img.studio-logo-mark { filter: hue-rotate(-62deg) saturate(.9); }
+.eyebrow, .studio-eyebrow { color: var(--a-faint); }
+html[data-theme="light"] .eyebrow, html[data-theme="light"] .studio-eyebrow { color: var(--a-faint); }
+.page-head .eyebrow { display: none; }
+.qvs-avatar { background: var(--a-accent-soft); color: var(--a-accent-text); border: 1px solid var(--a-line-hi); box-shadow: none; }
+.qvs-icon { color: var(--a-soft); }
+.qvs-icon:hover { color: var(--a-text); background: var(--a-surface2); }
+.badge.admin, .badge.leader, .badge.qa, html[data-theme="light"] .badge.leader, html[data-theme="light"] .badge.qa {
+  background: var(--a-surface2); color: var(--a-soft); border: 1px solid var(--a-line-hi);
+}
+.badge.admin { color: var(--a-accent-text); border-color: var(--a-accent); background: var(--a-accent-soft); }
+
+/* every select looks the same: same height, same chevron, no native arrow */
+select, .select-sm, .qvs-top select.qvs-lang {
+  -webkit-appearance: none; appearance: none; min-block-size: 42px; padding: .55rem 2.2rem .55rem .85rem; font-size: .95rem; font-family: var(--a-sans);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5 6 6.5l5-5' fill='none' stroke='%239aa9a0' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right .8rem center; background-size: 12px 8px; background-color: var(--a-bg);
+}
+html[dir="rtl"] select, html[dir="rtl"] .select-sm, html[dir="rtl"] .qvs-top select.qvs-lang { padding: .55rem .85rem .55rem 2.2rem; background-position: left .8rem center; }
+html[data-theme="light"] select, html[data-theme="light"] .select-sm { background-color: #fff; }
+.qvs-top select.qvs-lang { min-block-size: 38px; font-size: .9rem; }
+.toolbar { align-items: stretch; }
+.toolbar input, .toolbar select { min-block-size: 42px; }
+.toolbar select { flex: 0 0 auto; }
+
+/* sidebar: one list that fits without scrolling, thin scrollbar if it must */
+.qvs-side { scrollbar-width: thin; scrollbar-color: var(--a-line-hi) transparent; }
+.qvs-side nav { padding-block: .5rem; gap: 1px; }
+.qvs-side nav a { padding-block: .5rem; }
+.qvs-side nav { margin-block-start: .25rem; }
+.qvs-brand { padding-block-end: .25rem; }
+.page-head { display: block; } .page-head .muted { margin-block: .25rem 0; }
+
+/* ---------- merged look: Studio pages read like Workspace pages ---------- */
+.studio-shell > .studio-eyebrow, .studio-shell > div > div > .studio-eyebrow, .studio-shell .studio-eyebrow:first-child { display: none; }
+.link-card--primary { border-inline-start: 3px solid var(--a-accent); }
+.link-card--primary h3 { font-family: var(--a-serif); font-size: 1.15rem; }
+.page .grid:first-child, #top > .grid { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+.card.stat { padding: 1rem 1.15rem; }
+.card.stat b { font-size: 2rem; display: block; }
+/* dense admin tables: keep rows on one line, give the title room */
+.studio-table td, .studio-table th { white-space: nowrap; }
+.studio-table td:first-child { white-space: normal; min-inline-size: 230px; max-inline-size: 340px; }
+.studio-card:has(> .studio-table-wrap) { padding: .5rem; }
+.studio-table { font-size: .88rem; }

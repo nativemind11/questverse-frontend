@@ -42,11 +42,13 @@
     contributor: ["عضو", "Contributor", "Mitwirkende", "Contributeur", "Συνεργάτης", "Colaborador"],
   };
 
-  var LOGO = '<svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect width="64" height="64" rx="14" fill="#0c1430" stroke="rgba(234,240,255,.16)"/>' +
+  var SUN = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
+  var MOON = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></svg>';
+  var LOGO = '<svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect width="64" height="64" rx="14" fill="#0f2a22" stroke="rgba(234,240,255,.16)"/>' +
     '<path d="M40 47.32A20 20 0 1 1 47.32 40" fill="none" stroke="#EAF0FF" stroke-width="6" stroke-linecap="round"/>' +
-    '<path d="M23.5 26.5v7" stroke="#3D7BFF" stroke-width="4" stroke-linecap="round"/><path d="M30 21v18" stroke="#54c8ff" stroke-width="4" stroke-linecap="round"/>' +
-    '<path d="M36.5 25v10" stroke="#3D7BFF" stroke-width="4" stroke-linecap="round"/><path d="M43 43L51 51" stroke="#EAF0FF" stroke-width="6" stroke-linecap="round"/>' +
-    '<circle cx="55" cy="55" r="4.6" fill="#54c8ff"/><circle cx="47" cy="13.5" r="3" fill="#3D7BFF"/></svg>';
+    '<path d="M23.5 26.5v7" stroke="#3ccf97" stroke-width="4" stroke-linecap="round"/><path d="M30 21v18" stroke="#5fe0ae" stroke-width="4" stroke-linecap="round"/>' +
+    '<path d="M36.5 25v10" stroke="#3ccf97" stroke-width="4" stroke-linecap="round"/><path d="M43 43L51 51" stroke="#EAF0FF" stroke-width="6" stroke-linecap="round"/>' +
+    '<circle cx="55" cy="55" r="4.6" fill="#5fe0ae"/><circle cx="47" cy="13.5" r="3" fill="#3ccf97"/></svg>';
 
   function get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
@@ -82,7 +84,7 @@
   applyTheme(theme());   // immediately, while <head> is still being parsed
   function themeButton() {
     var dark = root.getAttribute("data-theme") !== "light", label = esc(t(dark ? "light" : "dark"));
-    return '<button type="button" class="qvs-icon" data-qvs="theme" title="' + label + '" aria-label="' + label + '">' + (dark ? "☀️" : "🌙") + "</button>";
+    return '<button type="button" class="qvs-icon" data-qvs="theme" title="' + label + '" aria-label="' + label + '">' + (dark ? SUN : MOON) + "</button>";
   }
   function paintThemeButtons() {
     Array.prototype.forEach.call(document.querySelectorAll('[data-qvs="theme"]'), function (b) { b.outerHTML = themeButton(); });
@@ -111,8 +113,8 @@
       contributor: [["talent-dashboard.html", "myWork"], ["tasks.html", "quests"]],
     }[role] || [["index.html", "studio"]];
     out.push(["studio", st.map(function (i) { return [S + i[0], i[1]]; })]);
-    /* one account, one menu: everyone except the admin sees a single flat list, work first, with no "Workspace / Studio" headings */
-    if (role !== "admin") {
+    /* one account, one menu: everyone sees a single flat list, work first, with no "Workspace / Studio" headings */
+    {
       var wsItems = out[0][1], stItems = out[1][1], find = function (k) { return wsItems.filter(function (i) { return i[1] === k; })[0]; };
       var homeI = find("home"), tail = ["announcements", "profile"].map(find).filter(Boolean);
       var mid = wsItems.filter(function (i) { return i !== homeI && tail.indexOf(i) < 0 && (i[1] !== "projects" || role !== "contributor"); });
@@ -127,7 +129,7 @@
   // ---------- drawing ----------
   var opts = null;
   function brand() {
-    return '<a class="qvs-brand" href="../workspace/index.html">' + LOGO + '<span><b>Questverse</b><small>' + esc(t(opts.side)) + "</small></span></a>";
+    return '<a class="qvs-brand" href="../workspace/index.html">' + LOGO + '<span><b>Questverse</b><small>' + esc(t("workspace")) + "</small></span></a>";
   }
   function langSelect() {
     return '<select class="qvs-lang" data-qvs="lang" aria-label="' + esc(t("lang")) + '">' + LANGS.map(function (l) {

@@ -42,7 +42,7 @@
 
     <!-- v10: a password-protected task asks for its password first; everything below stays hidden until it is typed -->
     <div id="gate" class="hidden">
-      <div style="font-size:2rem; margin-bottom:6px;">🔒</div>
+      <div style="font-size:2rem; margin-bottom:6px;"></div>
       <h3 style="margin:0 0 6px;">التاسك ده محمي بكلمة سر</h3>
       <p class="studio-subtitle" style="margin-bottom:12px;">اكتب كلمة السر اللي اتبعتتلك عشان تفتح التاسك وتكمل.</p>
       <div class="studio-field">
@@ -72,7 +72,7 @@
     <p class="studio-hint hidden" id="real-note">اسمك الحقيقي هو اللي هيظهر في اسم الملف.</p>
 
     <p class="studio-error" id="final-error"></p>
-    <button type="button" class="studio-btn studio-btn-primary studio-btn-block" id="start-btn" disabled>🎙️ ابدأ التسجيل</button>
+    <button type="button" class="studio-btn studio-btn-primary studio-btn-block" id="start-btn" disabled> ابدأ التسجيل</button>
     </div>
   </div>
 </main>
@@ -157,7 +157,7 @@
     } catch (err) {
       errorBox.textContent = err.message;
       errorBox.style.display = "block";
-      btn.textContent = "🎙️ ابدأ التسجيل";
+      btn.textContent = " ابدأ التسجيل";
       if (err.code === "task_locked") { showGate("كلمة السر اتغيّرت أو انتهت صلاحيتها. اكتبها تاني."); return; }
       if (err.message.includes("الاسم") || err.message.includes("الكود")) { if (!isReal()) loadFakeNames(); }
       // somebody took the last place a second before: reload the places left

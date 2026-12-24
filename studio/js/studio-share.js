@@ -65,7 +65,7 @@
     var signup = { label: "رابط إنشاء حساب للأعضاء", url: abs("../workspace/signup.html"), msg: "اعمل حساب على Studio عشان تبدأ تسجّل:" };
 
     var card = el("div", { className: "studio-card" }, "margin-bottom:18px;");
-    card.appendChild(el("h3", { textContent: "🔗 روابط للأعضاء" }, "margin-top:0;"));
+    card.appendChild(el("h3", { textContent: " روابط للأعضاء" }, "margin-top:0;"));
     card.appendChild(el("p", {
       className: "studio-subtitle",
       textContent: code

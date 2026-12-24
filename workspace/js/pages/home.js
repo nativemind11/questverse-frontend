@@ -11,16 +11,15 @@ QVU.boot(async function () {
     '<div id="side"></div></div>'
   );
   var top = QVU.$("#top"), side = QVU.$("#side");
-  var studioCard = QV.C.studioReady ? '<a class="card link-card" href="' + esc(QV.C.studioPath || "../studio/") + '"><h3>' + esc(t("nav.studio")) + "</h3><p>" + esc(t("home.studio." + me.role)) + "</p></a>" : "";
+  var HOMES = { admin: "dashboard-head-leader.html", leader: "dashboard-leader.html", qa: "dashboard-qa.html", contributor: "talent-dashboard.html" };
+  var studioCard = QV.C.studioReady ? '<a class="card link-card link-card--primary" href="' + esc((QV.C.studioPath || "../studio/") + (HOMES[me.role] || "")) + '"><h3>' + esc(t("nav.studio")) + "</h3><p>" + esc(t("home.studio." + me.role)) + "</p></a>" : "";
 
   if (me.role === "admin") {
     top.innerHTML = '<div class="grid">' + ["contributor", "leader", "qa"].map(function (r) {
       return '<div class="card stat"><b id="n-' + r + '">…</b><span>' + esc(t("home.count." + r)) + "</span></div>";
     }).join("") + '<div class="card stat"><b id="n-inv">…</b><span>' + esc(t("home.count.invites")) + "</span></div>" +
       '<div class="card stat"><b id="n-free">…</b><span>' + esc(t("home.count.unassigned")) + "</span></div></div>";
-    side.innerHTML = '<div class="grid" style="grid-template-columns:1fr">' +
-      link("team.html", "nav.team", "home.go.team") + link("invitations.html", "nav.invitations", "home.go.invitations") +
-      link("announcements.html", "nav.announcements", "home.go.announcements") + studioCard + "</div>";
+    side.innerHTML = '<div class="grid" style="grid-template-columns:1fr">' + studioCard + "</div>";
     var now = encodeURIComponent(new Date().toISOString());
     var jobs = [
       ["n-contributor", "profiles?role=eq.contributor"], ["n-leader", "profiles?role=eq.leader"], ["n-qa", "profiles?role=eq.qa"],
@@ -33,7 +32,7 @@ QVU.boot(async function () {
       '<p class="faint">' + esc(t("home.teamCodeHint")) + '</p><div class="actions"><button class="btn btn-ghost btn-sm" id="cp-code">' + esc(t("home.copyCode")) + "</button>" +
       '<button class="btn btn-ghost btn-sm" id="cp-link">' + esc(t("home.copyLink")) + '</button></div><div id="cp-m" class="msg" style="margin-block:var(--s-3) 0"></div></div>' +
       '<div class="card stat"><b id="n-team">…</b><span>' + esc(t("home.count.team")) + "</span></div></div>";
-    side.innerHTML = '<div class="grid" style="grid-template-columns:1fr">' + link("team.html", "nav.myTeam", "home.go.myTeam") + studioCard + "</div>";
+    side.innerHTML = '<div class="grid" style="grid-template-columns:1fr">' + studioCard + "</div>";
     QV.count("profiles?role=eq.contributor&leader_id=eq." + me.id).then(function (n) { QVU.$("#n-team").textContent = n == null ? "–" : QVI.num(n); });
     copy("#cp-code", me.team_code || ""); copy("#cp-link", share);
   } else if (me.role === "contributor") {
@@ -44,10 +43,10 @@ QVU.boot(async function () {
       lead = l ? t("home.yourLeader", { name: l.name || l.email }) : "";
     }
     top.innerHTML = '<div class="card"><h2>' + esc(t("home.team")) + '</h2><p class="muted">' + esc(lead || t("home.noTeam")) + "</p></div>";
-    side.innerHTML = '<div class="grid" style="grid-template-columns:1fr">' + studioCard + link("profile.html", "nav.profile", "home.go.profile") + "</div>";
+    side.innerHTML = '<div class="grid" style="grid-template-columns:1fr">' + studioCard + "</div>";
   } else {
     top.innerHTML = '<div class="card"><h2>' + esc(t("home.qaH")) + '</h2><p class="muted">' + esc(t("home.qaLead")) + "</p></div>";
-    side.innerHTML = '<div class="grid" style="grid-template-columns:1fr">' + studioCard + link("profile.html", "nav.profile", "home.go.profile") + "</div>";
+    side.innerHTML = '<div class="grid" style="grid-template-columns:1fr">' + studioCard + "</div>";
   }
 
   if (me.role !== "qa") {

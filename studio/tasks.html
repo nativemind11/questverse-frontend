@@ -66,7 +66,7 @@
     try {
       tasksCache = await NMTalent.getTasks();
       if (!tasksCache.length) {
-        wrap.innerHTML = `<div class="studio-empty"><div class="icon">🎙️</div><p>لسه مفيش تاسكات متاحة دلوقتي. تابعنا وارجع تاني بعد شوية.</p></div>`;
+        wrap.innerHTML = `<div class="studio-empty"><div class="icon"></div><p>لسه مفيش تاسكات متاحة دلوقتي. تابعنا وارجع تاني بعد شوية.</p></div>`;
         return;
       }
       const wanted = new URLSearchParams(location.search).get("task");
@@ -74,9 +74,9 @@
       wrap.innerHTML = tasksCache.map(t => NMTaskCard.html(t, {
         button: `<button class="studio-btn studio-btn-primary studio-btn-block" onclick="openPicker('${t.id}')"><span>ابدأ التسجيل</span></button>`,
       })).join("");
-      if (!wrap.innerHTML.trim()) wrap.innerHTML = `<div class="studio-empty"><div class="icon">🎙️</div><p>لسه مفيش تاسكات متاحة دلوقتي. تابعنا وارجع تاني بعد شوية.</p></div>`;
+      if (!wrap.innerHTML.trim()) wrap.innerHTML = `<div class="studio-empty"><div class="icon"></div><p>لسه مفيش تاسكات متاحة دلوقتي. تابعنا وارجع تاني بعد شوية.</p></div>`;
     } catch (err) {
-      wrap.innerHTML = `<div class="studio-empty" style="grid-column:1/-1"><div class="icon">📡</div><p>${err.message}</p><button type="button" class="studio-btn studio-btn-secondary" id="tasks-retry">إعادة المحاولة</button></div>`;
+      wrap.innerHTML = `<div class="studio-empty" style="grid-column:1/-1"><div class="icon"></div><p>${err.message}</p><button type="button" class="studio-btn studio-btn-secondary" id="tasks-retry">إعادة المحاولة</button></div>`;
       document.getElementById("tasks-retry").onclick = () => { wrap.innerHTML = `<p class="studio-hint">جاري تحميل التاسكات...</p>`; loadTasks(); };
     }
   }
@@ -140,9 +140,9 @@
   function renderAccount() {
     const talent = NMTalent.currentTalent();
     document.getElementById("header-account").innerHTML = talent
-      ? `<a href="talent-dashboard.html">👤 ${escapeHtml(talent.name)}</a>`
+      ? `<a href="talent-dashboard.html"> ${escapeHtml(talent.name)}</a>`
       : QVStudio.read()
-        ? `<a href="index.html">👤 حسابي</a>`
+        ? `<a href="index.html"> حسابي</a>`
         : `<a href="login.html?next=${encodeURIComponent("tasks.html" + location.search)}">تسجيل الدخول</a>`;
   }
   renderAccount();

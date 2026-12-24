@@ -1,5 +1,5 @@
 // Studio — "what did this talent take?": the script (file name) or the code, shown next to the talent everywhere.
-//   NMWork.tag(w)   -> small markup: "📜 سكريبت  script_03.txt" and/or "🔑 كود  GWM_12" ("" when the person has none)
+//   NMWork.tag(w)   -> small markup: " سكريبت  script_03.txt" and/or " كود  GWM_12" ("" when the person has none)
 //   NMWork.text(w)  -> plain text for search boxes / copy: "script_03.txt GWM_12"
 // w = { script, code } as the server sends it (work_item / workItem); null when the task has a shared script and no codes.
 (function () {

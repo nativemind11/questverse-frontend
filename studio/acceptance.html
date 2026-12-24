@@ -123,7 +123,7 @@
     <div class="studio-card fb-step hidden" id="step-map">
       <h3>2) حدّد الأعمدة</h3>
       <p class="studio-hint">تم اختيار العمود الأقرب لأن يكون الأسماء، ويمكنك تعديله عند الحاجة.</p>
-      <p class="studio-hint hidden" id="detect-note" style="color:var(--studio-accent-text);">✨ تعرّف النظام على عمود الأسماء من محتواه وليس من عنوانه — يُرجى مراجعته قبل المعاينة.</p>
+      <p class="studio-hint hidden" id="detect-note" style="color:var(--studio-accent-text);"> تعرّف النظام على عمود الأسماء من محتواه وليس من عنوانه — يُرجى مراجعته قبل المعاينة.</p>
       <div class="fb-grid">
         <div class="studio-field" style="margin:0;" id="sheet-field">
           <label for="sheet-select">الشيت</label>
@@ -161,7 +161,7 @@
       <div id="warn-box"></div>
       <div class="studio-table-wrap"><table class="studio-table" id="result-table"></table></div>
       <div style="margin-top:14px;">
-        <button class="studio-btn studio-btn-primary" id="apply-btn">✅ تسجيل القبول</button>
+        <button class="studio-btn studio-btn-primary" id="apply-btn"> تسجيل القبول</button>
         <span class="studio-hint" id="apply-hint" style="margin-inline-start:10px;"></span>
       </div>
       <p class="studio-error" id="apply-error"></p>
@@ -226,9 +226,9 @@
   const IDENT = { names: "أسماء مستعارة", codes: "أكواد", real: "أسماء حقيقية" };
   const TSTATUS = { published: ["status-approved", "منشورة"], draft: ["status-pending", "مسودة"], closed: ["status-pending", "مقفولة"] };
   const STATE = {
-    full: ["status-approved", "✅ مقبولة بالكامل"],
-    partial: ["status-pending", "🟡 مقبولة جزئيًا"],
-    none: ["status-pending", "⏳ لم تُقبل بعد"],
+    full: ["status-approved", " مقبولة بالكامل"],
+    partial: ["status-pending", " مقبولة جزئيًا"],
+    none: ["status-pending", " لم تُقبل بعد"],
     no_delivery: ["", "— لا يوجد تسليم للشركة"],
   };
 
@@ -264,22 +264,22 @@
     return `<tr data-id="${esc(t.id)}">
       <td><div class="ac-title">${esc(t.title)}</div>
         <div class="ac-sub"><span>${esc(fmt(t.createdAt, true))}</span><span class="studio-pill ${ts[0]}">${ts[1]}</span>
-          <span class="ac-tag">${IDENT[t.identityMode] || ""}</span>${t.direct ? `<span class="ac-tag">نشر مباشر</span>` : ""}${t.finished ? `<span class="ac-tag">🧹 أُغلقت نهائيًا</span>` : ""}</div></td>
+          <span class="ac-tag">${IDENT[t.identityMode] || ""}</span>${t.direct ? `<span class="ac-tag">نشر مباشر</span>` : ""}${t.finished ? `<span class="ac-tag"> أُغلقت نهائيًا</span>` : ""}</div></td>
       <td><b class="ac-code">${t.delivered}</b></td>
       <td class="ac-prog"><div class="nums">${t.accepted}<small> / ${t.delivered}</small></div><div class="ac-meter ${meterCls}"><i style="width:${pct}%"></i></div></td>
       <td>${t.files ? `<div class="ac-code">${esc(t.lastFileName || "")}</div><div class="ac-sub"><span>${esc(fmt(t.lastFileAt, true))}</span><span class="ac-tag"><b>${t.files}</b> <span>ملف</span></span></div>` : `<span class="ac-faint">—</span>`}</td>
       <td><span class="studio-pill ${st[0]}">${st[1]}</span></td>
       <td><div class="ac-acts">
-        <button class="studio-btn studio-btn-primary" data-act="upload" ${t.delivered ? "" : "disabled"}>📤 <span>رفع ملف القبول</span></button>
-        <button class="studio-btn studio-btn-secondary" data-act="details">${open ? "▲ <span>إخفاء</span>" : "👁 <span>تفاصيل</span>"}</button>
-        <button class="studio-btn studio-btn-secondary ac-danger" data-act="delete">🗑 <span>حذف نهائي</span></button>
+        <button class="studio-btn studio-btn-primary" data-act="upload" ${t.delivered ? "" : "disabled"}> <span>رفع ملف القبول</span></button>
+        <button class="studio-btn studio-btn-secondary" data-act="details">${open ? "▲ <span>إخفاء</span>" : " <span>تفاصيل</span>"}</button>
+        <button class="studio-btn studio-btn-secondary ac-danger" data-act="delete"> <span>حذف نهائي</span></button>
       </div></td></tr>${open ? `<tr class="ac-detail"><td colspan="6" id="detail-cell"><div class="studio-hint">جاري التحميل...</div></td></tr>` : ""}`;
   }
 
   function renderBoard() {
     const list = visibleTasks();
-    if (!board.tasks.length) { $("board-wrap").innerHTML = `<div class="studio-empty"><div class="icon">📋</div><p>لم يتم إنشاء أي تاسك بعد.</p></div>`; return; }
-    if (!list.length) { $("board-wrap").innerHTML = `<div class="studio-empty"><div class="icon">🔎</div><p>لا توجد تاسكات مطابقة.</p></div>`; return; }
+    if (!board.tasks.length) { $("board-wrap").innerHTML = `<div class="studio-empty"><div class="icon"></div><p>لم يتم إنشاء أي تاسك بعد.</p></div>`; return; }
+    if (!list.length) { $("board-wrap").innerHTML = `<div class="studio-empty"><div class="icon"></div><p>لا توجد تاسكات مطابقة.</p></div>`; return; }
     const part = list.slice(0, shown);
     $("board-wrap").innerHTML = `<div class="studio-table-wrap"><table class="studio-table">
       <thead><tr><th>التاسك</th><th>المُسلَّم للشركة</th><th>المقبول</th><th>آخر ملف قبول</th><th>حالة القبول</th><th></th></tr></thead>
@@ -335,8 +335,8 @@
           <tbody>${list.slice(0, pShown).map((p) => `<tr>
             <td><span class="studio-code">${esc(p.fakeName)}</span>${NMWork.tag(p.workItem)}</td><td>${esc(p.realName || "—")}</td><td><span class="studio-code">${esc(p.leaderCode)}</span></td>
             <td>${SYM[p.gender] || ""} ${p.age == null ? "" : esc(p.age)}</td>
-            <td>${p.acceptedAt ? `<span class="ac-ok">🏆 <span>مقبول</span></span><div class="ac-sub"><span>${esc(fmt(p.acceptedAt, true))}</span></div>`
-              : p.delivered ? `<span class="ac-faint">⏳ <span>قيد الانتظار</span></span>` : `<span class="ac-faint"><span>لم يُسلَّم للشركة بعد</span></span>`}</td>
+            <td>${p.acceptedAt ? `<span class="ac-ok"> <span>مقبول</span></span><div class="ac-sub"><span>${esc(fmt(p.acceptedAt, true))}</span></div>`
+              : p.delivered ? `<span class="ac-faint"> <span>قيد الانتظار</span></span>` : `<span class="ac-faint"><span>لم يُسلَّم للشركة بعد</span></span>`}</td>
             <td>${p.acceptedAt ? `<button class="studio-btn studio-btn-secondary" data-unacc="${esc(p.id)}" style="padding:4px 10px; font-size:.75rem;">↩ <span>إلغاء القبول</span></button>` : ""}</td></tr>`).join("")}</tbody></table></div>
           ${list.length > pShown ? `<button class="studio-btn studio-btn-secondary ac-more" id="p-more">⬇ <span>عرض المزيد</span> (<b>${list.length - pShown}</b>)</button>` : ""}`
           : `<p class="studio-hint">لا يوجد أشخاص مطابقون.</p>`}
@@ -347,12 +347,12 @@
     if ($("p-more")) $("p-more").addEventListener("click", () => { pShown += 100; renderDetail(); });
     cell.querySelectorAll("[data-file]").forEach((b) => b.addEventListener("click", async () => {
       if (!confirm("سيتم إلغاء هذا الملف، وسيعود الأشخاص الذين قُبلوا من خلاله إلى حالة \"لم يُقبلوا بعد\" في حساباتهم وحسابات قادة الفرق. هل تريد المتابعة؟")) return;
-      try { await NMStudio.apiAcceptanceDeleteFile(b.dataset.file); toast("<span>✅ تم إلغاء الملف.</span>"); await loadBoard(); await reloadDetail(); }
+      try { await NMStudio.apiAcceptanceDeleteFile(b.dataset.file); toast("<span> تم إلغاء الملف.</span>"); await loadBoard(); await reloadDetail(); }
       catch (err) { toast(esc(err.message), true); }
     }));
     cell.querySelectorAll("[data-unacc]").forEach((b) => b.addEventListener("click", async () => {
       if (!confirm("سيتم إلغاء قبول هذا العضو. هل تريد المتابعة؟")) return;
-      try { await NMStudio.apiAcceptanceRemove(b.dataset.unacc); toast("<span>✅ تم إلغاء القبول.</span>"); await loadBoard(); await reloadDetail(); }
+      try { await NMStudio.apiAcceptanceRemove(b.dataset.unacc); toast("<span> تم إلغاء القبول.</span>"); await loadBoard(); await reloadDetail(); }
       catch (err) { toast(esc(err.message), true); }
     }));
   }
@@ -365,7 +365,7 @@
     try {
       const r = await NMStudio.apiDeleteTask(t.id, typed.trim());
       if (openId === t.id) { openId = null; detail = null; }
-      toast(`<span>🗑 تم حذف التاسك نهائيًا.</span>${r && r.storageWarning ? ` <span>${esc(r.storageWarning)}</span>` : ""}`);
+      toast(`<span> تم حذف التاسك نهائيًا.</span>${r && r.storageWarning ? ` <span>${esc(r.storageWarning)}</span>` : ""}`);
       await loadBoard();
     } catch (err) { toast(esc(err.message), true); }
   }
@@ -486,13 +486,13 @@
   });
 
   // ---- name matching panel (same idea as the feedback page): every name in the file, who it was matched to, a list to change it
-  const HOW = { exact: "✅ الاسم كامل", prefix: "✅ الاسم كامل", first: "✅ بالاسم الأول", second: "✅ بالاسم الأول والثاني", extras: "⚠️ بالسن/النوع", manual: "✋ اختيار يدوي" };
+  const HOW = { exact: " الاسم كامل", prefix: " الاسم كامل", first: " بالاسم الأول", second: " بالاسم الأول والثاني", extras: " بالسن/النوع", manual: "✋ اختيار يدوي" };
   function renderNames() {
     const box = $("names-box");
     const names = lastPreview.names || [];
     if (!names.length) { box.innerHTML = ""; return; }
     const people = lastPreview.people || [];
-    const lab = (p) => `${p.fakeName}${p.gender ? " — " + SYM[p.gender] : ""}${p.age != null ? " — " + p.age : ""}${p.accepted ? " — 🏆" : ""}`;
+    const lab = (p) => `${p.fakeName}${p.gender ? " — " + SYM[p.gender] : ""}${p.age != null ? " — " + p.age : ""}${p.accepted ? " — " : ""}`;
     const opt = (p) => `<option value="${esc(p.id)}">${esc(lab(p))}</option>`;
     const byId = new Map(people.map((p) => [p.id, p]));
     let none = 0, review = 0, sure = 0, pending = 0;
@@ -507,18 +507,18 @@
       const sel = chosen && byId.get(chosen) && !nearIds.has(chosen) ? [byId.get(chosen)] : [];
       const first = [...sel, ...near];
       const badge = excluded ? `<span class="fb-err">🚫 <span>تم إلغاء المطابقة</span></span>` : notDel ? `<span class="fb-how weak">⏳ <span>لم يُسلَّم للشركة بعد</span></span><span class="fb-how weak">${esc(e.notDelivered.fakeName)}</span>` : !chosen ? `<span class="fb-err">❌ <span>لا يوجد عضو مطابق</span></span>` : `<span class="${problem === "review" ? "fb-how weak" : "fb-ok"}">${HOW[e.how] || HOW.exact}</span>`;
-      const c = e.conflict ? `<span class="fb-how weak">⚠️ <span>الملف يذكر:</span> ${SYM[e.conflict.file.gender] || ""} ${esc(e.conflict.file.age || "")}</span><span class="fb-how weak"><span>العضو:</span> ${SYM[e.person.gender] || ""} ${e.person.age == null ? "" : esc(e.person.age)}</span>` : "";
+      const c = e.conflict ? `<span class="fb-how weak"> <span>الملف يذكر:</span> ${SYM[e.conflict.file.gender] || ""} ${esc(e.conflict.file.age || "")}</span><span class="fb-how weak"><span>العضو:</span> ${SYM[e.person.gender] || ""} ${e.person.age == null ? "" : esc(e.person.age)}</span>` : "";
       return `<tr><td class="fb-email">${esc(e.label)}</td><td><b>${e.rows}</b> <span>صف</span></td>
-        <td><select data-label="${esc(e.label)}"><option value="">${excluded ? "↺ استعادة المطابقة التلقائية" : "— اختر العضو —"}</option>${chosen ? `<option value="none">🚫 ليس هو — إلغاء المطابقة</option>` : ""}${excluded ? `<option value="none">🚫 ليس هو (ملغاة)</option>` : ""}${first.length ? `<option disabled>الأقرب</option>${first.map(opt).join("")}` : ""}<option disabled>جميع من وصل تسليمهم للشركة</option>${people.map(opt).join("")}</select></td>
+        <td><select data-label="${esc(e.label)}"><option value="">${excluded ? "↺ استعادة المطابقة التلقائية" : "— اختر العضو —"}</option>${chosen ? `<option value="none"> ليس هو — إلغاء المطابقة</option>` : ""}${excluded ? `<option value="none"> ليس هو (ملغاة)</option>` : ""}${first.length ? `<option disabled>الأقرب</option>${first.map(opt).join("")}` : ""}<option disabled>جميع من وصل تسليمهم للشركة</option>${people.map(opt).join("")}</select></td>
         <td>${badge}${c}</td></tr>`;
     });
     const isOpen = namesOpen === null ? none + review > 0 : namesOpen;
     box.innerHTML = `<details class="fb-names" ${isOpen ? "open" : ""}>
-      <summary><b>🔎 <span>مطابقة الأسماء</span></b>
-        <span class="studio-pill status-approved">✅ <b>${sure}</b> <span>مؤكد</span></span>
-        ${review ? `<span class="studio-pill status-pending">⚠️ <b>${review}</b> <span>يحتاج مراجعة</span></span>` : ""}
-        ${pending ? `<span class="studio-pill status-pending">⏳ <b>${pending}</b> <span>لم يُسلَّموا للشركة بعد</span></span>` : ""}
-        ${none ? `<span class="studio-pill status-rejected">❌ <b>${none}</b> <span>غير موجودين</span></span>` : ""}</summary>
+      <summary><b> <span>مطابقة الأسماء</span></b>
+        <span class="studio-pill status-approved"> <b>${sure}</b> <span>مؤكد</span></span>
+        ${review ? `<span class="studio-pill status-pending"> <b>${review}</b> <span>يحتاج مراجعة</span></span>` : ""}
+        ${pending ? `<span class="studio-pill status-pending"> <b>${pending}</b> <span>لم يُسلَّموا للشركة بعد</span></span>` : ""}
+        ${none ? `<span class="studio-pill status-rejected"> <b>${none}</b> <span>غير موجودين</span></span>` : ""}</summary>
       <p class="studio-hint" style="margin:8px 0;"><span>يُسجَّل القبول فقط للأشخاص الذين وصل تسليمهم إلى الشركة فعلًا. أي اسم آخر يظهر بعبارة "لم يُسلَّم للشركة بعد" ولا يتم تسجيله.</span></p>
       <p class="studio-hint" style="margin:8px 0;"><span>راجع كل اسم. إذا أخطأ النظام في المطابقة فاختر العضو الصحيح من القائمة (تضم فقط أشخاص هذا التاسك الذين وصل تسليمهم إلى الشركة)، ويُطبَّق اختيارك على جميع صفوف هذا الاسم.</span></p>
       <table><thead><tr><th>الاسم في الملف</th><th>الصفوف</th><th>العضو</th><th>المطابقة</th></tr></thead><tbody>${rows.join("")}</tbody></table></details>`;
@@ -540,10 +540,10 @@
     renderNames();
     const ign = Object.entries(summary.ignoredBy || {}).map(([v, n]) => `${esc(v)}: ${n}`).join(", ");
     $("summary").innerHTML = `
-      <span class="studio-pill status-approved">✅ <b>${summary.sessions}</b> <span>أعضاء سيتم قبولهم</span></span>
-      ${summary.alreadyAccepted ? `<span class="studio-pill status-pending">🏆 <b>${summary.alreadyAccepted}</b> <span>سبق قبولهم</span></span>` : ""}
-      <span class="studio-pill ${summary.errors ? "status-rejected" : "status-pending"}">${summary.errors ? "❌" : "✓"} <b>${summary.errors}</b> <span>صفوف بها مشكلة (لن تُسجَّل)</span></span>
-      ${summary.ignored ? `<span class="studio-pill status-pending">🙈 <b>${summary.ignored}</b> <span>صفوف تم تجاهلها</span> (${ign})</span>` : ""}`;
+      <span class="studio-pill status-approved"> <b>${summary.sessions}</b> <span>أعضاء سيتم قبولهم</span></span>
+      ${summary.alreadyAccepted ? `<span class="studio-pill status-pending"> <b>${summary.alreadyAccepted}</b> <span>سبق قبولهم</span></span>` : ""}
+      <span class="studio-pill ${summary.errors ? "status-rejected" : "status-pending"}">${summary.errors ? "" : "✓"} <b>${summary.errors}</b> <span>صفوف بها مشكلة (لن تُسجَّل)</span></span>
+      ${summary.ignored ? `<span class="studio-pill status-pending"> <b>${summary.ignored}</b> <span>صفوف تم تجاهلها</span> (${ign})</span>` : ""}`;
     // ONE row per person
     const people = new Map();
     for (const r of results.filter((x) => x.ok)) {
@@ -555,7 +555,7 @@
         <td class="fb-email">${labels.map(esc).join("<br>")}</td>
         <td><span class="studio-code">${esc(r.session.fakeName)}</span><br>${esc(r.session.realName || "")}<br><span class="fb-email">${esc(r.session.email || "")}</span>${NMWork.tag(r.session.workItem)}</td>
         <td>${esc(r.session.leaderCode)}</td>
-        <td>${r.already ? `<span class="studio-hint">🏆 <span>سبق قبوله</span></span>` : `<span class="fb-ok">✅ <span>سيتم قبوله</span></span>`}${r.openFeedback ? `<br><span class="fb-how weak">⚠️ <span>لديه فيدباك مفتوح</span></span>` : ""}</td></tr>`).join("")}</tbody>`;
+        <td>${r.already ? `<span class="studio-hint"> <span>سبق قبوله</span></span>` : `<span class="fb-ok"> <span>سيتم قبوله</span></span>`}${r.openFeedback ? `<br><span class="fb-how weak"> <span>لديه فيدباك مفتوح</span></span>` : ""}</td></tr>`).join("")}</tbody>`;
     const bad = new Map();
     for (const r of results.filter((x) => !x.ok)) {
       const k = r.message || "";
@@ -563,10 +563,10 @@
       const g = bad.get(k); g.n++; if (g.rows.length < 6) g.rows.push(r.row);
     }
     $("bad-box").innerHTML = bad.size
-      ? `<div class="fb-warn"><b>❌ <span>صفوف لن يتم تسجيلها</span></b><ul>${[...bad].map(([m, g]) => `<li><span class="fb-err">${esc(m)}</span> — <b>${g.n}</b> <span>صف</span>${g.names ? "" : ` (<span>الصفوف:</span> ${g.rows.join(", ")}${g.n > g.rows.length ? "…" : ""})`}</li>`).join("")}</ul></div>`
+      ? `<div class="fb-warn"><b> <span>صفوف لن يتم تسجيلها</span></b><ul>${[...bad].map(([m, g]) => `<li><span class="fb-err">${esc(m)}</span> — <b>${g.n}</b> <span>صف</span>${g.names ? "" : ` (<span>الصفوف:</span> ${g.rows.join(", ")}${g.n > g.rows.length ? "…" : ""})`}</li>`).join("")}</ul></div>`
       : "";
     $("warn-box").innerHTML = warnings.length
-      ? `<div class="fb-warn"><b>⚠️ <span>راجع قبل التسجيل</span></b><ul>${warnings.map((w) => `<li>${esc(w.message)}</li>`).join("")}</ul>
+      ? `<div class="fb-warn"><b> <span>راجع قبل التسجيل</span></b><ul>${warnings.map((w) => `<li>${esc(w.message)}</li>`).join("")}</ul>
            <label class="fb-check"><input type="checkbox" id="warn-ok"> <span>اطّلعت على التحذيرات وأرغب في المتابعة</span></label></div>`
       : "";
     if (warnings.length) $("warn-ok").addEventListener("change", updateApply);
@@ -590,13 +590,13 @@
       const m = mapping();
       if ((lastPreview.warnings || []).length) m.confirmWarnings = "1";
       const r = await NMStudio.apiAcceptanceApply(file, m);
-      toast(`<span>✅ تم تسجيل قبول</span> <b>${r.newly}</b> <span>عضو.</span>${r.alreadyAccepted ? ` <b>${r.alreadyAccepted}</b> <span>كانوا مقبولين مسبقًا.</span>` : ""}${r.skipped ? ` <span>تم تخطي</span> <b>${r.skipped}</b> <span>صفوف بها مشكلة.</span>` : ""}`);
+      toast(`<span> تم تسجيل قبول</span> <b>${r.newly}</b> <span>عضو.</span>${r.alreadyAccepted ? ` <b>${r.alreadyAccepted}</b> <span>كانوا مقبولين مسبقًا.</span>` : ""}${r.skipped ? ` <span>تم تخطي</span> <b>${r.skipped}</b> <span>صفوف بها مشكلة.</span>` : ""}`);
       const id = task.id;
       closeUpload();
       await loadBoard();
       if (openId === id) await reloadDetail();
     } catch (err) { showErr("apply-error", err.message); }
-    finally { btn.textContent = "✅ تسجيل القبول"; if (lastPreview) updateApply(); }
+    finally { btn.textContent = " تسجيل القبول"; if (lastPreview) updateApply(); }
   });
 
   loadBoard();

@@ -57,7 +57,7 @@
     <div class="studio-card" style="margin-top:18px; text-align:center;">
       <p class="studio-hint" id="submit-hint">حدّد قرار (قبول/رفض) لكل جملة قبل ما تقدر تبعت.</p>
       <p class="studio-error" id="submit-error"></p>
-      <button class="studio-btn studio-btn-primary studio-btn-block" id="submit-review-btn" disabled>📨 إرسال المراجعة</button>
+      <button class="studio-btn studio-btn-primary studio-btn-block" id="submit-review-btn" disabled> إرسال المراجعة</button>
     </div>
   </div>
 </main>
@@ -94,11 +94,11 @@
         <div style="flex:2; min-width:160px;">
           <div>${escapeHtml(s.sentence_name)}</div>
           <audio controls preload="none" id="audio-${s.id}"></audio>
-          <button type="button" class="studio-btn studio-btn-secondary hidden" id="retry-${s.id}" style="margin-top:6px;" onclick="loadClip('${s.id}')">🔄 إعادة تحميل التسجيل</button>
+          <button type="button" class="studio-btn studio-btn-secondary hidden" id="retry-${s.id}" style="margin-top:6px;" onclick="loadClip('${s.id}')"> إعادة تحميل التسجيل</button>
         </div>
         <div class="qa-verdict-btns">
-          <button type="button" class="qa-verdict-btn approve" onclick="setVerdict('${s.id}', 'approved')">✅ قبول</button>
-          <button type="button" class="qa-verdict-btn reject" onclick="setVerdict('${s.id}', 'rejected')">❌ رفض</button>
+          <button type="button" class="qa-verdict-btn approve" onclick="setVerdict('${s.id}', 'approved')"> قبول</button>
+          <button type="button" class="qa-verdict-btn reject" onclick="setVerdict('${s.id}', 'rejected')"> رفض</button>
         </div>
         <textarea class="studio-field qa-reason-input" id="reason-${s.id}" placeholder="سبب الرفض..." rows="2"></textarea>
       </div>`).join("");
@@ -174,7 +174,7 @@
     } catch (err) {
       errorBox.textContent = err.message;
       errorBox.style.display = "block";
-      btn.disabled = false; btn.textContent = "📨 إرسال المراجعة";
+      btn.disabled = false; btn.textContent = " إرسال المراجعة";
     }
   });
 

@@ -61,14 +61,14 @@
 
   <div class="studio-card" style="margin-top:18px;">
     <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap;">
-      <h3 style="margin:0;">👥 فريقك</h3>
+      <h3 style="margin:0;"> فريقك</h3>
       <button type="button" class="studio-btn studio-btn-secondary" style="padding:6px 14px; font-size:0.85rem;" id="refresh-btn">تحديث</button>
     </div>
     <div id="team-wrap" style="margin-top:12px;"><p class="studio-hint">جاري التحميل...</p></div>
   </div>
 
   <div class="studio-card" style="margin-top:18px;">
-    <h3 style="margin-top:0;">📩 فيدباك الشركة على فريقك</h3>
+    <h3 style="margin-top:0;"> فيدباك الشركة على فريقك</h3>
     <div id="feedback-wrap"><p class="studio-hint">جاري التحميل...</p></div>
   </div>
 
@@ -92,20 +92,20 @@
   }
   const esc = (s) => { const d = document.createElement("div"); d.textContent = s == null ? "" : String(s); return d.innerHTML; };
   const FB_STATUS = {
-    pending: ["status-pending", "⏳ مستني العضو"],
-    acknowledged: ["status-pending", "👀 العضو فتح الإعادة"],
-    reworked: ["status-approved", "✅ اتعادت"],
-    expired: ["status-rejected", "⛔ اتسحب الاسم"],
+    pending: ["status-pending", " مستني العضو"],
+    acknowledged: ["status-pending", " العضو فتح الإعادة"],
+    reworked: ["status-approved", " اتعادت"],
+    expired: ["status-rejected", " اتسحب الاسم"],
   };
   async function loadFeedback() {
     const wrap = document.getElementById("feedback-wrap");
     try {
       const { items } = await NMStudio.apiMyFeedback();
-      if (!items.length) { wrap.innerHTML = `<div class="studio-empty"><div class="icon">📭</div><p>مفيش فيدباك على فريقك لحد دلوقتي.</p></div>`; return; }
+      if (!items.length) { wrap.innerHTML = `<div class="studio-empty"><div class="icon"></div><p>مفيش فيدباك على فريقك لحد دلوقتي.</p></div>`; return; }
       wrap.innerHTML = `<div class="studio-table-wrap"><table class="studio-table">
         <thead><tr><th>العضو</th><th>التاسك</th><th>التسجيلات</th><th>المشكلة</th><th>الحالة</th><th>المهلة</th></tr></thead>
         <tbody>${items.slice(0, 50).map((i) => {
-          const st = i.is_final ? ["status-rejected", "🚫 رفض نهائي"] : i.overdue ? ["status-rejected", "⏰ متأخر"] : (FB_STATUS[i.status] || ["", i.status]);
+          const st = i.is_final ? ["status-rejected", " رفض نهائي"] : i.overdue ? ["status-rejected", "⏰ متأخر"] : (FB_STATUS[i.status] || ["", i.status]);
           const left = (i.status === "reworked" || i.status === "expired") ? null : NMStudio.timeLeft(i.rework_deadline);
           return `<tr>
             <td><span class="studio-code">${esc(i.fake_name)}</span><br>${esc(i.real_name || "")}<br><span style="font-family:var(--studio-mono); font-size:0.8rem; direction:ltr; unicode-bidi:plaintext;">${esc(i.email || "")}</span>${NMWork.tag(i.work_item)}</td>
@@ -122,10 +122,10 @@
 
   // ---- team + tasks (the talents who signed up under this leader's code) ----
   const SESSION_STATUS = {
-    in_progress: ["status-pending", "⏳ بيسجّل"],
-    submitted: ["status-pending", "📥 مستني مراجعة الجودة"],
-    reviewing: ["status-pending", "👀 مراجع الجودة بيراجع"],
-    approved: ["status-approved", "✅ معتمد"],
+    in_progress: ["status-pending", " بيسجّل"],
+    submitted: ["status-pending", " مستني مراجعة الجودة"],
+    reviewing: ["status-pending", " مراجع الجودة بيراجع"],
+    approved: ["status-approved", " معتمد"],
     rejected: ["status-rejected", "↩️ مرفوض — محتاج إعادة"],
   };
   const TASK_STATUS = { published: ["status-approved", "منشورة"], closed: ["status-pending", "مقفولة"] };
@@ -141,7 +141,7 @@
       // one block of boxes PER TASK (not one total for everything)
       const box = (label, v, sub) => `<div class="studio-card"><div class="studio-eyebrow">${label}</div><div class="studio-title" style="font-size:1.8rem;">${v}</div>${sub ? `<div class="studio-hint" style="margin-top:4px;">${sub}</div>` : ""}</div>`;
       document.getElementById("task-boxes").innerHTML = !tl.length
-        ? `<div class="studio-card" style="margin-top:18px;"><div class="studio-empty"><div class="icon">📋</div><p>مدير البرنامج لسه ما ربطش كودك بأي تاسك.</p></div></div>`
+        ? `<div class="studio-card" style="margin-top:18px;"><div class="studio-empty"><div class="icon"></div><p>مدير البرنامج لسه ما ربطش كودك بأي تاسك.</p></div></div>`
         : tl.map((t) => {
             const ts = TASK_STATUS[t.status] || ["", t.status];
             return `<div class="studio-card" style="margin-top:18px;">
@@ -156,13 +156,13 @@
           }).join("");
 
       team.innerHTML = !sessions.length
-        ? `<div class="studio-empty"><div class="icon">👥</div><p>لسه محدش سجّل بكودك. ابعت لينك الأعضاء اللي فوق.</p></div>`
+        ? `<div class="studio-empty"><div class="icon"></div><p>لسه محدش سجّل بكودك. ابعت لينك الأعضاء اللي فوق.</p></div>`
         : `<div class="studio-table-wrap"><table class="studio-table">
             <thead><tr><th>العضو</th><th>التاسك</th><th>التقدّم</th><th>الحالة</th><th>ملاحظة</th></tr></thead>
             <tbody>${sessions.map((x) => {
               const CAT = {
                 company: ["status-rejected", "↩️ اتراجع من الشركة — محتاج إعادة"],
-                final: ["status-rejected", "🚫 رفض نهائي"],
+                final: ["status-rejected", " رفض نهائي"],
               };
               const st = CAT[x.cat] || (x.status === "approved" && x.delivered ? ["status-approved", "📦 اتسلّم للشركة"] : x.status === "approved" ? (x.accepted_at ? ["status-approved", "✅ اكتملت"] : ["status-pending", "⏳ في انتظار الفيدباك"]) : (SESSION_STATUS[x.status] || ["", x.status]));
               const showNote = x.status === "rejected" || x.cat === "company";
@@ -177,13 +177,13 @@
                   ${NMWork.tag(x.work_item)}</td>
                 <td>${esc(x.task_title)}${NMPrice.num(x.task_price) !== null ? `<br>${NMPrice.badge(x.task_price)}` : ""}</td>
                 <td><span style="${ltr}">${x.recorded} / ${x.total}</span></td>
-                <td><span class="studio-pill ${st[0]}">${st[1]}</span>${x.accepted_at ? `<div style="margin-top:6px;"><span class="studio-pill status-approved">🏆 مقبول من الشركة</span></div>` : ""}</td>
+                <td><span class="studio-pill ${st[0]}">${st[1]}</span>${x.accepted_at ? `<div style="margin-top:6px;"><span class="studio-pill status-approved"> مقبول من الشركة</span></div>` : ""}</td>
                 <td>${note}</td>
               </tr>`;
             }).join("")}</tbody></table></div>`;
 
       tasks.innerHTML = !tl.length
-        ? `<div class="studio-empty"><div class="icon">📋</div><p>مدير البرنامج لسه ما ربطش كودك بأي تاسك.</p></div>`
+        ? `<div class="studio-empty"><div class="icon"></div><p>مدير البرنامج لسه ما ربطش كودك بأي تاسك.</p></div>`
         : `<div class="studio-table-wrap"><table class="studio-table">
             <thead><tr><th>التاسك</th><th>السعر</th><th>الحالة</th><th>الأعضاء</th><th>بيسجّلوا</th><th>اتراجع من خلالنا</th><th>اتراجع من الشركة</th><th>رفض نهائي</th><th>مرفوضة</th><th>مقبول من الشركة</th></tr></thead>
             <tbody>${tl.map((t) => {
