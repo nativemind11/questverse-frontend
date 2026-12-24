@@ -332,6 +332,7 @@
   }
 
   function updateProgress() {
+    if (window.showUploadStatus) window.showUploadStatus(activeSamples);
     const done = activeSamples.filter(isSampleDone).length;
     const queued = activeSamples.filter(s => s.queued).length;
     $("progress-fill").style.width = `${(done / activeSamples.length) * 100}%`;

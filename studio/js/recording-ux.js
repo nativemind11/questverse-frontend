@@ -17,6 +17,28 @@
     var t = TXT[document.documentElement.lang === "en" ? "en" : "ar"];
     keys.textContent = t.keys; note.textContent = t.privacy; a.textContent = t.link; note.appendChild(a);
   }
+  var STEPS = {
+    ar: ["الخطوة ١: جرّب المايك", "الخطوة ٢: سجّل كل جملة", "الخطوة ٣: ابعت التسجيلات", "محفوظ على السيرفر", "مستني النت"],
+    en: ["Step 1: check your mic", "Step 2: record each sentence", "Step 3: send your recordings", "Saved to server", "Waiting for connection"],
+    de: ["Schritt 1: Mikrofon prüfen", "Schritt 2: Jeden Satz aufnehmen", "Schritt 3: Aufnahmen senden", "Auf dem Server gespeichert", "Wartet auf Verbindung"],
+    fr: ["Étape 1 : testez votre micro", "Étape 2 : enregistrez chaque phrase", "Étape 3 : envoyez vos enregistrements", "Enregistré sur le serveur", "En attente de connexion"],
+    el: ["Βήμα 1: ελέγξτε το μικρόφωνο", "Βήμα 2: ηχογραφήστε κάθε πρόταση", "Βήμα 3: στείλτε τις ηχογραφήσεις", "Αποθηκεύτηκε στον διακομιστή", "Αναμονή σύνδεσης"],
+    pt: ["Passo 1: teste o microfone", "Passo 2: grave cada frase", "Passo 3: envie as gravações", "Guardado no servidor", "A aguardar ligação"]
+  };
+  function words() { return STEPS[(document.documentElement.lang || "ar").slice(0, 2)] || STEPS.en; }
+  var status = document.createElement("p"), list = [];
+  status.className = "rec-upload"; status.setAttribute("role", "status");
+  card.appendChild(status);
+  function paintSteps() {
+    var w = words();
+    ["setup-card", "sentence-card", "submit-card"].forEach(function (id, i) { if ($(id)) $(id).setAttribute("data-step", w[i]); });
+    var waiting = list.filter(function (x) { return x.queued; }).length;
+    var saved = list.filter(function (x) { return x.audio_file_url && !x.queued; }).length;
+    status.textContent = list.length ? w[3] + ": " + saved + (waiting ? " | " + w[4] + ": " + waiting : "") : "";
+  }
+  window.showUploadStatus = function (samples) { list = samples || []; paintSteps(); };
+  paintSteps();
+  new MutationObserver(paintSteps).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
   paint();
   new MutationObserver(paint).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
 

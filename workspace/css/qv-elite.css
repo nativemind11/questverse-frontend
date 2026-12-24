@@ -116,13 +116,8 @@ html[data-theme="dark"] .qvs-side { border-color:var(--a-line); }
 .qvs-side nav a{display:flex;align-items:center;gap:.7rem}
 .qvs-side nav a svg{flex:none;opacity:.85}
 /* recording: numbered steps */
-#recorder-box :is(#setup-card,#sentence-card,#submit-card)::before{display:block;content:"Step 1: check your mic";font-weight:700;color:var(--a-accent-text);margin-block-end:.75rem;position:static;background:none;block-size:auto;inline-size:auto}
-#recorder-box #sentence-card::before{content:"Step 2: record each sentence"}
-#recorder-box #submit-card::before{content:"Step 3: send your recordings"}
-html[lang="ar"] #recorder-box #setup-card::before{content:"الخطوة ١: جرّب المايك"}
-html[lang="ar"] #recorder-box #sentence-card::before{content:"الخطوة ٢: سجّل كل جملة"}
-html[lang="ar"] #recorder-box #submit-card::before{content:"الخطوة ٣: ابعت التسجيلات"}
-/* loading and empty states */
+#recorder-box :is(#setup-card,#sentence-card,#submit-card)::before{display:block;content:attr(data-step);font-weight:700;color:var(--a-accent-text);margin-block-end:.75rem;position:static;background:none;block-size:auto;inline-size:auto}
+html[lang="ar"] html[lang="ar"] /* loading and empty states */
 :is(#tasks-wrap,#team-wrap,#feedback-wrap,#task-boxes,#sessions-wrap)>.studio-hint:only-child,.studio-empty{border:1px dashed var(--a-line-hi);border-radius:12px;padding:2rem 1rem;text-align:center;color:var(--a-faint)}
 /* recording controls */
 .rec-main-btn{inline-size:92px;block-size:92px;margin-inline:auto}
@@ -149,3 +144,36 @@ main:has(#drive-status){display:flex;flex-direction:column}
 main:has(#drive-status)>#share-links{order:2;margin-block-start:18px}
 main:has(#drive-status)>.studio-card:has(#drive-status){order:3}
 main:has(#drive-status)>#tasks-wrap{order:1}
+.list-search{inline-size:100%;max-inline-size:340px;margin-block:0 12px;padding:.6rem .85rem}
+#now-card{display:block;background:#17233f;color:#fff;border-radius:14px;padding:1.1rem 1.4rem;margin-block-end:18px;font-weight:600;text-decoration:none}
+/* phones: each table row becomes a card */
+@media (max-width:640px){
+  table.cards-sm thead{display:none}
+  table.cards-sm,table.cards-sm tbody,table.cards-sm tr,table.cards-sm td{display:block;inline-size:100%}
+  table.cards-sm tr{border:1px solid var(--a-line);border-radius:12px;margin-block-end:10px;padding:.4rem .8rem}
+  table.cards-sm td{border:0;padding-block:.35rem;text-align:start;max-inline-size:none}
+  table.cards-sm td[data-label]:not([data-label=""])::before{content:attr(data-label);display:block;font-size:.75rem;color:var(--a-faint)}
+}
+/* sign in / sign up: one centred, calm card */
+.card:has(.auth-links),div:has(>form):has(>.auth-links){max-inline-size:440px;margin:6vh auto;background:var(--a-surface);border:1px solid var(--a-line);border-block-start:4px solid var(--a-accent);border-radius:18px;padding:clamp(1.25rem,4vw,2.25rem);box-shadow:var(--elite-shadow)}
+.btn-block{inline-size:100%;min-block-size:48px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+.rec-upload{font-size:.85rem;color:var(--a-soft);text-align:center;margin-block:.75rem 0}
+.list-status{margin:0 8px 12px;padding:.6rem .85rem}
+/* admin overview */
+#admin-summary,#qa-summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-block-end:16px}
+main:has(#drive-status)>#admin-summary{order:0}
+#admin-summary>div,#qa-summary>*{background:var(--a-surface);border:1px solid var(--a-line);border-radius:14px;padding:.9rem 1.1rem;box-shadow:var(--elite-shadow)}
+#admin-summary b{display:block;font-size:1.75rem;line-height:1.2;font-variant-numeric:tabular-nums}
+#admin-summary span{color:var(--a-faint);font-size:.85rem}
+#tasks-wrap:has(table){overflow-x:auto}
+@media (min-width:641px){
+  main:has(#drive-status) #tasks-wrap :is(th,td):first-child{position:sticky;inset-inline-start:0;background:var(--a-surface);font-weight:600;z-index:1}
+}
+/* QA review queue */
+#qa-summary:empty{display:none}
+#qa-toolbar{position:sticky;top:64px;z-index:5;gap:10px;flex-wrap:wrap;align-items:center;background:var(--a-bg);padding-block:12px}
+#qa-toolbar #qa-search{flex:1;min-inline-size:200px;padding:.65rem .9rem}
+#pending-wrap .qa-box{margin-block-end:12px;border-inline-start:4px solid var(--a-line-hi)}
+#pending-wrap .qa-box.open{border-inline-start-color:var(--a-accent)}
+#pending-wrap .qa-box table{margin-block-start:12px}

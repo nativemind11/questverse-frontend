@@ -267,3 +267,101 @@
 
   window.QVShell = { mount: mount, themeButton: themeButton, logo: LOGO };
 })();
+
+/* List helpers: search box on long lists, labelled cards on phones, "needs you now" for contributors. Display only. */
+(function () {
+  if (typeof MutationObserver === "undefined") return;
+  function ar() { return document.documentElement.lang === "ar"; }
+  var LISTS = ["tasks-wrap", "team-wrap", "board-wrap", "pending-wrap", "delivered-wrap", "sessions-wrap"];
+  function items(box) { return box.querySelectorAll("tbody tr, .tc"); }
+  var PILL = ".studio-pill, .badge, .tc-badge";
+  function statuses(box) {
+    var seen = [];
+    Array.prototype.forEach.call(box.querySelectorAll(PILL), function (p) { var v = p.textContent.trim(); if (v && seen.indexOf(v) < 0) seen.push(v); });
+    return seen;
+  }
+  function filter(box, q) {
+    var sel = box.qvStatus, want = sel ? sel.value : "";
+    Array.prototype.forEach.call(items(box), function (r) {
+      var ok = !want || Array.prototype.some.call(r.querySelectorAll(PILL), function (p) { return p.textContent.trim() === want; });
+      r.style.display = ok && (!q || r.textContent.toLowerCase().indexOf(q) > -1) ? "" : "none";
+    });
+  }
+  function run() {
+    LISTS.forEach(function (id) {
+      var box = document.getElementById(id); if (!box) return;
+      var s = box.qvSearch;
+      if (!s || !s.isConnected) {
+        if (items(box).length <= 6) return;
+        s = document.createElement("input"); s.type = "search"; s.className = "list-search"; box.qvSearch = s;
+        s.placeholder = ar() ? "ابحث في القايمة" : "Search this list"; s.setAttribute("aria-label", s.placeholder);
+        s.addEventListener("input", function () { filter(box, s.value.trim().toLowerCase()); });
+        box.parentNode.insertBefore(s, box);
+        var found = statuses(box);
+        if (found.length > 1) {
+          var sel = document.createElement("select"); sel.className = "list-status";
+          sel.setAttribute("aria-label", ar() ? "الحالة" : "Status");
+          sel.add(new Option(ar() ? "كل الحالات" : "All statuses", ""));
+          found.forEach(function (v) { sel.add(new Option(v, v)); });
+          sel.addEventListener("change", function () { filter(box, s.value.trim().toLowerCase()); });
+          box.qvStatus = sel; box.parentNode.insertBefore(sel, box);
+        }
+      } else filter(box, s.value.trim().toLowerCase());
+    });
+    Array.prototype.forEach.call(document.querySelectorAll("table"), function (tb) {
+      var heads = Array.prototype.map.call(tb.querySelectorAll("thead th"), function (h) { return h.textContent.trim(); });
+      if (!heads.length) return;
+      tb.classList.add("cards-sm");
+      Array.prototype.forEach.call(tb.querySelectorAll("tbody tr"), function (tr) {
+        Array.prototype.forEach.call(tr.children, function (td, i) {
+          if (td.getAttribute("data-label") !== (heads[i] || "")) td.setAttribute("data-label", heads[i] || "");
+        });
+      });
+    });
+    var wrap = document.getElementById("sessions-wrap"), tabs = document.getElementById("dash-tabs");
+    if (!wrap || !tabs) return;
+    var links = wrap.querySelectorAll('a[href^="recording.html?session="]'), now = document.getElementById("now-card");
+    if (!links.length) { if (now) now.remove(); return; }
+    if (!now) { now = document.createElement("a"); now.id = "now-card"; tabs.parentNode.insertBefore(now, tabs); }
+    var text = ar() ? "المطلوب منك دلوقتي: " + links.length + " تاسك لسه ما خلصش. كمّل التسجيل"
+                    : "Needs you now: " + links.length + " unfinished task(s). Continue recording";
+    if (now.textContent !== text) now.textContent = text;
+    now.href = links[0].getAttribute("href");
+  }
+  var queued = false;
+  function queue() { if (queued) return; queued = true; setTimeout(function () { queued = false; run(); }, 60); }
+  function start() {
+    new MutationObserver(queue).observe(document.body, { childList: true, subtree: true });
+    new MutationObserver(queue).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
+    queue();
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
+})();
+
+/* Admin overview: task counts by status, built from the rows already on screen. Display only. */
+(function () {
+  if (typeof MutationObserver === "undefined") return;
+  function run() {
+    var wrap = document.getElementById("tasks-wrap");
+    if (!wrap || !document.getElementById("drive-status")) return;
+    var rows = wrap.querySelectorAll("tbody tr"), bar = document.getElementById("admin-summary");
+    if (!rows.length) { if (bar) bar.remove(); return; }
+    var counts = {};
+    Array.prototype.forEach.call(rows, function (r) {
+      var cell = r.children[2], k = cell ? cell.textContent.trim() : "";
+      if (k) counts[k] = (counts[k] || 0) + 1;
+    });
+    var data = [[document.documentElement.lang === "ar" ? "كل التاسكات" : "All tasks", rows.length]]
+      .concat(Object.keys(counts).map(function (k) { return [k, counts[k]]; }));
+    var key = JSON.stringify(data);
+    if (!bar) { bar = document.createElement("div"); bar.id = "admin-summary"; wrap.parentNode.insertBefore(bar, wrap); }
+    if (bar.getAttribute("data-key") === key) return;
+    bar.setAttribute("data-key", key); bar.textContent = "";
+    data.forEach(function (d) {
+      var tile = document.createElement("div"), b = document.createElement("b"), s = document.createElement("span");
+      b.textContent = d[1]; s.textContent = d[0]; tile.appendChild(b); tile.appendChild(s); bar.appendChild(tile);
+    });
+  }
+  function start() { new MutationObserver(run).observe(document.body, { childList: true, subtree: true, characterData: true }); run(); }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
+})();
