@@ -852,7 +852,7 @@
   "إنشاء حساب عضو": "Criar conta de colaborador",
   "اعمل حساب أو سجّل دخول، اختار تاسك، اختار كود قائد الفريق بتاعك، وابدأ تسجّل.": "Crie uma conta ou inicie sessão, escolha uma tarefa, escolha o seu código de líder e comece a gravar.",
   "عضو؟ ادخل من هنا": "Colaborador? Inicie sessão aqui",
-  "🔗 روابط للأعضاء": "🔗 Ligações para colaboradores",
+  "روابط للأعضاء": "Ligações para colaboradores",
   "ابعت الروابط دي للأعضاء. فيها كود قائد الفريق بتاعك تلقائيًا، فالعضو بيبدأ بيه من غير ما يختار.": "Envie estas ligações aos colaboradores. Incluem automaticamente o seu código de líder, por isso o colaborador começa com ele sem o escolher.",
   "ابعت الروابط دي للأعضاء عشان يعملوا حساب، وبعدها يختاروا تاسك وكود قائد الفريق.": "Envie estas ligações aos colaboradores para que criem uma conta e depois escolham uma tarefa e um código de líder.",
   "رابط إنشاء حساب للأعضاء": "Ligação de registo de colaboradores",

@@ -852,7 +852,7 @@
   "إنشاء حساب عضو": "Talent-Konto erstellen",
   "اعمل حساب أو سجّل دخول، اختار تاسك، اختار كود قائد الفريق بتاعك، وابدأ تسجّل.": "Erstellen Sie ein Konto oder melden Sie sich an, wählen Sie eine Aufgabe, wählen Sie Ihren Leader-Code und beginnen Sie mit der Aufnahme.",
   "عضو؟ ادخل من هنا": "Talent? Hier anmelden",
-  "🔗 روابط للأعضاء": "🔗 Links für Talents",
+  "روابط للأعضاء": "Links für Talents",
   "ابعت الروابط دي للأعضاء. فيها كود قائد الفريق بتاعك تلقائيًا، فالعضو بيبدأ بيه من غير ما يختار.": "Senden Sie diese Links an Talents. Sie enthalten Ihren Leader-Code automatisch, sodass das Talent damit startet, ohne ihn auswählen zu müssen.",
   "ابعت الروابط دي للأعضاء عشان يعملوا حساب، وبعدها يختاروا تاسك وكود قائد الفريق.": "Senden Sie diese Links an Talents, damit sie ein Konto erstellen und dann eine Aufgabe und einen Leader-Code auswählen können.",
   "رابط إنشاء حساب للأعضاء": "Registrierungslink für Talents",

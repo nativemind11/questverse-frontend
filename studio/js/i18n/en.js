@@ -853,7 +853,7 @@
   "إنشاء حساب عضو": "Create a contributor account",
   "اعمل حساب أو سجّل دخول، اختار تاسك، اختار كود قائد الفريق بتاعك، وابدأ تسجّل.": "Create an account or log in, pick a task, choose your team lead code, and start recording.",
   "عضو؟ ادخل من هنا": "Contributor? Log in here",
-  "🔗 روابط للأعضاء": "🔗 Links for contributors",
+  "روابط للأعضاء": "Links for contributors",
   "ابعت الروابط دي للأعضاء. فيها كود قائد الفريق بتاعك تلقائيًا، فالعضو بيبدأ بيه من غير ما يختار.": "Send these links to contributors. They carry your team lead code automatically, so the contributor starts with it without choosing.",
   "ابعت الروابط دي للأعضاء عشان يعملوا حساب، وبعدها يختاروا تاسك وكود قائد الفريق.": "Send these links to contributors so they can create an account, then pick a task and a team lead code.",
   "رابط إنشاء حساب للأعضاء": "Contributor sign-up link",

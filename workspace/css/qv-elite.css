@@ -141,3 +141,11 @@ html[lang="ar"] #recorder-box #submit-card::before{content:"الخطوة ٣: ا�
 .home-actions{display:flex;flex-wrap:wrap;gap:10px;margin-block-start:1rem}
 .home-actions .btn{display:inline-flex;align-items:center;text-decoration:none}
 .home-actions .btn-primary,.home-actions .btn-primary:hover{color:var(--a-accent-ink)}
+/* checkboxes: fixed size, label beside the box */
+.fb-check{display:flex;align-items:flex-start;gap:.65rem;text-align:start;cursor:pointer;margin-block-end:.75rem}
+.studio .fb-check input[type="checkbox"],.fb-check input[type="checkbox"]{inline-size:18px;block-size:18px;min-block-size:0;flex:none;margin:.2rem 0 0;padding:0}
+/* admin overview: tasks first, then links and Drive */
+main:has(#drive-status){display:flex;flex-direction:column}
+main:has(#drive-status)>#share-links{order:2;margin-block-start:18px}
+main:has(#drive-status)>.studio-card:has(#drive-status){order:3}
+main:has(#drive-status)>#tasks-wrap{order:1}
