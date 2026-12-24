@@ -252,9 +252,20 @@ RUN: a script confirmed all 18 pages with a header carry the new logo, all 21 pa
 - About "A community, not a crowd": globe pulled back a little and a soft scrim sits behind the caption text in dark mode.
 - Sticky "Request a quote" pill now appears only while scrolling up, so it stops covering content while reading.
 
-## Studio + Workspace redesign
-- New `workspace/css/qv-pro.css`, linked last in every Studio and Workspace page (the 4 Studio redirect stubs have no CSS and are untouched). Same blue family as the main site, dark by default, light supported.
-- Sign-in / sign-up / reset pages: split screen with a brand panel (glow, rings, dots, tagline in English or Arabic) and a larger glass card; single-column on mobile.
-- Cards (hairline highlight, glass), gradient primary buttons, 12px fields with a soft blue focus glow, calmer tables, pill badges, segmented tabs, gradient avatar, sidebar active item with accent bar, blurred top bar.
-- `workspace/js/ui.js`: `authPage()` adds the decorative brand statement.
-- To revert: remove the `qv-pro.css` link line from the HTML files.
+## Studio + Workspace redesign ("Atlas" identity)
+- `workspace/css/qv-pro.css` (linked last in every Studio/Workspace page; the 4 Studio redirect stubs have no CSS) now gives these two apps their own identity, deliberately unlike the marketing site: forest green + warm stone + amber instead of blue.
+- Dark (default): green-black canvas, emerald action colour. Light: warm paper, forest-green action colour.
+- Serif headlines (Fraunces; Noto Kufi for Arabic), DM Sans body, flat bordered surfaces with 8px corners, solid buttons (6px), underline tabs, square-ish badges, uppercase table headers, sidebar item with a left accent bar, plain top bar.
+- Sign-in / sign-up / reset: form on the left on plain canvas, solid forest panel on the right (mirrors in Arabic) with tagline; one column on mobile. `workspace/js/ui.js` `authPage()` adds the tagline.
+- To revert: remove the `qv-pro.css` link from the HTML files.
+
+## Studio + Workspace: type and navigation pass
+- Calmer type scale (15.5px base, smaller serif page titles, sans card titles, 70ch line length, clearer labels and hints), 42px fields.
+- Tabs are now one full-width underline row directly under the page title on every page (counts as small chips, hidden when empty, scrolls sideways on small screens). Inline `max-width` on the delivery tabs is overridden.
+- Search + action buttons share one row; the Studio top bar's logout is a quiet text action; Studio logo gets a small "Studio" tag; sidebar spacing and group labels tidied.
+- All in `workspace/css/qv-pro.css`.
+
+## Studio + Workspace: one menu, new Studio work surfaces
+- `workspace/js/shell.js`: for every role except admin the side menu is now ONE flat list (Home, Studio work items, then Workspace items, Announcements and Profile last; "Projects" is hidden for contributors; no "Workspace / Studio" headings). Admin keeps two groups because of the longer list. Pages and permissions are unchanged; only what the menu shows changed.
+- `workspace/css/qv-pro.css`: Studio task cards (flat, accent edge, small status tag, mono numbers, calm deadline box), same style for the progress bars and tables.
+- To revert the menu: restore the previous `groups()` return in shell.js (the added block is marked with the "one account, one menu" comment).

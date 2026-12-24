@@ -111,6 +111,14 @@
       contributor: [["talent-dashboard.html", "myWork"], ["tasks.html", "quests"]],
     }[role] || [["index.html", "studio"]];
     out.push(["studio", st.map(function (i) { return [S + i[0], i[1]]; })]);
+    /* one account, one menu: everyone except the admin sees a single flat list, work first, with no "Workspace / Studio" headings */
+    if (role !== "admin") {
+      var wsItems = out[0][1], stItems = out[1][1], find = function (k) { return wsItems.filter(function (i) { return i[1] === k; })[0]; };
+      var homeI = find("home"), tail = ["announcements", "profile"].map(find).filter(Boolean);
+      var mid = wsItems.filter(function (i) { return i !== homeI && tail.indexOf(i) < 0 && (i[1] !== "projects" || role !== "contributor"); });
+      var first = (homeI ? [homeI] : []).concat(stItems, mid);
+      return [["", first.concat(tail)]];
+    }
     return out;
   }
   // a sub-page lights up the item it belongs to
@@ -159,7 +167,7 @@
     if (!opts.signedIn) return;
     var side = el("aside", "qvs-side");
     side.innerHTML = brand() + '<nav aria-label="' + esc(t("menu")) + '">' + groups(opts.role).map(function (g) {
-      return '<p class="qvs-group">' + esc(t(g[0])) + "</p>" + g[1].map(function (i) {
+      return (g[0] ? '<p class="qvs-group">' + esc(t(g[0])) + "</p>" : "") + g[1].map(function (i) {
         var here = i[0] === "../" + opts.side + "/" + current;
         return '<a href="' + i[0] + '"' + (here ? ' aria-current="page"' : "") + ">" + esc(t(i[1])) + "</a>";
       }).join("");
