@@ -102,16 +102,6 @@ html[data-theme="dark"] .qvs-side { border-color:var(--a-line); }
   main:has(#task-boxes)>:is(#task-boxes,.studio-card:has(#team-wrap),.studio-card:has(#feedback-wrap),.studio-card:has(#tasks-wrap)){order:2}
 }
 
-/* recording: wide stage with a setup rail */
-.rec-sentence{font-size:clamp(1.5rem,3vw,2.25rem);line-height:1.9;text-align:center;padding:2.5rem 1rem;min-height:220px;display:grid;place-content:center}
-.rec-controls-row,.rec-nav-row{justify-content:center;gap:12px}
-@media (min-width:1100px){
-  main.studio-shell:has(#recorder-box:not(.hidden)){max-width:1180px;padding-block-start:28px}
-  #recorder-box{display:flow-root}
-  #recorder-box>:is(#instructions-card,#setup-card){float:inline-end;clear:inline-end;width:330px;margin-block:0 16px}
-  #recorder-box>:is(#progress-track,#sentence-card,#submit-card){margin-inline-end:350px}
-}
-
 /* nav icons */
 .qvs-side nav a{display:flex;align-items:center;gap:.7rem}
 .qvs-side nav a svg{flex:none;opacity:.85}
@@ -177,3 +167,54 @@ main:has(#drive-status)>#admin-summary{order:0}
 #pending-wrap .qa-box{margin-block-end:12px;border-inline-start:4px solid var(--a-line-hi)}
 #pending-wrap .qa-box.open{border-inline-start-color:var(--a-accent)}
 #pending-wrap .qa-box table{margin-block-start:12px}
+
+/* ===== recording page: one calm column ===== */
+main.studio-shell:has(#recorder-box){max-width:760px;margin-inline:auto;padding:24px 16px 64px;background:transparent;border:0;box-shadow:none}
+#recorder-box{display:flex;flex-direction:column;gap:16px}
+#recorder-box.hidden{display:none}
+#recorder-box>*{margin:0!important;inline-size:100%}
+#recorder-box>.hidden{display:none!important}
+#recorder-box>.studio-card{padding:clamp(1.1rem,3vw,1.75rem)}
+#recorder-box :is(#setup-card,#sentence-card,#submit-card)::before{font-size:.85rem;text-align:start}
+#setup-card .studio-eyebrow{display:none}
+#spec-line{font-size:.8rem;color:var(--a-faint)}
+#device-line{font-size:.82rem;margin-block:.25rem 0}
+#progress-text{font-variant-numeric:tabular-nums}
+#sentence-card{text-align:center}
+#sentence-card .rec-sentence{min-height:150px;padding:1.5rem .5rem;font-size:clamp(1.6rem,4vw,2.3rem);overflow-wrap:anywhere}
+#waveform-canvas{height:64px!important;background:var(--a-surface2);border:1px solid var(--a-line);border-radius:12px}
+#main-record-btn.rec-main-btn{display:grid;place-items:center;inline-size:84px;block-size:84px;margin:20px auto 0;border:0;border-radius:50%;background:linear-gradient(160deg,#5b7cfa,#2f4fd0);box-shadow:0 0 0 8px var(--a-accent-soft),0 10px 24px -10px #2f4fd0;cursor:pointer}
+#main-record-btn svg{display:none}
+#main-record-btn::after{content:"";inline-size:36px;block-size:36px;background:#fff;-webkit-mask:var(--mic) center/contain no-repeat;mask:var(--mic) center/contain no-repeat;--mic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round'%3E%3Crect x='9' y='3' width='6' height='11' rx='3' fill='black'/%3E%3Cpath d='M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7'/%3E%3C/svg%3E")}
+#main-record-btn.recording{background:#d93a3a;box-shadow:0 0 0 8px rgba(217,58,58,.2);animation:qvpulse 1.6s ease-in-out infinite}
+#main-record-btn.recording::after{-webkit-mask:none;mask:none;inline-size:26px;block-size:26px;border-radius:6px}
+@keyframes qvpulse{50%{box-shadow:0 0 0 16px rgba(217,58,58,.06)}}
+.rec-nav-row{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px;margin-block-start:20px;border-block-start:1px solid var(--a-line);padding-block-start:16px}
+.rec-nav-row .studio-btn{inline-size:auto;min-block-size:40px}
+#sample-dots{flex-wrap:nowrap!important;justify-content:safe center!important;overflow-x:auto;scrollbar-width:none;padding-block:4px}
+#sample-dots>*{flex:none}
+/* checkbox rows everywhere */
+label:has(>input[type="checkbox"]){display:flex!important;align-items:flex-start;gap:.65rem;margin-block:.75rem 0;cursor:pointer;line-height:1.7}
+label>input[type="checkbox"]{inline-size:18px!important;block-size:18px;flex:none;margin:.25rem 0 0!important;accent-color:var(--a-accent)}
+@media (max-width:600px){ .studio-btn-primary,.studio-btn-block{min-block-size:46px} input,select,textarea{font-size:16px!important} }
+/* mic help */
+.mic-help{margin-block-start:12px;padding:12px 16px;border:1px solid var(--a-line-hi);border-radius:12px;background:var(--a-surface2);font-size:.9rem}
+.mic-help ol{margin:.5rem 0 0;padding-inline-start:1.25rem}
+/* foldable form sections */
+.fold>h3{display:flex;justify-content:space-between;align-items:center;cursor:pointer;margin-block-end:0!important}
+.fold>h3::after{content:"−";font-size:1.4rem;color:var(--a-faint)}
+.fold.closed>h3::after{content:"+"}
+.fold.closed>:not(h3){display:none!important}
+/* phones: record controls stay at the bottom of the screen */
+#main-record-btn.hidden{display:none!important}
+@media (max-width:600px){
+  main.studio-shell:has(#recorder-box){padding-block-end:150px}
+  #main-record-btn.rec-main-btn{position:fixed;inset-block-end:calc(16px + env(safe-area-inset-bottom,0px));inset-inline:0;margin:0 auto;inline-size:76px;block-size:76px;z-index:30}
+  #playback-controls:not(.hidden){position:fixed;inset-block-end:0;inset-inline:0;z-index:30;background:var(--a-surface);border-block-start:1px solid var(--a-line);padding:12px 12px calc(12px + env(safe-area-inset-bottom,0px))}
+  #playback-controls .rec-controls-row{flex-wrap:nowrap;gap:8px}
+  #playback-controls .studio-btn{flex:1 1 0;min-inline-size:0;padding-inline:.5rem}
+}
+/* solid bar behind the floating record button so it never sits on other controls */
+@media (max-width:600px){
+  #sentence-card:has(#main-record-btn:not(.hidden))::after{content:"";position:fixed;inset-inline:0;inset-block-end:0;block-size:calc(108px + env(safe-area-inset-bottom,0px));background:var(--a-surface);border-block-start:1px solid var(--a-line);z-index:29}
+}

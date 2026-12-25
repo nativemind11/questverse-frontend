@@ -137,7 +137,7 @@
           <label for="label-col">عمود الاسم</label>
           <select id="label-col"></select>
           <div class="fb-radio">
-            <label><input type="radio" name="label-type" value="smart"> اسم + إضافات (نوع/سن/فئة) — يقارن الاسم بس</label>
+            <label><input type="radio" name="label-type" value="smart"> اسم + إضافات (نوع/سن/فئة) — يُقارن الاسم فقط</label>
             <label><input type="radio" name="label-type" value="fake" checked> اسم / كود مطابق تمامًا</label>
             <label><input type="radio" name="label-type" value="zip"> اسم ملف ZIP كامل</label>
           </div>
@@ -359,8 +359,8 @@
 
   // ---------------------------------------------------------------- delete a task for good (same endpoint as the dashboard's button)
   async function deleteTask(t) {
-    if (!confirm("سيتم حذف هذا التاسك نهائيًا: السكريبت وتسجيلات جميع الأعضاء والتسليمات والفيدباك وملفات القبول وكل ما يتعلق بها، ولا يمكن التراجع عن ذلك. هل تريد المتابعة؟")) return;
-    const typed = prompt(`اكتب اسم التاسك كما هو تمامًا لتأكيد الحذف النهائي:\n${t.title}`);
+    if (!confirm("سيتم حذف هذا التاسك نهائيًا: النص وتسجيلات جميع الأعضاء والتسليمات والفيدباك وملفات القبول وكل ما يتعلق بها، ولا يمكن التراجع عن ذلك. هل تريد المتابعة؟")) return;
+    const typed = prompt(`اكتب اسم المهمة كما هو تمامًا لتأكيد الحذف النهائي:\n${t.title}`);
     if (typed === null) return;
     try {
       const r = await NMStudio.apiDeleteTask(t.id, typed.trim());

@@ -41,9 +41,9 @@
         '<div><div class="studio-title" style="font-size:1.8rem; margin:0;" dir="ltr">' + money(e.confirmedUsd) + "</div>" +
         '<div class="studio-hint">مؤكد — الشركة قبلته (' + (e.confirmedCount || 0) + ")</div></div>" +
         '<div><div class="studio-title" style="font-size:1.8rem; margin:0; opacity:.75;" dir="ltr">' + money(e.pendingUsd) + "</div>" +
-        '<div class="studio-hint"> مستني قبول الشركة (' + (e.pendingCount || 0) + ")</div></div>" +
+        '<div class="studio-hint"> بانتظار قبول العميل (' + (e.pendingCount || 0) + ")</div></div>" +
       "</div>" +
-      (e.unpricedCount ? '<div class="studio-hint" style="margin-top:8px;"><span>تسليمات على تاسكات بدون سعر (مش محسوبة):</span> <b>' + e.unpricedCount + "</b></div>" : "") +
+      (e.unpricedCount ? '<div class="studio-hint" style="margin-top:8px;"><span>تسليمات على مهام دون سعر (غير محتسبة):</span> <b>' + e.unpricedCount + "</b></div>" : "") +
       (rows ? '<details style="margin-top:10px;"><summary style="cursor:pointer;">تفاصيل كل تاسك</summary>' +
         '<div class="studio-table-wrap"><table class="studio-table"><thead><tr><th>التاسك</th><th>السعر</th><th>مؤكد</th><th>المبلغ</th><th>مستني</th><th>المبلغ</th></tr></thead><tbody>' + rows + "</tbody></table></div></details>" : "") +
       "</div>";

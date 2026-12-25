@@ -17,6 +17,6 @@
     if (!b) return;
     const input = b.parentNode.querySelector("input"), note = b.nextElementSibling;
     const res = await window.QVStudio.authFetch(`${url}/${b.dataset.leader}`, { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ amount: input.value.trim() }) });
-    note.textContent = res.ok ? "✓ اتحفظت" : "العمولة لازم تكون رقم أكبر من صفر.";
+    note.textContent = res.ok ? "✓ اتحفظت" : "يجب أن تكون العمولة رقمًا أكبر من صفر.";
   });
 })();

@@ -19,7 +19,7 @@
     try {
       res = await QVS.authFetch(`${API_BASE_URL}${path}`, { ...options, headers });
     } catch (err) {
-      throw new Error("تعذر الاتصال بالسيرفر. اتأكد من اتصالك بالنت وحاول تاني.");
+      throw new Error("تعذر الاتصال بالخادم. يُرجى التحقق من الإنترنت والمحاولة مجددًا.");
     }
     let data = null;
     try { data = await res.json(); } catch (_) {}

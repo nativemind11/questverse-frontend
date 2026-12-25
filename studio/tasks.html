@@ -37,17 +37,17 @@
 
 <main class="studio-shell wide">
   <div class="studio-eyebrow">التاسكات المتاحة</div>
-  <h1 class="studio-title">اختار تاسك وابدأ تسجّل</h1>
-  <p class="studio-subtitle">اعمل حساب أو سجّل دخول، اختار تاسك، اختار كود قائد الفريق بتاعك، وابدأ تسجّل.</p>
+  <h1 class="studio-title">اختر مهمة وابدأ التسجيل</h1>
+  <p class="studio-subtitle">أنشئ حسابًا أو سجّل الدخول، واختر مهمة ورمز قائد فريقك، ثم ابدأ التسجيل.</p>
 
   <div id="tasks-wrap" class="tc-grid" style="margin-top:20px;">
-    <p class="studio-hint">جاري تحميل التاسكات...</p>
+    <p class="studio-hint">جارٍ تحميل المهام...</p>
   </div>
 
   <!-- leader-code picker popup -->
   <div id="picker-overlay" class="hidden" style="position:fixed; inset:0; background:rgba(0,0,0,0.6); display:flex; align-items:center; justify-content:center; padding:20px; z-index:50;">
     <div class="studio-card" style="max-width:420px; width:100%; max-height:calc(100vh - 40px); max-height:calc(100dvh - 40px); display:flex; flex-direction:column;">
-      <h3 style="margin-top:0;" id="picker-title">اختار كود قائد الفريق بتاعك</h3>
+      <h3 style="margin-top:0;" id="picker-title">اختر رمز قائد فريقك</h3>
       <div id="picker-leaders" style="flex:1 1 auto; min-height:0; overflow-y:auto; -webkit-overflow-scrolling:touch; overscroll-behavior:contain;"></div>
       <button class="studio-btn studio-btn-secondary studio-btn-block" style="margin-top:14px;" id="picker-close">إلغاء</button>
     </div>
@@ -66,7 +66,7 @@
     try {
       tasksCache = await NMTalent.getTasks();
       if (!tasksCache.length) {
-        wrap.innerHTML = `<div class="studio-empty"><div class="icon"></div><p>لسه مفيش تاسكات متاحة دلوقتي. تابعنا وارجع تاني بعد شوية.</p></div>`;
+        wrap.innerHTML = `<div class="studio-empty"><div class="icon"></div><p>لا توجد مهام متاحة حاليًا. يُرجى العودة لاحقًا.</p></div>`;
         return;
       }
       const wanted = new URLSearchParams(location.search).get("task");
@@ -74,10 +74,10 @@
       wrap.innerHTML = tasksCache.map(t => NMTaskCard.html(t, {
         button: `<button class="studio-btn studio-btn-primary studio-btn-block" onclick="openPicker('${t.id}')"><span>ابدأ التسجيل</span></button>`,
       })).join("");
-      if (!wrap.innerHTML.trim()) wrap.innerHTML = `<div class="studio-empty"><div class="icon"></div><p>لسه مفيش تاسكات متاحة دلوقتي. تابعنا وارجع تاني بعد شوية.</p></div>`;
+      if (!wrap.innerHTML.trim()) wrap.innerHTML = `<div class="studio-empty"><div class="icon"></div><p>لا توجد مهام متاحة حاليًا. يُرجى العودة لاحقًا.</p></div>`;
     } catch (err) {
       wrap.innerHTML = `<div class="studio-empty" style="grid-column:1/-1"><div class="icon"></div><p>${err.message}</p><button type="button" class="studio-btn studio-btn-secondary" id="tasks-retry">إعادة المحاولة</button></div>`;
-      document.getElementById("tasks-retry").onclick = () => { wrap.innerHTML = `<p class="studio-hint">جاري تحميل التاسكات...</p>`; loadTasks(); };
+      document.getElementById("tasks-retry").onclick = () => { wrap.innerHTML = `<p class="studio-hint">جارٍ تحميل المهام...</p>`; loadTasks(); };
     }
   }
 
@@ -90,7 +90,7 @@
       const detail = await NMTalent.getTaskDetail(taskId);
       if (detail.task.direct) { goToSetup(taskId, null); return; }      // direct task: no leader to pick
       if (!detail.leaders.length) {
-        leadersBox.innerHTML = `<p class="studio-hint mb-0">مفيش أكواد قادة فرق متاحة للتاسك ده دلوقتي.</p>`;
+        leadersBox.innerHTML = `<p class="studio-hint mb-0">لا توجد رموز قادة فرق متاحة لهذه المهمة حاليًا.</p>`;
         return;
       }
       // Link from a leader (tasks.html?leader=L001): go straight in with that leader's code.

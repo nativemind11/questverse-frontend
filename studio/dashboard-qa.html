@@ -60,7 +60,7 @@
 
 <main class="studio-shell wide">
   <div class="studio-eyebrow">لوحة المراجعة</div>
-  <h1 class="studio-title">التسليمات اللي محتاجة مراجعة</h1>
+  <h1 class="studio-title">تسليمات بانتظار المراجعة</h1>
 
   <div id="share-links" style="margin-top:18px;"></div>
 
@@ -169,13 +169,13 @@
     document.getElementById("qa-summary").innerHTML = state.boxes.length
       ? `<span>${total} تسليم منتظر في ${state.boxes.length} تاسك</span>` : "";
     if (!state.boxes.length) {
-      wrap.innerHTML = `<div class="studio-card"><div class="studio-empty"><div class="icon"></div><p>مفيش تسليمات منتظرة المراجعة دلوقتي.</p></div></div>`;
+      wrap.innerHTML = `<div class="studio-card"><div class="studio-empty"><div class="icon"></div><p>لا توجد تسليمات بانتظار المراجعة حاليًا.</p></div></div>`;
       return;
     }
     const q = norm(state.q);
     const shown = state.boxes.filter((b) => !q || norm(b.title).includes(q));
     if (!shown.length) {
-      wrap.innerHTML = `<div class="studio-card"><div class="studio-empty"><p>مفيش نتايج بالاسم ده.</p></div></div>`;
+      wrap.innerHTML = `<div class="studio-card"><div class="studio-empty"><p>لا توجد نتائج بهذا الاسم.</p></div></div>`;
       return;
     }
     wrap.innerHTML = shown.map((b) => boxHtml(b, state.boxes.indexOf(b))).join("");
@@ -268,7 +268,7 @@
   document.getElementById("qa-close-all").addEventListener("click", () => { state.open.clear(); saveOpen(); render(); });
 
   async function quickApprove(sessionId) {
-    if (!confirm("متأكد إنك عايز تقبل التسليم ده بكل تسجيلاته؟")) return;
+    if (!confirm("هل تريد قبول هذا التسليم بجميع تسجيلاته؟")) return;
     try {
       await NMStudio.apiApproveSession(sessionId);
       removeSession(sessionId);
@@ -295,7 +295,7 @@
     btn.disabled = true; btn.textContent = "جاري الرفض...";
     try {
       const reason = document.getElementById("reject-reason-input").value.trim();
-      await NMStudio.apiRejectAllSession(rejectTargetId, reason || "التسجيل كله محتاج إعادة");
+      await NMStudio.apiRejectAllSession(rejectTargetId, reason || "التسجيل بكامله يحتاج إلى إعادة");
       removeSession(rejectTargetId);
       document.getElementById("reject-overlay").classList.add("hidden");
     } catch (err) {

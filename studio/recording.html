@@ -74,7 +74,7 @@
 
   <div id="recorder-box" class="hidden">
     <div id="rework-banner" class="hidden studio-card" style="background:#FFF4DD; border-color:var(--studio-warn); margin-bottom:16px;">
-      <p class="mb-0" style="color:var(--studio-warn); font-weight:700;"> التاسك ده محتاج إعادة لبعض الجمل بس</p>
+      <p class="mb-0" style="color:var(--studio-warn); font-weight:700;"> تحتاج هذه المهمة إلى إعادة بعض الجمل فقط</p>
       <p class="studio-hint mb-0" id="rework-reason-text" style="margin-top:4px;"></p>
       <ol id="rework-list" style="list-style:none; padding:0; margin:10px 0 0;"></ol>
       <p class="mb-0" id="rework-deadline-text" style="margin-top:6px; font-weight:700;"></p>
@@ -83,7 +83,7 @@
     <div id="task-price-line" class="hidden" style="margin-bottom:12px;"></div>
 
     <div class="studio-card hidden" id="instructions-card" style="margin-bottom:16px; border-color:var(--studio-accent);">
-      <div class="studio-eyebrow"> تعليمات التاسك</div>
+      <div class="studio-eyebrow"> تعليمات المهمة</div>
       <p id="instructions-text" style="white-space:pre-wrap; line-height:1.9; margin:8px 0 16px;"></p>
       <button type="button" class="studio-btn studio-btn-primary studio-btn-block" id="instructions-ok">فهمت — ابدأ التسجيل</button>
     </div>
@@ -111,10 +111,10 @@
       <div class="rec-sentence" id="sentence-text">—</div>
 
       <div id="reference-audio-wrap" class="hidden text-center" style="margin-bottom:18px;">
-        <p class="studio-hint"> اسمع السامبل المرجعي الأول:</p>
+        <p class="studio-hint"> استمع إلى العينة المرجعية أولًا:</p>
         <audio id="reference-audio" controls preload="auto" style="width:100%;"></audio>
-        <p class="studio-error hidden" id="reference-error" style="display:block;">تعذر تحميل السامبل.</p>
-        <button type="button" class="studio-btn studio-btn-secondary hidden" id="reference-retry" style="margin-top:6px;"> إعادة تحميل السامبل</button>
+        <p class="studio-error hidden" id="reference-error" style="display:block;">تعذر تحميل العينة.</p>
+        <button type="button" class="studio-btn studio-btn-secondary hidden" id="reference-retry" style="margin-top:6px;"> إعادة تحميل العينة</button>
       </div>
 
       <canvas id="waveform-canvas" style="width:100%; height:80px; display:block; margin-bottom:10px;"></canvas>
@@ -125,14 +125,14 @@
           <path d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3zm5-3c0 2.76-2.24 5-5 5s-5-2.24-5-5H5c0 3.53 2.61 6.43 6 6.92V21h2v-3.08c3.39-.49 6-3.39 6-6.92h-2z"/>
         </svg>
       </button>
-      <p class="studio-hint text-center" id="rec-hint" style="margin-top:10px;">دوس عشان تبدأ التسجيل</p>
+      <p class="studio-hint text-center" id="rec-hint" style="margin-top:10px;">اضغط لبدء التسجيل</p>
 
       <div id="playback-controls" class="hidden">
         <audio id="playback-audio" style="display:none;"></audio>
         <div class="rec-controls-row">
           <button type="button" class="studio-btn studio-btn-secondary" id="play-btn">▶️ اسمع</button>
           <button type="button" class="studio-btn studio-btn-secondary" id="retake-btn"> إعادة</button>
-          <button type="button" class="studio-btn studio-btn-primary" id="confirm-btn"> استخدم التسجيل ده</button>
+          <button type="button" class="studio-btn studio-btn-primary" id="confirm-btn"> اعتماد هذا التسجيل</button>
         </div>
       </div>
 
@@ -147,8 +147,8 @@
     </div>
 
     <div class="studio-card" id="submit-card" style="margin-top:18px; text-align:center;">
-      <p class="studio-subtitle" id="submit-hint">خلّص كل الجمل عشان تقدر تسلّم التاسك.</p>
-      <button type="button" class="studio-btn studio-btn-primary studio-btn-block" id="submit-btn" disabled> تجهيز وتسليم التاسك</button>
+      <p class="studio-subtitle" id="submit-hint">أكمل جميع الجمل لتتمكن من تسليم المهمة.</p>
+      <button type="button" class="studio-btn studio-btn-primary studio-btn-block" id="submit-btn" disabled> تجهيز وتسليم المهمة</button>
       <p class="studio-error" id="submit-error"></p>
     </div>
   </div>
@@ -156,15 +156,15 @@
   <div id="expired-box" class="hidden studio-card text-center" style="border-color:var(--studio-danger);">
     <div style="font-size:2.6rem;"></div>
     <h2 class="studio-title" id="expired-title">انتهت مهلة الإعادة</h2>
-    <p class="studio-subtitle" id="expired-text">مهلة الإعادة خلصت من غير ما التسجيلات المطلوبة تتسلّم، فالاسم اتسحب منك واتاح لحد تاني. تقدر تبدأ تسجيل جديد من قايمة التاسكات.</p>
+    <p class="studio-subtitle" id="expired-text">انتهت مهلة الإعادة دون تسليم المطلوب فسُحب الاسم. يمكنك البدء من جديد.</p>
     <a href="tasks.html" class="studio-btn studio-btn-primary">قايمة التاسكات</a>
   </div>
 
   <div id="done-box" class="hidden studio-card text-center">
     <div style="font-size:2.6rem;"></div>
     <h2 class="studio-title">تم التسليم بنجاح!</h2>
-    <p class="studio-subtitle" id="done-text-qa">شكرًا على وقتك. التسجيلات بتاعتك راحت للمراجعة دلوقتي.</p>
-    <p class="studio-subtitle hidden" id="done-text-direct">شكرًا على وقتك. التسجيلات بتاعتك اتسلّمت.</p>
+    <p class="studio-subtitle" id="done-text-qa">شكرًا لوقتك. أُرسلت تسجيلاتك إلى المراجعة.</p>
+    <p class="studio-subtitle hidden" id="done-text-direct">شكرًا لوقتك. تم استلام تسجيلاتك.</p>
   </div>
 
 </main>
@@ -202,12 +202,12 @@
 
   // ------------------------------------------------------------------ messages
   const QUALITY_TEXT = {
-    silent: "مفيش صوت اتسجل. اتأكد إن الميكروفون شغال وقريب منك، وسجّل تاني.",
-    too_short: "التسجيل قصير جدًا. اقرأ الجملة كاملة وسجّل تاني.",
-    clipping: "الصوت عالي لدرجة التشويه. ابعد عن الميكروفون أو وطّي صوتك وسجّل تاني.",
+    silent: "لم يُسجَّل أي صوت. تأكد من عمل الميكروفون وقربه منك ثم أعد التسجيل.",
+    too_short: "التسجيل قصير جدًا. اقرأ الجملة كاملة وأعد التسجيل.",
+    clipping: "الصوت مرتفع لدرجة التشويه. ابتعد عن الميكروفون أو اخفض صوتك ثم أعد التسجيل.",
     clipping_light: "فيه شوية تشويه في أعلى الصوت. يفضّل تبعد شوية عن الميكروفون.",
     too_quiet: "الصوت واطي. قرّب من الميكروفون شوية.",
-    noisy: "فيه ضوضاء في المكان. لو تقدر جرّب مكان أهدى.",
+    noisy: "توجد ضوضاء في المكان. يُفضّل الانتقال إلى مكان أهدأ.",
     long_lead: "فيه صمت طويل في أول التسجيل.",
     long_tail: "فيه صمت طويل في آخر التسجيل.",
   };
@@ -251,8 +251,8 @@
         if (!session.rework_deadline) {
           $("expired-title").textContent = "الجلسة اتسحبت";
           $("expired-text").textContent = session.idle_hours
-            ? `الجلسة فضلت من غير تسجيل أكتر من ${session.idle_hours} ساعة، فالاسم اتسحب منك واتاح لحد تاني. تقدر تبدأ تسجيل جديد من قايمة التاسكات.`
-            : "الجلسة فضلت من غير تسجيل أكتر من المدة المحددة للتاسك، فالاسم اتسحب منك واتاح لحد تاني. تقدر تبدأ تسجيل جديد من قايمة التاسكات.";
+            ? `مرت أكثر من ${session.idle_hours} ساعة دون تسجيل فسُحب الاسم. يمكنك البدء من جديد.`
+            : "انتهت مهلة المهمة دون تسجيل فسُحب الاسم. يمكنك البدء من جديد.";
         }
         $("expired-box").classList.remove("hidden");
         return;
@@ -261,7 +261,7 @@
         reworkMode = true;
         activeSamples = samples.filter(s => s.qa_status === "rejected");
         $("rework-banner").classList.remove("hidden");
-        $("rework-reason-text").innerHTML = `<b>${activeSamples.length}</b> <span>جملة محتاجة إعادة — دوس على أي جملة عشان تروحلها.</span>`;
+        $("rework-reason-text").innerHTML = `<b>${activeSamples.length}</b> <span>جملة تحتاج إلى إعادة. اضغط على أي جملة للانتقال إليها.</span>`;
         showReworkDeadline(session.rework_deadline);
       } else if (session.status !== "in_progress") {
         $("done-box").classList.remove("hidden");
@@ -276,7 +276,7 @@
       setupInstructions();
       $("spec-line").textContent = fmtSpec(settings);
       if (!StudioRecorder.isSupported()) {
-        showSetupError("المتصفح ده مش بيدعم التسجيل. استخدم Chrome أو Safari أو Firefox بآخر إصدار.");
+        showSetupError("هذا المتصفح لا يدعم التسجيل. استخدم أحدث إصدار من Chrome أو Safari أو Firefox.");
         $("main-record-btn").disabled = true;
         $("mic-test-btn").disabled = true;
       }
@@ -302,7 +302,7 @@
     if (!iso) { el.textContent = ""; return; }
     const tick = () => {
       const t = NMTalent.timeLeft(iso);
-      el.textContent = t.overdue ? `⏰ ${t.text}` : `⏰ ${t.text} — لو خلصت من غير تسليم، الاسم بيتسحب منك ويتاح لحد تاني.`;
+      el.textContent = t.overdue ? `⏰ ${t.text}` : `⏰ ${t.text} — إذا انتهى الوقت دون تسليم فسيُسحب الاسم ويُتاح لغيرك.`;
       el.style.color = t.overdue ? "var(--studio-danger)" : "var(--studio-warn)";
     };
     tick();
@@ -345,13 +345,13 @@
     const allDone = done === activeSamples.length;
     submitBtn.disabled = !allDone;
     $("submit-hint").textContent = queued
-      ? `فيه ${queued} تسجيل لسه بيترفع للسيرفر — استنى لحظة.`
+      ? `يجري رفع ${queued} تسجيل إلى الخادم. يُرجى الانتظار.`
       : (!allDone
-        ? (reworkMode ? `خلّص باقي الجمل (${activeSamples.length - done} لسه) عشان تقدر تبعت تاني.` : `خلّص باقي الجمل (${activeSamples.length - done} لسه) عشان تقدر تسلّم.`)
-        : (reworkMode ? "كل الجمل المطلوبة اتسجّلت! جاهز تبعتها تاني." : "كل الجمل اتسجّلت! جاهز تسلّم."));
+        ? (reworkMode ? `أكمل الجمل المتبقية (${activeSamples.length - done}) لتتمكن من الإرسال مجددًا.` : `أكمل الجمل المتبقية (${activeSamples.length - done}) لتتمكن من التسليم.`)
+        : (reworkMode ? "اكتملت الجمل المطلوبة. يمكنك إرسالها مجددًا." : "كل الجمل اتسجّلت! جاهز تسلّم."));
     const banner = $("pending-banner");
     if (queued) {
-      banner.textContent = ` ${queued} تسجيل محفوظ على جهازك ومستني اتصال النت — هيترفع لوحده أول ما النت يرجع. متقفلش الصفحة لحد ما يخلص.`;
+      banner.textContent = ` ${queued} تسجيل محفوظ على جهازك وسيُرفع تلقائيًا عند عودة الإنترنت. لا تغلق الصفحة.`;
       banner.classList.remove("hidden");
     } else {
       banner.classList.add("hidden");
@@ -424,7 +424,7 @@
     $("playback-controls").classList.add("hidden");
     $("main-record-btn").classList.remove("hidden");
     $("rec-hint").classList.remove("hidden");
-    $("rec-hint").textContent = "دوس عشان تبدأ التسجيل";
+    $("rec-hint").textContent = "اضغط لبدء التسجيل";
     $("rec-error").style.display = "none";
     $("quality-box").textContent = "";
     $("quality-box").className = "rec-note";
@@ -451,7 +451,7 @@
       };
       rec.onDeviceLost = () => {
         if (isRecording) { stopRecording(); }
-        showSetupError("الميكروفون اتفصل أو الإذن اتسحب. وصّله تاني وجرّب.");
+        showSetupError("انقطع الميكروفون أو أُلغي الإذن. أعد توصيله وحاول مجددًا.");
         rec.close();
       };
     }
@@ -483,11 +483,11 @@
     const line = $("device-line");
     const label = info.deviceLabel ? `${info.deviceLabel} — ` : "";
     if (info.deviceRate < settings.sampleRate) {
-      setNote(line, "warn", `${label}جهازك بيسجل بـ ${info.deviceRate.toLocaleString()} Hz وده أقل من المطلوب (${settings.sampleRate.toLocaleString()} Hz). التسجيل هيتحوّل للصيغة المطلوبة بس مش هيحتوي ترددات أعلى من اللي جهازك بيلتقطها.`);
+      setNote(line, "warn", `${label}يسجل جهازك بتردد ${info.deviceRate.toLocaleString()} Hz وهو أقل من المطلوب (${settings.sampleRate.toLocaleString()} Hz). سيُحوَّل التسجيل دون إضافة ترددات أعلى.`);
     } else if (info.deviceRate === settings.sampleRate) {
-      setNote(line, "ok", `${label}جهازك بيسجل بـ ${info.deviceRate.toLocaleString()} Hz — مطابق للمطلوب تمامًا.`);
+      setNote(line, "ok", `${label}يسجل جهازك بتردد ${info.deviceRate.toLocaleString()} Hz، وهو مطابق للمطلوب.`);
     } else {
-      setNote(line, "ok", `${label}جهازك بيسجل بـ ${info.deviceRate.toLocaleString()} Hz وهيتحوّل بدقة عالية لـ ${settings.sampleRate.toLocaleString()} Hz.`);
+      setNote(line, "ok", `${label}يسجل جهازك بتردد ${info.deviceRate.toLocaleString()} Hz وسيُحوَّل بدقة عالية إلى ${settings.sampleRate.toLocaleString()} Hz.`);
     }
   }
 
@@ -514,10 +514,10 @@
 
   function micErrorText(err) {
     if (err && (err.name === "NotAllowedError" || err.name === "SecurityError")) {
-      return "محتاجين إذن الميكروفون عشان تقدر تسجّل. وافق على الإذن من المتصفح وجرّب تاني.";
+      return "يلزم إذن الميكروفون للتسجيل. وافق عليه من المتصفح وحاول مجددًا.";
     }
-    if (err && err.name === "NotFoundError") return "مفيش ميكروفون متوصّل بالجهاز.";
-    if (err && err.name === "NotReadableError") return "الميكروفون مشغول في برنامج تاني. اقفل البرامج التانية وجرّب.";
+    if (err && err.name === "NotFoundError") return "لا يوجد ميكروفون متصل بالجهاز.";
+    if (err && err.name === "NotReadableError") return "الميكروفون مستخدم في برنامج آخر. أغلق البرامج الأخرى وحاول مجددًا.";
     return "تعذر تشغيل الميكروفون. جرّب تحدّث الصفحة.";
   }
 
@@ -538,11 +538,11 @@
       const r = await ensureOpen();
       setNote(out, "", " اسكت تمامًا لمدة ثانيتين...");
       const quiet = await r.measure(2000);
-      setNote(out, "", " دلوقتي قول أي جملة بصوتك العادي...");
+      setNote(out, "", " قل الآن أي جملة بصوتك المعتاد...");
       const talk = await r.measure(3000);
 
       if (quiet.peakDb < -75 && talk.peakDb < -60) {
-        setNote(out, "bad", "الميكروفون مش بيبعت أي صوت. اتأكد إنه مش مكتوم وإنك اخترت الميكروفون الصح.");
+        setNote(out, "bad", "لا يصل أي صوت من الميكروفون. تأكد من أنه غير مكتوم ومن اختيار الجهاز الصحيح.");
         return;
       }
       const noiseClass = WavEngine.classifyNoise(quiet.rmsDb);
@@ -583,7 +583,7 @@
       mp3Ready = true;
     } catch (err) {
       console.error("MP3 encoder unavailable:", err);
-      showSetupError("التاسك ده محتاج تسجيل MP3 ومشغّل التحويل مش متاح دلوقتي. جرّب تحدّث الصفحة، ولو المشكلة استمرت كلّم قائد الفريق بتاعك.");
+      showSetupError("تتطلب المهمة تسجيل MP3 والمحول غير متاح. حدّث الصفحة أو راجع قائد فريقك.");
       $("main-record-btn").disabled = true;
     }
   }
@@ -639,7 +639,7 @@
 
     mainBtn.classList.remove("idle"); mainBtn.classList.add("recording");
     setMicIcon(true);
-    $("rec-hint").textContent = "بتسجّل دلوقتي — دوس تاني عشان توقف";
+    $("rec-hint").textContent = "جارٍ التسجيل. اضغط مجددًا للإيقاف";
     $("prev-btn").disabled = true; $("next-btn").disabled = true;
   }
 
@@ -660,8 +660,8 @@
       $("rec-hint").classList.add("hidden");
       mainBtn.classList.remove("hidden");
       $("rec-error").textContent = err && err.message === "MP3_ENCODER_MISSING"
-        ? "مشغّل MP3 مش متاح. حدّث الصفحة وجرّب تاني."
-        : "تعذر تجهيز التسجيل. جرّب تسجّل تاني.";
+        ? "مشغّل MP3 غير متاح. يُرجى تحديث الصفحة."
+        : "تعذر تجهيز التسجيل. يُرجى إعادة التسجيل.";
       $("rec-error").style.display = "block";
       renderSample();
       return;
@@ -685,7 +685,7 @@
     if (errors.length) {
       setNote(box, "bad", " " + errors.map(v => QUALITY_TEXT[v.code]).join(" "));
     } else if (warns.length) {
-      setNote(box, "warn", " " + warns.map(v => QUALITY_TEXT[v.code]).join(" ") + " تقدر تكمّل، أو تعيد التسجيل لو حابب.");
+      setNote(box, "warn", " " + warns.map(v => QUALITY_TEXT[v.code]).join(" ") + " يمكنك المتابعة، أو إعادة التسجيل إن رغبت.");
     } else {
       setNote(box, "ok", ` جودة التسجيل كويسة (${result.durationSec.toFixed(1)} ثانية).`);
     }
@@ -722,7 +722,7 @@
       duration: result.durationSec,
     }, uploadFn);
 
-    btn.disabled = false; btn.textContent = " استخدم التسجيل ده";
+    btn.disabled = false; btn.textContent = " اعتماد هذا التسجيل";
     if (outcome.ok) {
       sample.audio_file_url = "uploaded"; sample.qa_status = "pending"; sample.queued = false;
     } else if (outcome.permanent) {
@@ -753,7 +753,7 @@
         if (res.ok) { s.queued = false; s.audio_file_url = "uploaded"; s.qa_status = "pending"; }
         else if (res.permanent) {
           s.queued = false; s.audio_file_url = null;
-          $("rec-error").textContent = `تسجيل جملة "${s.sentence_name}" اترفض من السيرفر: ${res.error.message} سجّلها تاني.`;
+          $("rec-error").textContent = `رفض الخادم تسجيل الجملة "${s.sentence_name}": ${res.error.message} يُرجى إعادة تسجيلها.`;
           $("rec-error").style.display = "block";
         }
       });
@@ -788,7 +788,7 @@
     } catch (err) {
       errorBox.textContent = err.message;
       errorBox.style.display = "block";
-      btn.disabled = false; btn.textContent = " تجهيز وتسليم التاسك";
+      btn.disabled = false; btn.textContent = " تجهيز وتسليم المهمة";
     }
   });
 

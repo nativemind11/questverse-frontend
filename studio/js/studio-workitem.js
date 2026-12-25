@@ -7,8 +7,8 @@
   function tag(w) {
     if (!w || (!w.script && !w.code)) return "";
     var out = "";
-    if (w.script) out += '<span class="work-tag" title="السكريبت اللي خده"><span class="work-ico">\uD83D\uDCDC</span> <span>سكريبت</span> <b dir="ltr">' + esc(w.script) + "</b></span>";
-    if (w.code) out += '<span class="work-tag" title="الكود اللي خده"><span class="work-ico">\uD83D\uDD11</span> <span>كود</span> <b dir="ltr">' + esc(w.code) + "</b></span>";
+    if (w.script) out += '<span class="work-tag" title="النص المختار"><span class="work-ico">\uD83D\uDCDC</span> <span>سكريبت</span> <b dir="ltr">' + esc(w.script) + "</b></span>";
+    if (w.code) out += '<span class="work-tag" title="الرمز المختار"><span class="work-ico">\uD83D\uDD11</span> <span>كود</span> <b dir="ltr">' + esc(w.code) + "</b></span>";
     return '<div class="work-tags">' + out + "</div>";
   }
   function text(w) { return w ? [w.script, w.code].filter(Boolean).join(" ") : ""; }

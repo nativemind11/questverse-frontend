@@ -63,7 +63,7 @@
 <main class="studio-shell wide">
   <div class="studio-eyebrow">لوحة مدير البرنامج</div>
   <h1 class="studio-title">التسليم للشركة</h1>
-  <p class="studio-subtitle">التسليمات اللي مراجع الجودة وافق عليها (أو اللي اتسلّمت من تاسك من غير مراجعة الجودة)، متقسّمة حسب التاسك والنوع، وتحتها كل مراجع ويوم. دوس "تجميع" عشان كل ملفات الـ ZIP تتجمع في ملف واحد كبير وتنتقل لخانة "تم التسليم".</p>
+  <p class="studio-subtitle">التسليمات المعتمدة حسب المهمة والنوع. اضغط «تجميع» لدمجها ونقلها إلى «تم التسليم».</p>
 
   <div class="studio-card dl-storage" id="storage-card"><div class="studio-hint">جاري قراءة مساحة درايف...</div></div>
 
@@ -149,7 +149,7 @@
                 <tr>
                   <td class="dl-email">${esc(s.email || "—")}</td>
                   <td>${esc(s.realName || "—")}</td>
-                  <td><span class="studio-code">${esc(s.fakeName)}</span>${s.isRedelivery ? ` <span class="studio-pill status-pending" title="اتعاد تسجيله بعد فيدباك الشركة">🔁 معاد بعد فيدباك</span>` : ""}${s.isPartial ? ` <span class="studio-pill status-pending" title="الـ ZIP فيه التسجيلات المعادة بس">✂️ جزئي (${esc(s.sampleCount)})</span>` : ""}${s.isRework ? ` <span class="studio-pill status-pending" title="ZIP ريورك: فيه الجمل المعادة بس، وهيتعلّم Rework في الشيت">♻️ Rework${s.reworkNumbers && s.reworkNumbers.length ? ` (${esc(s.reworkNumbers.join(", "))})` : ""}</span>` : ""}${NMWork.tag(s.workItem)}</td>
+                  <td><span class="studio-code">${esc(s.fakeName)}</span>${s.isRedelivery ? ` <span class="studio-pill status-pending" title="اتعاد تسجيله بعد فيدباك الشركة">🔁 معاد بعد فيدباك</span>` : ""}${s.isPartial ? ` <span class="studio-pill status-pending" title="يضم ملف ZIP التسجيلات المعادة فقط">✂️ جزئي (${esc(s.sampleCount)})</span>` : ""}${s.isRework ? ` <span class="studio-pill status-pending" title="ZIP إعادة: تضم الجمل المعادة فقط، وستُعلَّم Rework في الجدول">♻️ Rework${s.reworkNumbers && s.reworkNumbers.length ? ` (${esc(s.reworkNumbers.join(", "))})` : ""}</span>` : ""}${NMWork.tag(s.workItem)}</td>
                   <td>${esc(BRACKET[s.ageBracket] || s.ageBracket || "")}</td>
                   <td>${esc(s.age ?? "")}</td>
                   <td>${esc(s.sampleCount)}</td>
@@ -167,14 +167,14 @@
     const total = tree.reduce((n, t) => n + t.total, 0);
     $("count-pending").textContent = total ? `(${total})` : "";
     if (!tree.length) {
-      wrap.innerHTML = `<div class="studio-card"><div class="studio-empty"><div class="icon">📭</div><p>مفيش تسليمات معتمدة مستنية. أول ما مراجع الجودة يوافق على تسليمات (أو عضو يسلّم تاسك من غير مراجعة الجودة) هتظهر هنا.</p></div></div>`;
+      wrap.innerHTML = `<div class="studio-card"><div class="studio-empty"><div class="icon">📭</div><p>لا توجد تسليمات معتمدة بانتظار التسليم. ستظهر هنا بعد اعتمادها.</p></div></div>`;
       return;
     }
     wrap.innerHTML = tree.map((task, ti) => `
       <div class="studio-card dl-task">
         <div class="dl-task-head">
           <h3 style="margin:0;">${esc(task.title)}</h3>
-          <span class="studio-pill status-pending">${task.total} تاسك مستني التسليم</span>
+          <span class="studio-pill status-pending">${task.total} مهمة بانتظار التسليم</span>
         </div>
         ${["male", "female"].map((gender) => task.genders[gender].length ? `
           <h4 class="dl-gender-title">${GENDER[gender].label} <span class="studio-hint">(${task.genders[gender].reduce((n, g) => n + g.sessions.length, 0)})</span></h4>
@@ -201,10 +201,10 @@
     }
 
     // collect
-    if (!confirm(`هتجمّع ${group.sessions.length} تاسك في ملف ZIP واحد وتنقلهم لخانة "تم التسليم". تكمل؟`)) return;
+    if (!confirm(`سيتم تجميع ${group.sessions.length} مهمة في ملف ZIP ونقلها إلى "تم التسليم". هل تريد المتابعة؟`)) return;
     const buttons = card.querySelectorAll("button");
     buttons.forEach((b) => (b.disabled = true));
-    btn.textContent = "⏳ جاري التجميع… (ممكن ياخد دقايق، متقفلش الصفحة)";
+    btn.textContent = "⏳ جارٍ التجميع… (قد يستغرق دقائق، يُرجى عدم إغلاق الصفحة)";
     try {
       const { batch } = await NMStudio.apiCollectGroup(group.params);
       toast(`✅ اتجمّع ${batch.session_count} تاسك. <a href="#" data-open-zip="${esc(batch.id)}">فتح الملف المجمّع</a>`);
@@ -222,7 +222,7 @@
     const wrap = $("delivered-wrap");
     $("count-delivered").textContent = batches.length ? `(${batches.length})` : "";
     if (!batches.length) {
-      wrap.innerHTML = `<div class="studio-card"><div class="studio-empty"><div class="icon">🗂️</div><p>لسه مفيش تسليمات اتجمّعت.</p></div></div>`;
+      wrap.innerHTML = `<div class="studio-card"><div class="studio-empty"><div class="icon">🗂️</div><p>لا توجد تسليمات مجمعة بعد.</p></div></div>`;
       return;
     }
     const byTask = new Map();
@@ -232,7 +232,7 @@
         <h3 style="margin:0 0 10px;">${esc(list[0].task_title)}</h3>
         <div class="studio-table-wrap">
           <table class="studio-table">
-            <thead><tr><th>اتسلّم في</th><th>النوع</th><th>مراجع جودة</th><th>يوم المراجعة</th><th>التاسكات</th><th>الحجم</th><th></th></tr></thead>
+            <thead><tr><th>سُلِّم في</th><th>النوع</th><th>مراجع جودة</th><th>يوم المراجعة</th><th>التاسكات</th><th>الحجم</th><th></th></tr></thead>
             <tbody>
               ${list.map((b) => `
                 <tr>
@@ -245,7 +245,7 @@
                   <td>${b.status === "delivered" ? `
                     <div class="dl-actions">
                       ${b.zip_purged_at
-                        ? `<span class="studio-pill status-approved" title="اتحذف من درايف عشان المساحة. موجود على جهازك.">🗄️ على جهازك بس</span>`
+                        ? `<span class="studio-pill status-approved" title="حُذف من Drive لتوفير المساحة، وهو محفوظ على جهازك.">🗄️ على جهازك فقط</span>`
                         : `<button class="studio-btn studio-btn-secondary" data-open-zip="${esc(b.id)}">📦 فتح الـ ZIP</button>
                            ${b.downloaded_at
                              ? `<span class="studio-pill status-approved" title="${esc(fmtDateTime(b.downloaded_at))}">✅ اتنزّل</span> <button class="studio-btn studio-btn-secondary" data-undo="${esc(b.id)}" title="تراجع">↩️</button>`
@@ -263,7 +263,7 @@
     const mark = e.target.closest("button[data-dl], button[data-undo]");
     if (mark && !mark.disabled) {
       const undo = !!mark.dataset.undo;
-      if (!undo && !confirm("اتأكد إن الملف اتنزّل كامل على جهازك وتقدر تفتحه.\nبعد التأكيد، النظام ممكن يمسح النسخ المكررة من درايف عشان يفضّي مساحة. تكمل؟")) return;
+      if (!undo && !confirm("تأكد من اكتمال تنزيل الملف وإمكانية فتحه.\nقد تُحذف بعدها النسخ المكررة من Drive لتوفير المساحة. متابعة؟")) return;
       mark.disabled = true;
       try { await NMStudio.apiMarkDownloaded(mark.dataset.dl || mark.dataset.undo, !undo); await loadAll(); }
       catch (err) { toast(esc(err.message), true); mark.disabled = false; }
@@ -298,12 +298,12 @@
       <div class="dl-bar ${cls}" title="${fmtGB(st.usage)} / ${fmtGB(st.limit)} (${pct}%)"><span style="width:${pct}%"></span></div>
       <div class="dl-storage-row">
         <div class="studio-hint">
-          ${st.awaitingDownload ? `⚠️ <b>${st.awaitingDownload}</b> تجميع لسه ماتأكدتش إنك نزّلته (النظام مش هيمسح حاجة منه). ` : ""}
-          ${st.eligibleSessions ? `🧹 فيه <b>${st.eligibleSessions}</b> تاسك نسخ مكررة تتمسح من درايف (الملف المجمّع اللي نزّلته مش بيتأثر).` : "مفيش نسخ مكررة تتمسح دلوقتي."}
+          ${st.awaitingDownload ? `⚠️ <b>${st.awaitingDownload}</b> تجميع لم تؤكد تنزيله (لن يحذف النظام منه شيئًا). ` : ""}
+          ${st.eligibleSessions ? `🧹 فيه <b>${st.eligibleSessions}</b> مهمة: نسخ مكررة ستُحذف من Drive (لا يتأثر الملف المجمَّع الذي نزّلته).` : "لا توجد نسخ مكررة للحذف حاليًا."}
         </div>
         <button class="studio-btn studio-btn-secondary" id="purge-btn" ${st.eligibleSessions ? "" : "disabled"}>🧹 نظّف المساحة</button>
       </div>`;
-    if (st.pct >= 0.9) toast("⚠️ مساحة درايف قربت تخلص. نزّل الملفات المجمّعة وأكّد التنزيل، وبعدها دوس \"نظّف المساحة\".", true);
+    if (st.pct >= 0.9) toast("⚠️ مساحة Drive تقترب من الامتلاء. نزّل الملفات المجمَّعة وأكد التنزيل، ثم اضغط \"نظّف المساحة\".", true);
   }
 
   async function loadStorage() {
@@ -320,11 +320,11 @@
   $("storage-card").addEventListener("click", async (e) => {
     const btn = e.target.closest("#purge-btn");
     if (!btn || btn.disabled) return;
-    if (!confirm("هيتمسح من درايف النسخ المكررة (تسجيلات الجمل وملفات الـ ZIP الفردية) للتجميعات اللي أكدت إنك نزّلتها. الأرقام والأسماء في النظام بتفضل. تكمل؟")) return;
+    if (!confirm("ستُحذف من Drive النسخ المكررة للتجميعات المؤكد تنزيلها. تبقى الأرقام والأسماء. متابعة؟")) return;
     btn.disabled = true; btn.textContent = "⏳ جاري التنظيف...";
     try {
       const out = await NMStudio.apiPurgeStorage("manual");
-      toast(`✅ اتمسح ${out.sessions} تاسك${out.batches ? ` و${out.batches} ملف مجمّع` : ""}.${out.stoppedEarly ? " فيه كمان — دوس تاني." : ""}${out.error ? " حصل خطأ في بعضها: " + esc(out.error) : ""}`, !!out.error);
+      toast(`✅ حُذفت ${out.sessions} مهمة${out.batches ? ` و${out.batches} ملف مجمّع` : ""}.${out.stoppedEarly ? " يوجد المزيد. اضغط مجددًا." : ""}${out.error ? " حصل خطأ في بعضها: " + esc(out.error) : ""}`, !!out.error);
       await Promise.all([loadStorage(), loadDelivered()]);
     } catch (err) { toast(esc(err.message), true); btn.disabled = false; btn.textContent = "🧹 نظّف المساحة"; }
   });

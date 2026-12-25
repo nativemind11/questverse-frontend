@@ -5,7 +5,7 @@
   var card = $("sentence-card");
   if (!card) return;
   var TXT = {
-    ar: { keys: "اختصارات: مسافة للتسجيل والإيقاف، P للاستماع، R للإعادة، Enter للاعتماد، والأسهم للتنقل.", privacy: "اعرف إزاي بنتعامل مع تسجيلك: ", link: "سياسة الخصوصية" },
+    ar: { keys: "اختصارات: مسافة للتسجيل والإيقاف، P للاستماع، R للإعادة، Enter للاعتماد، والأسهم للتنقل.", privacy: "كيف نتعامل مع تسجيلك: ", link: "سياسة الخصوصية" },
     en: { keys: "Shortcuts: Space to record or stop, P to play, R to redo, Enter to keep, arrows to move.", privacy: "How your recording is handled: ", link: "Privacy policy" }
   };
   var keys = document.createElement("p"), note = document.createElement("p"), a = document.createElement("a");
@@ -18,7 +18,7 @@
     keys.textContent = t.keys; note.textContent = t.privacy; a.textContent = t.link; note.appendChild(a);
   }
   var STEPS = {
-    ar: ["الخطوة ١: جرّب المايك", "الخطوة ٢: سجّل كل جملة", "الخطوة ٣: ابعت التسجيلات", "محفوظ على السيرفر", "مستني النت"],
+    ar: ["الخطوة ١: اختبر الميكروفون", "الخطوة ٢: سجّل كل جملة", "الخطوة ٣: أرسل التسجيلات", "محفوظ على السيرفر", "بانتظار الاتصال"],
     en: ["Step 1: check your mic", "Step 2: record each sentence", "Step 3: send your recordings", "Saved to server", "Waiting for connection"],
     de: ["Schritt 1: Mikrofon prüfen", "Schritt 2: Jeden Satz aufnehmen", "Schritt 3: Aufnahmen senden", "Auf dem Server gespeichert", "Wartet auf Verbindung"],
     fr: ["Étape 1 : testez votre micro", "Étape 2 : enregistrez chaque phrase", "Étape 3 : envoyez vos enregistrements", "Enregistré sur le serveur", "En attente de connexion"],
@@ -53,4 +53,46 @@
     e.preventDefault();
     if (!b.disabled && b.offsetParent) b.click();
   });
+})();
+
+/* Microphone permission help, and keep the phone screen on while recording. */
+(function () {
+  var setup = document.getElementById("setup-card");
+  if (!setup) return;
+  function ar() { return document.documentElement.lang === "ar"; }
+  var help = document.createElement("div");
+  help.className = "mic-help"; help.hidden = true; setup.appendChild(help);
+  var denied = false;
+  function paint() {
+    var ios = /iPad|iPhone|iPod/.test(navigator.userAgent), android = /Android/.test(navigator.userAgent);
+    var steps = ios
+      ? (ar() ? ["اضغط «aA» أو أيقونة الإعدادات بجوار العنوان", "اختر إعدادات الموقع ثم الميكروفون", "اختر «سماح» وحدّث الصفحة"] : ["Tap “aA” or the settings icon next to the address", "Open Website Settings, then Microphone", "Choose Allow and reload"])
+      : android
+      ? (ar() ? ["اضغط أيقونة القفل بجوار العنوان", "اختر الأذونات ثم الميكروفون", "اختر «سماح» وحدّث الصفحة"] : ["Tap the lock icon next to the address", "Open Permissions, then Microphone", "Choose Allow and reload"])
+      : (ar() ? ["اضغط أيقونة القفل 🔒 بجوار العنوان", "بجوار «الميكروفون» اختر «سماح»", "حدّث الصفحة"] : ["Click the lock icon 🔒 next to the address", "Set Microphone to Allow", "Reload the page"]);
+    help.textContent = "";
+    var title = document.createElement("strong"), ol = document.createElement("ol");
+    title.textContent = ar() ? "لتفعيل الميكروفون:" : "To turn the microphone on:";
+    steps.forEach(function (s) { var li = document.createElement("li"); li.textContent = s; ol.appendChild(li); });
+    help.appendChild(title); help.appendChild(ol); help.hidden = !denied;
+  }
+  if (navigator.permissions && navigator.permissions.query) {
+    navigator.permissions.query({ name: "microphone" }).then(function (st) {
+      function sync() {
+        denied = st.state === "denied"; paint();
+        var err = document.getElementById("setup-error");
+        if (st.state === "granted" && err) err.style.display = "none";
+      }
+      st.onchange = sync; sync();
+    }).catch(function () {});
+  }
+  new MutationObserver(paint).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
+
+  var lock = null;
+  function awake() {
+    if (!navigator.wakeLock || lock || document.visibilityState !== "visible") return;
+    navigator.wakeLock.request("screen").then(function (l) { lock = l; l.addEventListener("release", function () { lock = null; }); }).catch(function () {});
+  }
+  var btn = document.getElementById("main-record-btn");
+  if (btn) btn.addEventListener("click", awake);
 })();

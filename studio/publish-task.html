@@ -43,91 +43,91 @@
   <!-- STEP 1: basic info + settings + leader codes -->
   <div class="studio-card" id="step-1">
     <div class="studio-eyebrow">خطوة 1 من 3</div>
-    <h1 class="studio-title">بيانات التاسك</h1>
+    <h1 class="studio-title">بيانات المهمة</h1>
 
     <div class="studio-field">
-      <label for="t-title">اسم التاسك</label>
+      <label for="t-title">اسم المهمة</label>
       <input type="text" id="t-title" placeholder="مثال: جمل الأخبار — دفعة 1" required>
     </div>
 
     <div class="studio-field">
       <label for="t-instructions">تعليمات للعضو (اختياري)</label>
-      <textarea id="t-instructions" rows="4" placeholder="مثال: اقعد في مكان هادي، وماتسجّلش من مايك خارجي."></textarea>
-      <p class="studio-hint" style="margin-top:6px;">بتظهر للعضو قبل أول جملة، ولازم يدوس "فهمت" عشان يبدأ.</p>
+      <textarea id="t-instructions" rows="4" placeholder="مثال: سجّل في مكان هادئ، دون استخدام ميكروفون خارجي."></textarea>
+      <p class="studio-hint" style="margin-top:6px;">تظهر للعضو قبل أول جملة، ويبدأ بعد الضغط على "فهمت".</p>
     </div>
 
     <div class="studio-field">
       <label for="t-commission">عمولة قائد الفريق لكل تسجيل مقبول ($)</label>
       <input type="text" id="t-commission" inputmode="decimal" autocomplete="off" dir="ltr" style="max-width:220px;">
-      <p class="studio-hint">اختياري. سيبها فاضية لو مفيش عمولة. الأعضاء مش بيشوفوها.</p>
+      <p class="studio-hint">اختياري. اتركها فارغة إن لم توجد عمولة. لا تظهر للأعضاء.</p>
     </div>
 
     <div class="studio-field">
-      <label class="fb-check"><input type="checkbox" id="t-has-price"> إضافة سعر للتاسك (بالدولار)</label>
+      <label class="fb-check"><input type="checkbox" id="t-has-price"> إضافة سعر للمهمة (بالدولار)</label>
       <div id="t-price-box" class="hidden" style="margin-top:8px;">
         <label for="t-price">سعر التاسك بالدولار ($)</label>
         <input type="text" id="t-price" inputmode="decimal" autocomplete="off" dir="ltr" placeholder="مثال: 5 أو 12.50" style="max-width:220px;">
-        <p class="studio-hint" style="margin-top:6px;">السعر اختياري. لو أضفته بيظهر على التاسك عند الأعضاء وفي تاسكاتهم المتسلّمة. تقدر تغيّره أو تشيله بعد كده من تعديل التاسك.</p>
+        <p class="studio-hint" style="margin-top:6px;">السعر اختياري، ويظهر للأعضاء على المهمة. يمكنك تعديله أو إزالته لاحقًا.</p>
       </div>
     </div>
 
     <div class="studio-field">
-      <label class="fb-check"><input type="checkbox" id="t-lock"> حماية التاسك بكلمة سر</label>
+      <label class="fb-check"><input type="checkbox" id="t-lock"> حماية المهمة بكلمة مرور</label>
       <div id="t-lock-box" class="hidden" style="margin-top:8px;">
         <label for="t-password">كلمة سر التاسك</label>
         <div style="display:flex; gap:8px;">
           <input type="text" id="t-password" autocomplete="off" dir="ltr" placeholder="4 حروف أو أرقام على الأقل" style="flex:1;">
           <button type="button" class="studio-btn studio-btn-secondary" id="t-password-gen">توليد</button>
         </div>
-        <p class="studio-hint" style="margin-top:6px;">التاسك بيفضل تظهر لكل الناس عند قادة الفرق اللي اخترتهم، بس أي حد يفتحها بيتطلب منه كلمة السر الأول. كلمة السر مش بتتعرض تاني بعد الحفظ، فاحتفظ بيها عندك. وتقدر تغيّرها أو تلغيها بعد كده من تعديل التاسك.</p>
+        <p class="studio-hint" style="margin-top:6px;">تُطلب كلمة المرور لفتح المهمة، ولا تُعرض بعد الحفظ. يمكنك تغييرها لاحقًا.</p>
       </div>
     </div>
 
     <div class="studio-field">
-      <label class="fb-check"><input type="checkbox" id="t-skip-qa"> من غير مراجعة الجودة (التسليمات تروح لمدير البرنامج على طول)</label>
-      <p class="studio-hint" style="margin-top:6px;">لو سبته من غير علامة، كل تسليم بيعدّي على مراجع جودة الأول ولما يوافق عليه بيروح لصفحة التسليم عندك. لو علّمت عليه، أول ما العضو يسلّم التاسك بيتقبل لوحده ويظهر عندك في صفحة التسليم على طول، ومش بيظهر عند أي حساب مراجع جودة. تقدر تغيّره بعد كده من تعديل التاسك.</p>
+      <label class="fb-check"><input type="checkbox" id="t-skip-qa"> دون مراجعة الجودة (تُرسل التسليمات إلى مدير البرنامج مباشرة)</label>
+      <p class="studio-hint" style="margin-top:6px;">عند ترك الخيار دون تحديد يمر كل تسليم على مراجع الجودة. وعند تحديده يُقبل التسليم تلقائيًا ويظهر في صفحة التسليم. يمكنك تغييره لاحقًا.</p>
     </div>
 
     <div class="studio-field" id="t-deadline-mount"></div>
 
     <div class="studio-card" style="background:var(--studio-surface-2); padding:14px; margin-bottom:18px;">
-      <h3 style="margin:0 0 10px;">نظام التاسك</h3>
+      <h3 style="margin:0 0 10px;">نظام المهمة</h3>
       <div class="studio-grid cols-2">
         <div class="studio-field" style="margin:0;">
-          <label for="t-script-mode">السكريبت</label>
+          <label for="t-script-mode">النص</label>
           <select id="t-script-mode">
-            <option value="shared" selected>سكريبت واحد لكل الأعضاء</option>
+            <option value="shared" selected>نص واحد لجميع الأعضاء</option>
             <option value="per_person">سكريبت مختلف لكل عضو</option>
           </select>
-          <p class="studio-hint" style="margin-top:6px;">في الخيار التاني بترفع ملف txt لكل سكريبت، وكل عضو بياخد سكريبت واحد محدش خده قبله.</p>
+          <p class="studio-hint" style="margin-top:6px;">في الخيار الثاني ترفع ملف txt لكل نص، ولكل عضو نص خاص.</p>
         </div>
         <div class="studio-field" style="margin:0;">
           <label for="t-identity-mode">هوية العضو</label>
           <select id="t-identity-mode">
-            <option value="names" selected>أسامي مستعارة (ملف واحد)</option>
+            <option value="names" selected>أسماء مستعارة (ملف واحد)</option>
             <option value="codes">أكواد (قايمة للولاد وقايمة للبنات)</option>
             <option value="real">الأسامي الحقيقية للأعضاء (من حسابهم)</option>
           </select>
-          <p class="studio-hint" style="margin-top:6px;">الكود بيظهر على الملفات المسلّمة بدل الاسم المستعار، والعضو بيشوف أكواد نوعه بس.</p>
-          <p class="studio-hint" style="margin-top:6px;">الأسامي الحقيقية: مفيش ملف ترفعه. اسم الملف بيطلع باسم العضو بالإنجليزي ونوعه وسنّه وفئته العمرية من حسابه.</p>
+          <p class="studio-hint" style="margin-top:6px;">يظهر الرمز على الملفات المسلّمة بدل الاسم المستعار، ويرى العضو رموز نوعه فقط.</p>
+          <p class="studio-hint" style="margin-top:6px;">الأسماء الحقيقية: لا ملف للرفع. يُؤخذ اسم الملف من بيانات حساب العضو.</p>
         </div>
       </div>
-      <label class="fb-check" style="margin-top:12px;"><input type="checkbox" id="t-direct"> نشر مباشر من غير قائد فريق (العضو بيدخل على التاسك على طول)</label>
+      <label class="fb-check" style="margin-top:12px;"><input type="checkbox" id="t-direct"> نشر مباشر دون قائد فريق (يدخل العضو على المهمة مباشرة)</label>
     </div>
 
     <div class="studio-card" style="background:var(--studio-surface-2); padding:14px; margin-bottom:18px;">
       <h3 style="margin:0 0 4px;">العدد المطلوب</h3>
-      <p class="studio-hint" style="margin:0 0 12px;">كام ولد وكام بنت التاسك ده محتاجاهم. لما العدد يخلص بيظهر "تم الاكتفاء". لو سبتهم كلهم 0 تبقى التاسك من غير حد.</p>
+      <p class="studio-hint" style="margin:0 0 12px;">حدد العدد المطلوب من الذكور والإناث. الأصفار جميعها تعني عدم طلب أحد.</p>
       <label class="fb-check" style="margin-bottom:10px;"><input type="checkbox" id="t-brackets"> تفعيل الفئات العمرية (أطفال / بالغين / كبار السن) وتحديد عدد لكل فئة</label>
       <label class="fb-check" id="per-leader-toggle" style="margin-bottom:10px;"><input type="checkbox" id="t-per-leader"> تحديد العدد لكل قائد فريق على حدة (ولاد وبنات لكل قائد فريق)</label>
       <div id="quota-inputs"></div>
-      <p class="studio-hint hidden" id="per-leader-total-hint" style="margin:0;">العدد الإجمالي للتاسك = مجموع الأعداد اللي هتحددها لكل قائد فريق تحت (في خانة "حصة كل قائد فريق").</p>
+      <p class="studio-hint hidden" id="per-leader-total-hint" style="margin:0;">إجمالي المهمة هو مجموع حصص قادة الفرق أدناه.</p>
     </div>
 
     <div class="studio-field">
       <label for="t-idle">مهلة الجلسة الساكتة</label>
       <select id="t-idle"></select>
-      <p class="studio-hint" style="margin-top:6px;">بعد المدة دي من غير ما العضو يرفع أي تسجيل، الجلسة بتتسحب والاسم والمكان بيرجعوا متاحين، والتسجيلات اللي رفعها بتتمسح.</p>
+      <p class="studio-hint" style="margin-top:6px;">إذا لم يرفع العضو تسجيلًا خلال المدة تُسحب الجلسة ويُتاح الاسم.</p>
     </div>
 
     <div class="studio-grid cols-2">
@@ -137,12 +137,12 @@
           <option value="12" selected>12 ساعة</option>
           <option value="24">24 ساعة</option>
         </select>
-        <p class="studio-hint" style="margin-top:6px;">الوقت اللي العضو بياخده يعيد التسجيلات المرفوضة.</p>
+        <p class="studio-hint" style="margin-top:6px;">المهلة المتاحة للعضو لإعادة التسجيلات المرفوضة.</p>
       </div>
       <div class="studio-field" id="ref-audio-field">
         <label>السامبلات الصوتية</label>
         <label class="fb-check"><input type="checkbox" id="t-ref-audio" checked> الجمل ليها سامبل صوتي مرجعي</label>
-        <p class="studio-hint" style="margin-top:6px;">شيل العلامة لو الجمل طويلة أو من غير سامبل.</p>
+        <p class="studio-hint" style="margin-top:6px;">أزل العلامة إذا كانت الجمل طويلة أو دون عينة صوتية.</p>
       </div>
     </div>
 
@@ -172,7 +172,7 @@
           <option value="wav" selected>WAV</option>
           <option value="mp3">MP3</option>
         </select>
-        <p class="studio-hint" style="margin-top:6px;">يفضّل WAV لداتا التدريب (بدون ضغط). MP3 بيضيّع جزء من جودة الصوت.</p>
+        <p class="studio-hint" style="margin-top:6px;">يُفضَّل WAV لبيانات التدريب (دون ضغط)، إذ يفقد MP3 جزءًا من جودة الصوت.</p>
       </div>
       <div class="studio-field">
         <label for="t-channels">القناة (Channel)</label>
@@ -184,28 +184,28 @@
     </div>
 
     <div class="studio-field" id="leaders-field">
-      <label>قادة الفرق المسموح لهم بالتاسك ده (تقدر تضيف قادة فرق بعد كده)</label>
+      <label>قادة الفرق المصرح لهم بهذه المهمة (يمكنك الإضافة لاحقًا)</label>
       <div id="leaders-picker" class="studio-card" style="background:var(--studio-surface-2); padding:12px; max-height:260px; overflow-y:auto;">
         <p class="studio-hint">جاري تحميل قادة الفرق...</p>
       </div>
-      <p class="studio-hint">علّم على كل قائد فريق عايز يشتغل على التاسك ده. التاسك محتاج قائد فريق واحد على الأقل عشان تتنشر.</p>
+      <p class="studio-hint">حدد قادة الفرق المشاركين. يلزم قائد فريق واحد على الأقل لنشر المهمة.</p>
     </div>
 
     <div class="studio-card hidden" id="per-leader-card" style="background:var(--studio-surface-2); padding:14px; margin-bottom:18px;">
       <h3 style="margin:0 0 4px;">حصة كل قائد فريق</h3>
-      <p class="studio-hint" style="margin:0 0 12px;">اكتب لكل قائد فريق كام ولد وكام بنت (وكل فئة عمرية لو مفعّلة) يقدر يجيبهم. لو قائد فريق وصل لعدده، الأعضاء اللي بيدخلوا بكوده هيشوفوا "تم الاكتفاء" لحد ما ترفع عدده. الصفر معناه إن النوع ده مش مطلوب من قائد الفريق ده.</p>
+      <p class="studio-hint" style="margin:0 0 12px;">حدد الحصة لكل قائد فريق. عند اكتمالها يظهر للأعضاء «تم الاكتفاء». الصفر يعني عدم الطلب.</p>
       <div id="leader-quota-inputs"></div>
     </div>
 
     <p class="studio-error" id="step1-error"></p>
-    <button class="studio-btn studio-btn-primary studio-btn-block" id="step1-btn">التالي: رفع السكريبت</button>
+    <button class="studio-btn studio-btn-primary studio-btn-block" id="step1-btn">التالي: رفع النص</button>
   </div>
 
   <!-- STEP 2: upload script + per-sentence reference audio -->
   <div class="studio-card hidden" id="step-2">
     <div class="studio-eyebrow">خطوة 2 من 3</div>
-    <h1 class="studio-title">السكريبت والسامبلات الصوتية</h1>
-    <p class="studio-subtitle">ارفع ملف txt فيه كل جملة في سطر لوحدها. بعد ما يترفع، تقدر تضيف سامبل صوتي مرجعي لكل جملة (اختياري).</p>
+    <h1 class="studio-title">النص والسامبلات الصوتية</h1>
+    <p class="studio-subtitle">ارفع ملف txt، كل جملة في سطر. يمكنك بعدها إضافة عينة مرجعية لكل جملة (اختياري).</p>
 
     <div id="script-shared-box">
       <div class="studio-field">
@@ -217,14 +217,14 @@
     </div>
 
     <div id="script-multi-box" class="hidden">
-      <p class="studio-subtitle">اختار كل ملفات السكريبتات مرة واحدة. كل ملف txt = سكريبت واحد، وكل سطر فيه جملة. الترتيب حسب اسم الملف (script1 قبل script2 قبل script10).</p>
+      <p class="studio-subtitle">اختر جميع ملفات النصوص دفعة واحدة. كل ملف txt = سكريبت واحد، وكل سطر فيه جملة. الترتيب حسب اسم الملف (script1 قبل script2 قبل script10).</p>
       <div class="studio-field">
-        <label for="t-scripts-for">السكريبتات دي لمين؟</label>
+        <label for="t-scripts-for">لمن هذه النصوص؟</label>
         <select id="t-scripts-for">
           <option value="any" selected>أي عضو (ولاد وبنات)</option>
           <option value="split">مقسّمة: سكريبتات للولاد وسكريبتات للبنات</option>
         </select>
-        <p class="studio-hint" style="margin-top:6px;">لو قسّمتهم، الولد بياخد سكريبت من سكريبتات الولاد بس، والبنت من سكريبتات البنات بس. وتقدر تغيّر نوع أي سكريبت بعد كده من صفحة تعديل التاسك.</p>
+        <p class="studio-hint" style="margin-top:6px;">عند التقسيم يحصل كل عضو على نص من نوعه، ويمكنك تغيير النوع من تعديل المهمة.</p>
       </div>
       <div id="scripts-any-box" class="studio-field">
         <label for="t-scripts-files">ملفات السكريبتات (.txt)</label>
@@ -248,7 +248,7 @@
     <hr style="border:none; border-top:1px solid var(--studio-border); margin:22px 0;">
     <div id="identity-names-box">
       <h3 style="margin-top:0;">قائمة الأسامي المستعارة</h3>
-      <p class="studio-subtitle">ملف txt منفصل، فيه كل اسم مستعار في سطر لوحده — ده اللي الأعضاء هيختاروا منه (كل اسم بيتحجز لحظة ما يتختار).</p>
+      <p class="studio-subtitle">ملف txt يضم اسمًا مستعارًا في كل سطر، ويُحجز الاسم عند اختياره.</p>
       <div class="studio-field">
         <label for="t-names-file">ملف الأسامي (.txt)</label>
         <input type="file" id="t-names-file" accept=".txt">
@@ -260,8 +260,8 @@
 
     <div id="identity-codes-box" class="hidden">
       <h3 style="margin-top:0;">قوايم الأكواد</h3>
-      <p class="studio-subtitle">كل كود في سطر لوحده. العضو بيشوف أكواد نوعه بس (ولد أو بنت). مينفعش كود يتكرر، ولا يبقى في أكتر من قايمة. كل كود بيتحجز لحظة ما يتختار.</p>
-      <label class="fb-check hidden" id="codes-split-row" style="margin-bottom:12px;"><input type="checkbox" id="t-codes-split"> الأكواد مقسّمة كمان حسب الفئة العمرية (أطفال / بالغين / كبار سن)</label>
+      <p class="studio-subtitle">رمز في كل سطر، دون تكرار. يرى العضو رموز نوعه فقط، ويُحجز الرمز عند اختياره.</p>
+      <label class="fb-check hidden" id="codes-split-row" style="margin-bottom:12px;"><input type="checkbox" id="t-codes-split"> الرموز مقسمة أيضًا حسب الفئة العمرية (أطفال / بالغون / كبار سن)</label>
       <div id="codes-plain-box" class="studio-grid cols-2">
         <div class="studio-field">
           <label for="t-codes-male">أكواد الولاد (.txt)</label>
@@ -273,7 +273,7 @@
         </div>
       </div>
       <div id="codes-split-box" class="hidden">
-        <p class="studio-hint" style="margin:0 0 8px;">ارفع قايمة لكل فئة محتاجها (مش لازم كلها). العضو بيشوف أكواد نوعه وفئته العمرية بس.</p>
+        <p class="studio-hint" style="margin:0 0 8px;">ارفع قائمة لكل فئة تحتاجها. يرى العضو رموز نوعه وفئته العمرية فقط.</p>
         <div class="studio-grid cols-3">
           <div class="studio-field"><label for="t-codes-male_child">ولاد — أطفال (.txt)</label><input type="file" id="t-codes-male_child" accept=".txt"></div>
           <div class="studio-field"><label for="t-codes-male_adult">ولاد — بالغين (.txt)</label><input type="file" id="t-codes-male_adult" accept=".txt"></div>
@@ -399,7 +399,7 @@
     const groups = scriptsSplit()
       ? [["male", document.getElementById("t-scripts-files-male").files], ["female", document.getElementById("t-scripts-files-female").files]].filter(([, f]) => f.length)
       : [["any", document.getElementById("t-scripts-files").files]].filter(([, f]) => f.length);
-    if (!groups.length) { errorBox.textContent = "اختار ملفات txt الأول."; errorBox.style.display = "block"; return; }
+    if (!groups.length) { errorBox.textContent = "اختر ملفات txt أولًا."; errorBox.style.display = "block"; return; }
     const btn = document.getElementById("scripts-upload-btn");
     btn.disabled = true; btn.textContent = "جاري الرفع...";
     try {
@@ -415,7 +415,7 @@
       }
       scriptsUploaded = result.scriptCount;
       const g = result.byGender || { male: 0, female: 0, any: 0 };
-      successBox.innerHTML = `<span>✓ اترفع عدد السكريبتات:</span> <span dir="ltr">${result.scriptCount}</span>` +
+      successBox.innerHTML = `<span>✓ عدد النصوص المرفوعة:</span> <span dir="ltr">${result.scriptCount}</span>` +
         (g.male || g.female ? ` • <span>ولاد</span> <span dir="ltr">${g.male}</span> • <span>بنات</span> <span dir="ltr">${g.female}</span>` + (g.any ? ` • <span>أي حد</span> <span dir="ltr">${g.any}</span>` : "") : "");
       successBox.style.display = "block";
       maybeEnableStep2();
@@ -438,14 +438,14 @@
     const wanted = codesSplit() ? CODE_KEYS.filter((k) => k.includes("_")) : ["male", "female"];
     const lists = {};
     wanted.forEach((k) => { const f = document.getElementById("t-codes-" + k).files[0]; if (f) lists[k] = f; });
-    if (!Object.keys(lists).length) { errorBox.textContent = "اختار قايمة أكواد واحدة على الأقل."; errorBox.style.display = "block"; return; }
+    if (!Object.keys(lists).length) { errorBox.textContent = "اختر قائمة رموز واحدة على الأقل."; errorBox.style.display = "block"; return; }
     const btn = document.getElementById("codes-upload-btn");
     btn.disabled = true; btn.textContent = "جاري الرفع...";
     try {
       const r = await NMStudio.apiUploadCodes(createdTask.id, lists, "replace");
       codesUploaded = r.male + r.female > 0;
       const part = (label, n, by) => `<span>${label}</span> <span dir="ltr">${n}</span>` + (by ? ` (<span>أطفال</span> <span dir="ltr">${by.child}</span> • <span>بالغين</span> <span dir="ltr">${by.adult}</span> • <span>كبار سن</span> <span dir="ltr">${by.elderly}</span>)` : "");
-      successBox.innerHTML = `<span>✓ اترفعت الأكواد:</span> ` + part("ولاد", r.male, r.byBracket && r.byBracket.male) + ` • ` + part("بنات", r.female, r.byBracket && r.byBracket.female);
+      successBox.innerHTML = `<span>✓ رُفعت الرموز:</span> ` + part("ولاد", r.male, r.byBracket && r.byBracket.male) + ` • ` + part("بنات", r.female, r.byBracket && r.byBracket.female);
       successBox.style.display = "block";
       maybeEnableStep2();
     } catch (err) {
@@ -460,17 +460,17 @@
     const successBox = document.getElementById("names-success");
     errorBox.style.display = "none"; successBox.style.display = "none";
     if (!createdTask) {
-      errorBox.textContent = "لازم تخلّص خطوة 1 الأول.";
+      errorBox.textContent = "أكمل الخطوة 1 أولًا.";
       errorBox.style.display = "block";
       return;
     }
     const file = document.getElementById("t-names-file").files[0];
-    if (!file) { errorBox.textContent = "اختار ملف txt الأول."; errorBox.style.display = "block"; return; }
+    if (!file) { errorBox.textContent = "اختر ملف txt أولًا."; errorBox.style.display = "block"; return; }
     const btn = document.getElementById("names-upload-btn");
     btn.disabled = true; btn.textContent = "جاري الرفع...";
     try {
       const result = await NMStudio.apiUploadFakeNames(createdTask.id, file);
-      successBox.textContent = `✓ اترفع ${result.nameCount} اسم بنجاح`;
+      successBox.textContent = `✓ رُفع ${result.nameCount} اسم بنجاح`;
       successBox.style.display = "block";
       namesUploaded = true;
       maybeEnableStep2();
@@ -488,7 +488,7 @@
       const leaders = (await NMStudio.apiGetLeaders()).filter(l => l.is_active !== false);
       leadersCache = leaders;
       if (!leaders.length) {
-        wrap.innerHTML = `<p class="studio-hint mb-0">لسه مفيش أي قائد فريق عمل حساب في الاستوديو.</p>`;
+        wrap.innerHTML = `<p class="studio-hint mb-0">لم ينشئ أي قائد فريق حسابًا في الاستوديو بعد.</p>`;
         return;
       }
       wrap.innerHTML = leaders.map(l => `
@@ -541,7 +541,7 @@
     const keep = {}; box.querySelectorAll("input").forEach(i => { keep[i.closest("[data-leader]").dataset.leader + "#" + i.dataset.k] = i.value; });
     const ticked = Array.from(document.querySelectorAll(".leader-checkbox:checked")).map(c => c.value);
     const leaders = leadersCache.filter(l => ticked.includes(l.id));
-    if (!leaders.length) { box.innerHTML = `<p class="studio-hint mb-0">علّم على قائد فريق واحد على الأقل من القايمة اللي فوق وهيظهر هنا عدده.</p>`; return; }
+    if (!leaders.length) { box.innerHTML = `<p class="studio-hint mb-0">حدد قائد فريق من القائمة أعلاه ليظهر عدده هنا.</p>`; return; }
     const brackets = document.getElementById("t-brackets").checked;
     const val = (lid, k) => (lid + "#" + k in keep ? keep[lid + "#" + k] : 0);
     box.innerHTML = leaders.map(l => {
@@ -580,7 +580,7 @@
     const title = document.getElementById("t-title").value.trim();
     const leaderIds = Array.from(document.querySelectorAll(".leader-checkbox:checked")).map(c => c.value);
     if (!title) {
-      errorBox.textContent = "اكتب اسم التاسك.";
+      errorBox.textContent = "اكتب اسم المهمة.";
       errorBox.style.display = "block";
       return;
     }
@@ -598,7 +598,7 @@
     }
     const leaderQuotas = perLeaderOn() ? collectLeaderQuotas() : null;
     if (leaderQuotas) {
-      if (!leaderIds.length) { errorBox.textContent = "علّم على قائد فريق واحد على الأقل عشان تحدد حصته."; errorBox.style.display = "block"; return; }
+      if (!leaderIds.length) { errorBox.textContent = "حدد قائد فريق واحدًا على الأقل لتعيين حصته."; errorBox.style.display = "block"; return; }
       if (!leaderQuotas.some(l => l.quotas.some(q => q.max > 0))) {
         errorBox.textContent = "اكتب عدد أكبر من صفر لقائد الفريق واحد على الأقل، أو شيل خيار \"لكل قائد فريق على حدة\".";
         errorBox.style.display = "block";
@@ -619,7 +619,7 @@
     }
     const commissionText = document.getElementById("t-commission").value.trim().replace(/^\$/, "").trim();
     if (commissionText && !NMPrice.valid(commissionText)) {
-      errorBox.textContent = "العمولة لازم تكون رقم أكبر من صفر.";
+      errorBox.textContent = "يجب أن تكون العمولة رقمًا أكبر من صفر.";
       errorBox.style.display = "block";
       return;
     }
@@ -676,7 +676,7 @@
       errorBox.textContent = err.message;
       errorBox.style.display = "block";
     } finally {
-      btn.disabled = false; btn.textContent = "التالي: رفع السكريبت";
+      btn.disabled = false; btn.textContent = "التالي: رفع النص";
     }
   });
 
@@ -684,12 +684,12 @@
     const errorBox = document.getElementById("script-error");
     errorBox.style.display = "none";
     if (!createdTask) {
-      errorBox.textContent = "لازم تخلّص خطوة 1 (بيانات التاسك) الأول قبل رفع السكريبت.";
+      errorBox.textContent = "أكمل الخطوة 1 (بيانات المهمة) قبل رفع النص.";
       errorBox.style.display = "block";
       return;
     }
     const file = document.getElementById("t-script-file").files[0];
-    if (!file) { errorBox.textContent = "اختار ملف txt الأول."; errorBox.style.display = "block"; return; }
+    if (!file) { errorBox.textContent = "اختر ملف txt أولًا."; errorBox.style.display = "block"; return; }
     const btn = document.getElementById("script-upload-btn");
     btn.disabled = true; btn.textContent = "جاري الرفع...";
     try {
@@ -707,7 +707,7 @@
 
   function renderSamples() {
     const wrap = document.getElementById("samples-list");
-    wrap.innerHTML = `<p class="studio-hint" style="margin-bottom:10px;">اتحمّل ${currentSamples.length} جملة. تقدر تضيف سامبل صوتي مرجعي لكل واحدة لوحدها، أو تحدّد كذا جملة بتاخد نفس السامبل وترفعه مرة واحدة من الشريط اللي فوق:</p>` +
+    wrap.innerHTML = `<p class="studio-hint" style="margin-bottom:10px;">حُمِّلت ${currentSamples.length} جملة. أضف عينة مرجعية لكل جملة، أو حدد عدة جمل لعينة واحدة:</p>` +
       currentSamples.map((s, i) => `
         <div class="studio-card" style="padding:14px; margin-bottom:10px; display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;">
           <label style="display:flex; align-items:center; gap:10px; cursor:pointer;">
@@ -799,14 +799,14 @@
       <p><strong>الهوية:</strong> <span>${isReal() ? "أسامي حقيقية" : isCodes() ? "أكواد" : "أسامي مستعارة"}</span>${createdTask.direct ? ` • <span>نشر مباشر من غير قائد فريق</span>` : ""}</p>
       <p><strong>مهلة إعادة التسجيل:</strong> ${createdTask.rework_hours} ساعة</p>
       <p><strong>مهلة الجلسة الساكتة:</strong> ${createdTask.idle_hours || 8} ساعة</p>
-      <p><strong>سعر التاسك:</strong> ${NMPrice.num(createdTask.price_usd) !== null ? `<b dir="ltr">${NMPrice.fmt(createdTask.price_usd)}</b>` : "<span>مفيش سعر</span>"}</p>
-      <p><strong>الديدلاين:</strong> ${(() => { const dl = NMDeadline.readForm("t"); return dl.on && dl.iso ? `<span dir="ltr">${new Date(dl.iso).toLocaleString([], { dateStyle: "medium", timeStyle: "short" })}</span>` : "<span>مفيش ديدلاين</span>"; })()}</p>
-      <p><strong>مراجعة الجودة:</strong> ${createdTask.skip_qa === true ? "<span>من غير مراجعة الجودة — التسليمات بتروح لمدير البرنامج على طول</span>" : "<span>التسليمات بتعدّي على مراجع الجودة الأول</span>"}</p>
+      <p><strong>سعر التاسك:</strong> ${NMPrice.num(createdTask.price_usd) !== null ? `<b dir="ltr">${NMPrice.fmt(createdTask.price_usd)}</b>` : "<span>لا يوجد سعر</span>"}</p>
+      <p><strong>الديدلاين:</strong> ${(() => { const dl = NMDeadline.readForm("t"); return dl.on && dl.iso ? `<span dir="ltr">${new Date(dl.iso).toLocaleString([], { dateStyle: "medium", timeStyle: "short" })}</span>` : "<span>لا يوجد موعد نهائي</span>"; })()}</p>
+      <p><strong>مراجعة الجودة:</strong> ${createdTask.skip_qa === true ? "<span>دون مراجعة الجودة: تُرسل التسليمات إلى مدير البرنامج مباشرة</span>" : "<span>تمر التسليمات على مراجع الجودة أولًا</span>"}</p>
       <p><strong>تعليمات للعضو:</strong> ${createdTask.instructions ? "فيه" : "مفيش"}</p>
       <p><strong>كلمة سر التاسك:</strong> ${createdTask.password_protected ? `<span>مفعّلة</span> <b dir="ltr" class="studio-code">${escapeHtml(createdPassword)}</b>` : "<span>مفيش</span>"}</p>
       <p class="mb-0"><strong>الإعدادات:</strong> ${createdTask.recording_settings.sampleRate}Hz, ${createdTask.recording_settings.bitDepth}bit, ${createdTask.recording_settings.format.toUpperCase()}, ${createdTask.recording_settings.channels}</p>
       <div id="add-leader-box" class="${leaderCount || createdTask.direct ? "hidden" : ""}" style="margin-top:14px;">
-        <p class="studio-error" style="display:block;">التاسك لسه من غير قائد فريق. اختار قائد فريق واحد على الأقل قبل النشر.</p>
+        <p class="studio-error" style="display:block;">المهمة بلا قائد فريق حتى الآن. اختر قائد فريق واحد على الأقل قبل النشر.</p>
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
           <select id="add-leader-select" style="flex:1; min-width:180px;">${leadersCache.map(l => `<option value="${l.id}">${l.leader_code} — ${escapeHtml(l.name)}</option>`).join("")}</select>
           <button type="button" class="studio-btn studio-btn-secondary" id="add-leader-btn">إضافة قائد الفريق</button>
@@ -851,5 +851,6 @@
 
   window.uploadSampleAudio = uploadSampleAudio;
 </script>
+<script src="js/publish-ux.js"></script>
 </body>
 </html>

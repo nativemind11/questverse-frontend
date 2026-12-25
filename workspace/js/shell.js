@@ -126,10 +126,10 @@
   // clearer menu names + group titles
   (function (names) {
     for (var k in names) T[k] = LANGS.map(function (l) { return l === "ar" ? names[k][0] : names[k][1]; });
-  })({ gWork: ["الشغل", "Work"], gManage: ["الإدارة", "Manage"], gAccount: ["حسابي", "Account"],
-       dashboard: ["لوحة المتابعة", "Overview"], newQuest: ["إضافة تاسك", "New task"], delivery: ["التسليمات", "Deliveries"],
+  })({ gWork: ["العمل", "Work"], gManage: ["الإدارة", "Manage"], gAccount: ["حسابي", "Account"],
+       dashboard: ["لوحة المتابعة", "Overview"], newQuest: ["إضافة مهمة", "New task"], delivery: ["التسليمات", "Deliveries"],
        feedback: ["ملاحظات المراجعة", "Feedback"], acceptance: ["اعتماد التسجيلات", "Approvals"], reviews: ["قائمة المراجعة", "Review queue"],
-       myWork: ["تاسكاتي", "My tasks"], quests: ["تاسكات متاحة", "Available tasks"] });
+       myWork: ["مهامي", "My tasks"], quests: ["المهام المتاحة", "Available tasks"] });
   var ICON = { home: "M3 11l9-8 9 8M5 10v10h14V10", dashboard: "M4 4h7v7H4zM13 4h7v4h-7zM13 11h7v9h-7zM4 14h7v6H4z",
     newQuest: "M12 5v14M5 12h14", delivery: "M12 3v12M7 10l5 5 5-5M4 20h16", feedback: "M4 5h16v11H9l-5 4z",
     acceptance: "M4 12l5 5L20 6", reviews: "M4 12l5 5L20 6", myWork: "M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zM6 11a6 6 0 0 0 12 0M12 17v4",
@@ -323,7 +323,7 @@
     var links = wrap.querySelectorAll('a[href^="recording.html?session="]'), now = document.getElementById("now-card");
     if (!links.length) { if (now) now.remove(); return; }
     if (!now) { now = document.createElement("a"); now.id = "now-card"; tabs.parentNode.insertBefore(now, tabs); }
-    var text = ar() ? "المطلوب منك دلوقتي: " + links.length + " تاسك لسه ما خلصش. كمّل التسجيل"
+    var text = ar() ? "بانتظارك: " + links.length + " مهمة غير مكتملة. متابعة التسجيل"
                     : "Needs you now: " + links.length + " unfinished task(s). Continue recording";
     if (now.textContent !== text) now.textContent = text;
     now.href = links[0].getAttribute("href");
@@ -351,7 +351,7 @@
       var cell = r.children[2], k = cell ? cell.textContent.trim() : "";
       if (k) counts[k] = (counts[k] || 0) + 1;
     });
-    var data = [[document.documentElement.lang === "ar" ? "كل التاسكات" : "All tasks", rows.length]]
+    var data = [[document.documentElement.lang === "ar" ? "جميع المهام" : "All tasks", rows.length]]
       .concat(Object.keys(counts).map(function (k) { return [k, counts[k]]; }));
     var key = JSON.stringify(data);
     if (!bar) { bar = document.createElement("div"); bar.id = "admin-summary"; wrap.parentNode.insertBefore(bar, wrap); }

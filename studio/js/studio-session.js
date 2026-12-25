@@ -6,7 +6,7 @@
   var C = window.QV_CONFIG || {};
   var API = window.STUDIO_CONFIG.apiBase;
   var SK = "qv.session", MK = "qv.studio.me";
-  var NET = "تعذر الاتصال بالسيرفر. اتأكد من اتصالك بالنت وحاول تاني.";
+  var NET = "تعذر الاتصال بالخادم. يُرجى التحقق من الإنترنت والمحاولة مجددًا.";
   var HOME = { head_leader: "dashboard-head-leader.html", leader: "dashboard-leader.html", qa: "dashboard-qa.html", talent: "talent-dashboard.html" };
   var NEEDS = {
     "dashboard-head-leader.html": "head_leader", "publish-task.html": "head_leader", "edit-task.html": "head_leader",
@@ -76,7 +76,7 @@
     }
     var a = await token();
     if (a.retry) throw new TypeError(NET);
-    if (a.dead) return new Response(JSON.stringify({ error: "الجلسة انتهت. سجّل دخول تاني.", code: "session_expired" }), { status: 401, headers: { "Content-Type": "application/json" } });
+    if (a.dead) return new Response(JSON.stringify({ error: "انتهت الجلسة. يُرجى تسجيل الدخول مجددًا.", code: "session_expired" }), { status: 401, headers: { "Content-Type": "application/json" } });
     var res = await send(a.token);
     if (res.status === 401 && a.token) {      // one forced renewal before giving up (device clock off, key rotated)
       var body = null;

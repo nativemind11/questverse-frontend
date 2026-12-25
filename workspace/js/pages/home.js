@@ -22,7 +22,7 @@ QVU.boot(async function () {
     // quick actions under the greeting
     var ar = document.documentElement.lang === "ar", S = QV.C.studioPath || "../studio/";
     QVU.$(".page-head > div").insertAdjacentHTML("beforeend", '<div class="home-actions">' +
-      (QV.C.studioReady ? '<a class="btn btn-primary" href="' + esc(S + "publish-task.html") + '">' + (ar ? "إضافة تاسك" : "New task") + "</a>" : "") +
+      (QV.C.studioReady ? '<a class="btn btn-primary" href="' + esc(S + "publish-task.html") + '">' + (ar ? "إضافة مهمة" : "New task") + "</a>" : "") +
       '<a class="btn btn-ghost" href="invitations.html">' + (ar ? "دعوة أعضاء" : "Invite people") + "</a></div>");
     side.innerHTML = '<div class="grid" style="grid-template-columns:1fr">' + studioCard + "</div>";
     var now = encodeURIComponent(new Date().toISOString());

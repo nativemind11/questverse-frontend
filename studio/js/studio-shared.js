@@ -16,7 +16,7 @@
   // fetch() that turns a dead network into a readable message instead of the browser's "Failed to fetch"
   async function safeFetch(url, opts) {
     try { return await QVS.authFetch(url, opts); }
-    catch (_) { throw new Error("تعذر الاتصال بالسيرفر. اتأكد من اتصالك بالنت وحاول تاني."); }
+    catch (_) { throw new Error("تعذر الاتصال بالخادم. يُرجى التحقق من الإنترنت والمحاولة مجددًا."); }
   }
 
   async function apiFetch(path, options = {}) {
@@ -28,7 +28,7 @@
       try {
         res = await QVS.authFetch(`${API_BASE_URL}${path}`, { ...options, headers });
       } catch (err) {
-        throw new Error("تعذر الاتصال بالسيرفر. اتأكد من اتصالك بالنت وحاول تاني.");
+        throw new Error("تعذر الاتصال بالخادم. يُرجى التحقق من الإنترنت والمحاولة مجددًا.");
       }
       data = null;
       try { data = await res.json(); } catch (_) {}
@@ -93,7 +93,7 @@
     // same natural order the server uses (script2 before script10), so positions stay in the right order across parts
     const list = Array.from(files).sort((a, b) => String(a.name).localeCompare(String(b.name), "en", { numeric: true, sensitivity: "base" }));
     const tooBig = list.find((f) => f.size > SCRIPT_MAX_FILE_BYTES);
-    if (tooBig) throw new Error("ملف السكريبت \"" + tooBig.name + "\" حجمه كبير أوي. قسّمه لملفات أصغر.");
+    if (tooBig) throw new Error("ملف النص \"" + tooBig.name + "\" حجمه كبير أوي. قسّمه لملفات أصغر.");
     const parts = [];
     let cur = [], curBytes = 0;
     for (const f of list) {

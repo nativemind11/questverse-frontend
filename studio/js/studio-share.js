@@ -62,15 +62,15 @@
 
     var tasksPath = "tasks.html" + (code ? "?leader=" + encodeURIComponent(code) : "");
     // Accounts are made in the Workspace. A leader's link carries his TEAM code (added below once it is read).
-    var signup = { label: "رابط إنشاء حساب للأعضاء", url: abs("../workspace/signup.html"), msg: "اعمل حساب على Studio عشان تبدأ تسجّل:" };
+    var signup = { label: "رابط إنشاء حساب للأعضاء", url: abs("../workspace/signup.html"), msg: "أنشئ حسابًا في Studio لبدء التسجيل:" };
 
     var card = el("div", { className: "studio-card" }, "margin-bottom:18px;");
     card.appendChild(el("h3", { textContent: " روابط للأعضاء" }, "margin-top:0;"));
     card.appendChild(el("p", {
       className: "studio-subtitle",
       textContent: code
-        ? "ابعت الروابط دي للأعضاء. فيها كود قائد الفريق بتاعك تلقائيًا، فالعضو بيبدأ بيه من غير ما يختار."
-        : "ابعت الروابط دي للأعضاء عشان يعملوا حساب، وبعدها يختاروا تاسك وكود قائد الفريق."
+        ? "أرسل الروابط للأعضاء، فهي تتضمن رمز قائد فريقك تلقائيًا."
+        : "أرسل الروابط للأعضاء لإنشاء حساباتهم ثم اختيار مهمة ورمز قائد الفريق."
     }, "margin-bottom:0;"));
 
     var signupRow = row(signup);

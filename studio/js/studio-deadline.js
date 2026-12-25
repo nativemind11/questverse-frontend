@@ -113,8 +113,8 @@
     if (mode === "date") {
       var v = $(p + "-dl-at").value;
       var d = v ? new Date(v) : null;     // "YYYY-MM-DDTHH:mm" is read in the device's own time zone
-      if (!d || !isFinite(d.getTime())) return { on: true, iso: null, error: "اختار تاريخ ووقت الديدلاين." };
-      if (d.getTime() <= Date.now()) return { on: true, iso: null, error: "ميعاد الديدلاين لازم يكون في المستقبل." };
+      if (!d || !isFinite(d.getTime())) return { on: true, iso: null, error: "اختر تاريخ الموعد النهائي ووقته." };
+      if (d.getTime() <= Date.now()) return { on: true, iso: null, error: "يجب أن يكون الموعد النهائي في المستقبل." };
       return { on: true, iso: d.toISOString(), error: null };
     }
     var n = Number($(p + "-dl-n").value), unit = $(p + "-dl-unit").value;
@@ -131,7 +131,7 @@
       document.querySelector('input[name="' + p + '-dl-mode"][value="date"]').checked = true;
       $(p + "-dl-at").value = localValue(d);
       setNote(p, d.getTime() <= Date.now()
-        ? "الديدلاين ده خلص، فالتاسك مش ظاهر للأعضاء. غيّر الميعاد لوقت جاي وهترجع تظهر تاني."
+        ? "انتهى الموعد فأصبحت المهمة مخفية. حدد موعدًا لاحقًا لإظهارها."
         : "الديدلاين الحالي: " + when(iso));
     } else {
       document.querySelector('input[name="' + p + '-dl-mode"][value="after"]').checked = true;

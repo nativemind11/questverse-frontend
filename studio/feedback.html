@@ -85,7 +85,7 @@
 <main class="studio-shell wide">
   <div class="studio-eyebrow">لوحة مدير البرنامج</div>
   <h1 class="studio-title">فيدباك الشركة</h1>
-  <p class="studio-subtitle">تابع الفيدباك اللي بعتّه للأعضاء ملف ملف، وجمّع الريورك اللي خلص وسلّمه للشركة. لرفع ملف فيدباك جديد استخدم تبويب "رفع ملف فيدباك جديد".</p>
+  <p class="studio-subtitle">تابع الملاحظات المرسلة، وجمّع الإعادات المكتملة وسلّمها. للجديد استخدم تبويب الرفع.</p>
 
   <div class="studio-tabs" id="main-tabs">
     <div class="studio-tab active" data-tab="board">الفيدباك الجاري <span id="cnt-board"></span></div>
@@ -109,14 +109,14 @@
 
   <!-- 3) upload a new company feedback file -->
   <section id="tab-new" class="hidden">
-  <p class="studio-subtitle">ارفع ملف الإكسيل اللي الشركة بعتته، وحدّد أنهي عمود فيه الاسم وأرقام التسجيلات ووصف المشكلة. النظام هيلاقي كل عضو وقائد فريقه، ويبعتلهم التسجيلات اللي فيها مشكلة <b>بس</b> للإعادة، وبيبدأ عداد المهلة (<b>بالساعات اللي تحددها</b>). <b>لو العضو مسلّمش في المهلة، الاسم بيتسحب منه ويتاح لعضو تاني على نفس التاسك.</b></p>
+  <p class="studio-subtitle">ارفع ملف Excel الوارد من العميل وحدد أعمدة الاسم والأرقام والمشكلة، لتصل إلى أصحابها. <b>بس</b> للإعادة، وبيبدأ عداد المهلة (<b>بعدد الساعات الذي تحدده</b>). <b>إذا لم يسلّم العضو خلال المهلة، يُسحب منه الاسم ويُتاح لعضو آخر.</b></p>
 
   <div class="studio-card fb-step" id="step-upload">
     <h3>1) الملف</h3>
     <div class="fb-grid">
       <div class="studio-field" style="margin:0;">
         <label for="task-select">التاسك</label>
-        <select id="task-select"><option value="">— اختار التاسك —</option></select>
+        <select id="task-select"><option value="">— اختر المهمة —</option></select>
       </div>
       <div class="studio-field" style="margin:0;">
         <label for="file-input">ملف الشركة (Excel .xlsx أو CSV)</label>
@@ -129,8 +129,8 @@
 
   <div class="studio-card fb-step hidden" id="step-map">
     <h3>2) حدّد الأعمدة</h3>
-    <p class="studio-hint">كل شركة شكل ملفها مختلف، فحدّد بنفسك. اخترتلك الأعمدة اللي شبه المطلوب، عدّلها لو غلط.</p>
-    <p class="studio-hint hidden" id="detect-note" style="color:var(--studio-accent-text);"> النظام عرف الأعمدة من اللي جواها (الأسماء، أسماء الملفات، نصوص الجمل) مش من عناوينها — راجعها قبل المعاينة.</p>
+    <p class="studio-hint">تختلف ملفات العملاء. راجع الأعمدة المقترحة وعدّلها عند الحاجة.</p>
+    <p class="studio-hint hidden" id="detect-note" style="color:var(--studio-accent-text);"> تعرّف النظام على الأعمدة من محتواها. راجعها قبل المعاينة.</p>
     <div class="fb-grid">
       <div class="studio-field" style="margin:0;" id="sheet-field">
         <label for="sheet-select">الشيت</label>
@@ -144,7 +144,7 @@
         <label for="label-col">عمود الاسم أو ملف الـ ZIP</label>
         <select id="label-col"></select>
         <div class="fb-radio">
-          <label><input type="radio" name="label-type" value="smart"> اسم + إضافات (نوع/سن/فئة) — يقارن الاسم بس</label>
+          <label><input type="radio" name="label-type" value="smart"> اسم + إضافات (نوع/سن/فئة) — يُقارن الاسم فقط</label>
           <label><input type="radio" name="label-type" value="fake" checked> اسم مستعار</label>
           <label><input type="radio" name="label-type" value="zip"> اسم ملف ZIP كامل</label>
         </div>
@@ -160,13 +160,13 @@
           <select id="numbers-col"></select>
           <p class="studio-hint" style="margin:4px 0 0;">بيفهم: 3 — 3, 5, 7 — 2-4 — ٣ و ٥ — all</p>
         </div>
-        <p class="studio-hint hidden" id="order-hint" style="margin:6px 0 0;">اسم التسجيل (زي hi_fast_01) مش بيتستخدم كرقم، لأنه غالبًا بيبدأ من 1 جوه كل مجموعة.</p>
+        <p class="studio-hint hidden" id="order-hint" style="margin:6px 0 0;">اسم التسجيل (مثل hi_fast_01) لا يُستخدم رقمًا لتكراره في المجموعات.</p>
         <div id="match-wrap" class="hidden" style="margin-top:8px;">
           <label for="file-col" class="studio-hint" style="display:block; margin:0 0 4px;">عمود اسم الملف (الرقم والسرعة جواه بيحددوا الجملة)</label>
           <select id="file-col"></select>
-          <label for="text-col" class="studio-hint" style="display:block; margin:8px 0 4px;">عمود نص الجملة (زي ما هي في السكريبت بتاعك)</label>
+          <label for="text-col" class="studio-hint" style="display:block; margin:8px 0 4px;">عمود نص الجملة (كما ورد في النص لديك)</label>
           <select id="text-col"></select>
-          <p class="studio-hint" style="margin:6px 0 0;">النظام بيقارن الاسم والجملة بسكريبت كل عضو لوحده. لو الرقم والنص مش متطابقين بيحذّرك، ولو الجملة متكررة ومفيش اسم ملف بيرفض الصف.</p>
+          <p class="studio-hint" style="margin:6px 0 0;">يقارن النظام الاسم والجملة بنص كل عضو، ويحذّر عند عدم التطابق.</p>
         </div>
       </div>
       <div class="studio-field" style="margin:0;">
@@ -181,7 +181,7 @@
       <div class="studio-field" style="margin:0;">
         <label>نوع الفيدباك</label>
         <label class="fb-check"><input type="checkbox" id="all-final"> رفض نهائي — من غير إعادة (كل صفوف الملف)</label>
-        <p class="studio-hint" style="margin:4px 0 0;">مفيش حاجة بترجع للعضو ولا بيبدأ عداد. بيتسجّل في لوحة قائد الفريق في "رفض نهائي". لو الشيت فيه عمود حالة، تقدر تعلّم "نهائي" على قيم معينة بس.</p>
+        <p class="studio-hint" style="margin:4px 0 0;">لا يعود شيء للعضو ولا تبدأ مهلة، ويُسجَّل لدى قائد الفريق ضمن «رفض نهائي».</p>
       </div>
     </div>
     <div class="studio-table-wrap"><table class="studio-table fb-raw" id="raw-table"></table></div>
@@ -197,9 +197,9 @@
     <div id="warn-box"></div>
     <div class="studio-table-wrap"><table class="studio-table" id="result-table"></table></div>
     <div class="studio-field" style="margin-top:14px; max-width:320px;">
-      <label for="fb-hours">مهلة الإعادة للفيدباك ده</label>
+      <label for="fb-hours">مهلة الإعادة لهذه الملاحظة</label>
       <select id="fb-hours"></select>
-      <p class="studio-hint" style="margin-top:6px;">لو سبتها "زي إعداد التاسك" هتتطبق المهلة اللي اتحددت وقت النشر.</p>
+      <p class="studio-hint" style="margin-top:6px;">عند اختيار "حسب إعداد المهمة" تُطبَّق المهلة المحددة عند النشر.</p>
     </div>
     <div style="margin-top:14px;">
       <button class="studio-btn studio-btn-primary" id="apply-btn"> تطبيق الفيدباك</button>
@@ -246,7 +246,7 @@
     try {
       const tasks = await NMStudio.apiGetMyTasks();
       const opts = tasks.map((t) => `<option value="${esc(t.id)}">${esc(t.title)}</option>`).join("");
-      $("task-select").innerHTML = `<option value="">— اختار التاسك —</option>${opts}`;
+      $("task-select").innerHTML = `<option value="">— اختر المهمة —</option>${opts}`;
       $("filter-task").innerHTML = `<option value="">كل التاسكات</option>${opts}`;
     } catch (err) { showErr("upload-error", err.message); }
   }
@@ -254,7 +254,7 @@
   $("parse-btn").addEventListener("click", async () => {
     showErr("upload-error", "");
     file = $("file-input").files[0];
-    if (!$("task-select").value) return showErr("upload-error", "اختار التاسك الأول.");
+    if (!$("task-select").value) return showErr("upload-error", "اختر المهمة أولًا.");
     if (!file) return showErr("upload-error", "ارفع ملف الإكسيل.");
     const btn = $("parse-btn");
     btn.disabled = true; btn.textContent = "جاري القراءة...";
@@ -283,7 +283,7 @@
   function fillSelects(sheet, headerRow, guess) {
     const cols = columnsFor(sheet, headerRow);
     const opts = cols.map((c) => `<option value="${c.index}">${esc(colName(c))}</option>`).join("");
-    const pick = (id, val, none) => { $(id).innerHTML = (none ? `<option value="-1">— بدون —</option>` : `<option value="">— اختار —</option>`) + opts; $(id).value = val >= 0 ? String(val) : (none ? "-1" : ""); };
+    const pick = (id, val, none) => { $(id).innerHTML = (none ? `<option value="-1">— بدون —</option>` : `<option value="">— اختر —</option>`) + opts; $(id).value = val >= 0 ? String(val) : (none ? "-1" : ""); };
     pick("label-col", guess.labelCol, false);
     pick("numbers-col", guess.numbersCol, false);
     pick("desc-col", guess.descCol, true);
@@ -310,8 +310,8 @@
     if (!(col >= 0)) { box.innerHTML = ""; return; }
     const s = sheets[Number($("sheet-select").value)];
     const vals = s && s.columns[col] && s.columns[col].values;
-    if (!vals) { box.innerHTML = `<p class="studio-hint">العمود ده فيه قيم كتير مش شبه عمود حالة. اختار عمود فيه كلمات قليلة زي مقبول / مرفوض.</p>`; return; }
-    box.innerHTML = `<p class="studio-hint" style="margin:0 0 6px;">علّم على القيم اللي معناها "مرفوض" (بترجع للعضو). الباقي بيتجاهل. وعلّم "نهائي" على القيم اللي معناها رفض نهائي من غير إعادة:</p>`
+    if (!vals) { box.innerHTML = `<p class="studio-hint">لا يبدو هذا عمود حالة. اختر عمودًا قيمه محدودة مثل: مقبول / مرفوض.</p>`; return; }
+    box.innerHTML = `<p class="studio-hint" style="margin:0 0 6px;">حدد القيم التي تعني "مرفوض" (بترجع للعضو). الباقي بيتجاهل. وعلّم "نهائي" على القيم التي تعني رفضًا نهائيًا دون إعادة:</p>`
       + vals.map((x, i) => `<div class="fb-check"><label class="fb-check" style="margin:0;"><input type="checkbox" data-i="${i}" ${rejectSet.has(x.v) || finalSet.has(x.v) ? "checked" : ""}> ${esc(x.v)} <span class="studio-hint">(${x.n})</span></label>
           <label class="fb-check" style="margin:0 10px;"><input type="checkbox" data-f="${i}" ${finalSet.has(x.v) ? "checked" : ""}> <span class="studio-hint">نهائي</span></label></div>`).join("");
     box.querySelectorAll("input[data-i]").forEach((inp) => inp.addEventListener("change", () => {
@@ -370,10 +370,10 @@
   $("preview-btn").addEventListener("click", async () => {
     showErr("map-error", "");
     const m = mapping();
-    if (m.labelCol === "") return showErr("map-error", "اختار عمود الاسم أو ملف الـ ZIP.");
-    if (m.numbersMode === "column" && m.numbersCol === "") return showErr("map-error", "اختار عمود أرقام التسجيلات.");
-    if (m.numbersMode === "match" && Number(m.fileCol) < 0 && Number(m.textCol) < 0) return showErr("map-error", "اختار عمود اسم الملف أو عمود نص الجملة.");
-    if (Number(m.statusCol) >= 0 && !rejectSet.size && !finalSet.size) return showErr("map-error", "علّم على القيم اللي معناها \"مرفوض\" في عمود الحالة.");
+    if (m.labelCol === "") return showErr("map-error", "اختر عمود الاسم أو ملف الـ ZIP.");
+    if (m.numbersMode === "column" && m.numbersCol === "") return showErr("map-error", "اختر عمود أرقام التسجيلات.");
+    if (m.numbersMode === "match" && Number(m.fileCol) < 0 && Number(m.textCol) < 0) return showErr("map-error", "اختر عمود اسم الملف أو عمود نص الجملة.");
+    if (Number(m.statusCol) >= 0 && !rejectSet.size && !finalSet.size) return showErr("map-error", "حدد القيم التي تعني \"مرفوض\" في عمود الحالة.");
     const btn = $("preview-btn");
     btn.disabled = true; btn.textContent = "جاري المعاينة...";
     try {
@@ -387,7 +387,7 @@
   function matchNote(r) {
     if (!r.match) return "";
     const m = r.match;
-    const sure = m.how === "file+text" ? "✅ الرقم والنص متطابقين" : m.how === "file" ? "✅ بالرقم" : "⚠️ بالنص بس (رقم الملف مش مطابق)";
+    const sure = m.how === "file+text" ? "✅ الرقم والنص متطابقين" : m.how === "file" ? "✅ بالرقم" : "⚠️ بالنص فقط (رقم الملف غير مطابق)";
     return `<span class="fb-how ${m.how === "text" && m.note ? "weak" : ""}">${esc(m.text)}${m.speed ? " · " + esc(m.speed) : ""}<br>${sure}</span>`;
   }
 
@@ -419,21 +419,21 @@
       const nearIds = new Set(near.map((p) => p.id));
       const sel = chosen && byId.get(chosen) && !nearIds.has(chosen) ? [byId.get(chosen)] : [];
       const first = [...sel, ...near];
-      const badge = excluded ? `<span class="fb-err">🚫 ألغيت المطابقة</span>` : notDel ? `<span class="fb-how weak">⏳ لسه ما اتسلّمش للشركة</span><span class="fb-how weak">${esc(e.notDelivered.fakeName)}</span>` : !chosen ? `<span class="fb-err">❌ مش لاقي عضو</span>` : `<span class="${problem === "review" ? "fb-how weak" : "fb-ok"}">${HOW[e.how] || HOW.exact}</span>`;
+      const badge = excluded ? `<span class="fb-err">🚫 ألغيت المطابقة</span>` : notDel ? `<span class="fb-how weak">⏳ لم تُسلَّم إلى العميل بعد</span><span class="fb-how weak">${esc(e.notDelivered.fakeName)}</span>` : !chosen ? `<span class="fb-err">❌ تعذر العثور على العضو</span>` : `<span class="${problem === "review" ? "fb-how weak" : "fb-ok"}">${HOW[e.how] || HOW.exact}</span>`;
       const c = e.conflict ? `<span class="fb-how weak"> الملف بيقول: ${SYM[e.conflict.file.gender] || ""} ${esc(e.conflict.file.age || "")}</span><span class="fb-how weak">العضو: ${SYM[e.person.gender] || ""} ${e.person.age == null ? "" : esc(e.person.age)}</span>` : "";
       return `<tr><td class="fb-email">${esc(e.label)}</td><td>${e.rows} صف</td>
-        <td><select data-label="${esc(e.label)}"><option value="">${excluded ? "↺ رجّع المطابقة التلقائية" : "— اختار العضو —"}</option>${chosen ? `<option value="none"> مش هو — إلغاء المطابقة</option>` : ""}${excluded ? `<option value="none"> مش هو (ملغي)</option>` : ""}${first.length ? `<option disabled>الأقرب</option>${first.map(opt).join("")}` : ""}<option disabled>كل اللي تسليمهم وصل للشركة</option>${people.filter(can).map(opt).join("")}</select></td>
+        <td><select data-label="${esc(e.label)}"><option value="">${excluded ? "↺ رجّع المطابقة التلقائية" : "— اختر العضو —"}</option>${chosen ? `<option value="none"> ليس هو — إلغاء المطابقة</option>` : ""}${excluded ? `<option value="none"> ليس هو (ملغى)</option>` : ""}${first.length ? `<option disabled>الأقرب</option>${first.map(opt).join("")}` : ""}<option disabled>جميع من وصل تسليمهم إلى العميل</option>${people.filter(can).map(opt).join("")}</select></td>
         <td>${badge}${c}</td></tr>`;
     });
     const isOpen = namesOpen === null ? none + review > 0 : namesOpen;
     box.innerHTML = `<details class="fb-names" ${isOpen ? "open" : ""}>
       <summary><b> مطابقة الأسماء</b>
         <span class="studio-pill status-approved"> ${sure} متأكد</span>
-        ${review ? `<span class="studio-pill status-pending"> ${review} محتاج مراجعة</span>` : ""}
-        ${pending ? `<span class="studio-pill status-pending"> ${pending} لسه ما اتسلّموش للشركة</span>` : ""}
-        ${none ? `<span class="studio-pill status-rejected"> ${none} مش لاقيين</span>` : ""}</summary>
-      <p class="studio-hint" style="margin:8px 0;"><span>الفيدباك بيتبعت بس للناس اللي تسليمهم اتراجع واتجمّع واتسلّم للشركة فعلًا. أي اسم تاني بيظهر "لسه ما اتسلّمش للشركة" ومش بيتبعتله حاجة.</span></p>
-      <p class="studio-hint" style="margin:8px 0;">راجع كل اسم. لو السيستم غلط، اختار العضو الصح من القايمة (فيها اللي تسليمهم وصل للشركة في التاسك ده بس)، والاختيار بيتطبق على كل صفوف الاسم ده.</p>
+        ${review ? `<span class="studio-pill status-pending"> ${review} يحتاج إلى مراجعة</span>` : ""}
+        ${pending ? `<span class="studio-pill status-pending"> ${pending} لم تُسلَّم إلى العميل بعد</span>` : ""}
+        ${none ? `<span class="studio-pill status-rejected"> ${none} غير موجودين</span>` : ""}</summary>
+      <p class="studio-hint" style="margin:8px 0;"><span>تُرسل الملاحظات فقط لمن رُوجع تسليمه وجُمِّع وسُلِّم إلى العميل. أي اسم آخر يظهر "لم تُسلَّم إلى العميل بعد" ولا يُرسل إليه شيء.</span></p>
+      <p class="studio-hint" style="margin:8px 0;">راجع كل اسم وصحّح العضو من القائمة عند الخطأ، ويُطبَّق على جميع صفوفه.</p>
       <table><thead><tr><th>الاسم في الملف</th><th>الصفوف</th><th>العضو</th><th>المطابقة</th></tr></thead><tbody>${rows.join("")}</tbody></table></details>`;
     box.querySelector("details").addEventListener("toggle", (ev) => { namesOpen = ev.target.open; });
     box.querySelectorAll("select").forEach((sel) => {
@@ -454,7 +454,7 @@
     const ign = Object.entries(summary.ignoredBy || {}).map(([v, n]) => `${esc(v)}: ${n}`).join(", ");
     $("summary").innerHTML = `
       <span class="studio-pill status-approved"> ${summary.ok} صف صالح</span>
-      <span class="studio-pill ${summary.errors ? "status-rejected" : "status-pending"}">${summary.errors ? "" : "✓"} ${summary.errors} فيهم مشكلة (مش هيتطبقوا)</span>
+      <span class="studio-pill ${summary.errors ? "status-rejected" : "status-pending"}">${summary.errors ? "" : "✓"} ${summary.errors} بها مشكلة (لن تُطبَّق)</span>
       <span class="studio-pill status-pending"> ${summary.sessions} عضو</span>
       ${summary.final ? `<span class="studio-pill status-rejected"> ${summary.final} رفض نهائي (من غير إعادة)</span>` : ""}
       ${summary.ignored ? `<span class="studio-pill status-pending"> ${summary.ignored} صف اتجاهل (${ign})</span>` : ""}
@@ -497,22 +497,22 @@
       const g = bad.get(k); g.n++; if (g.rows.length < 6) g.rows.push(r.row);
     }
     $("bad-box").innerHTML = bad.size
-      ? `<div class="fb-warn"><b> صفوف مش هتتبعت</b><ul>${[...bad].map(([m, g]) => `<li><span class="fb-err">${esc(m)}</span> — <b>${g.n}</b> <span>صف</span>${g.names ? "" : ` (<span>الصفوف:</span> ${g.rows.join("، ")}${g.n > g.rows.length ? "…" : ""})`}</li>`).join("")}</ul></div>`
+      ? `<div class="fb-warn"><b> صفوف لن تُرسل</b><ul>${[...bad].map(([m, g]) => `<li><span class="fb-err">${esc(m)}</span> — <b>${g.n}</b> <span>صف</span>${g.names ? "" : ` (<span>الصفوف:</span> ${g.rows.join("، ")}${g.n > g.rows.length ? "…" : ""})`}</li>`).join("")}</ul></div>`
       : "";
     $("warn-box").innerHTML = warnings.length
       ? `<div class="fb-warn"><b> راجع قبل التطبيق</b><ul>${warnings.map((w) => `<li>${esc(w.message)}</li>`).join("")}</ul>
-           <label class="fb-check"><input type="checkbox" id="warn-ok"> فاهم التحذيرات وعايز أكمّل</label></div>`
+           <label class="fb-check"><input type="checkbox" id="warn-ok"> اطلعت على التحذيرات وأرغب في المتابعة</label></div>`
       : "";
     if (warnings.length) $("warn-ok").addEventListener("change", updateApply);
     updateApply();
-    $("apply-hint").textContent = summary.ok ? `هيتبعت لـ ${summary.sessions} عضو وقائد فريقهم، والعداد ${hoursLabel()}.` : "مفيش صف صالح للتطبيق.";
+    $("apply-hint").textContent = summary.ok ? `هيتبعت لـ ${summary.sessions} عضو وقائد فريقهم، والعداد ${hoursLabel()}.` : "لا يوجد صف صالح للتطبيق.";
     if (scroll) $("step-preview").scrollIntoView({ behavior: "smooth", block: "start" });
   }
 
   // rework time chosen for THIS feedback: a number of hours, or empty = "as the task says"
-  StudioHours.mount($("fb-hours"), { inheritLabel: "زي إعداد التاسك", value: null });
-  $("fb-hours").addEventListener("change", () => { if (lastPreview) $("apply-hint").textContent = lastPreview.summary.ok ? `هيتبعت لـ ${lastPreview.summary.sessions} عضو وقائد فريقهم، والعداد ${hoursLabel()}.` : "مفيش صف صالح للتطبيق."; });
-  function hoursLabel() { const h = StudioHours.get($("fb-hours")); return h === null ? "زي إعداد التاسك" : (StudioHours.valid(h) ? `${h} ساعة` : "—"); }
+  StudioHours.mount($("fb-hours"), { inheritLabel: "حسب إعداد المهمة", value: null });
+  $("fb-hours").addEventListener("change", () => { if (lastPreview) $("apply-hint").textContent = lastPreview.summary.ok ? `هيتبعت لـ ${lastPreview.summary.sessions} عضو وقائد فريقهم، والعداد ${hoursLabel()}.` : "لا يوجد صف صالح للتطبيق."; });
+  function hoursLabel() { const h = StudioHours.get($("fb-hours")); return h === null ? "حسب إعداد المهمة" : (StudioHours.valid(h) ? `${h} ساعة` : "—"); }
 
   function updateApply() {
     const w = (lastPreview && lastPreview.warnings) || [];
@@ -527,9 +527,9 @@
     const hours = StudioHours.get($("fb-hours"));
     if (hours !== null && !StudioHours.valid(hours)) return showErr("apply-error", `اكتب مهلة الإعادة بالساعات (رقم صحيح من 1 لـ ${StudioHours.MAX}).`);
     const finals = summary.final || 0;
-    if (finals && finals === summary.ok) { if (!confirm(`هتسجّل رفض نهائي لـ ${summary.sessions} عضو (${summary.ok} صف). مفيش إعادة ومفيش عداد. تكمل؟`)) return; }
-    else if (finals) { if (!confirm(`هتبعت فيدباك لـ ${summary.sessions} عضو (${summary.ok} صف)، منهم ${finals} صف رفض نهائي من غير إعادة. الباقي بيرجع للإعادة وبيبدأ عداد المهلة (${hoursLabel()}). تكمل؟`)) return; }
-    else if (!confirm(`هتبعت فيدباك لـ ${summary.sessions} عضو (${summary.ok} صف). التسجيلات المذكورة بس هترجعلهم للإعادة وبيبدأ عداد المهلة (${hoursLabel()}). تكمل؟`)) return;
+    if (finals && finals === summary.ok) { if (!confirm(`سيُسجَّل رفض نهائي لـ ${summary.sessions} عضو (${summary.ok} صف) دون إعادة أو مهلة. هل تريد المتابعة؟`)) return; }
+    else if (finals) { if (!confirm(`ستُرسل ملاحظات إلى ${summary.sessions} عضو (${summary.ok} صف)، منها ${finals} صف رفض نهائي. يعود الباقي للإعادة وتبدأ المهلة (${hoursLabel()}). متابعة؟`)) return; }
+    else if (!confirm(`ستُرسل ملاحظات إلى ${summary.sessions} عضو (${summary.ok} صف) لإعادة المذكور فقط، وتبدأ المهلة (${hoursLabel()}). متابعة؟`)) return;
     const btn = $("apply-btn");
     btn.disabled = true; btn.textContent = "جاري التطبيق...";
     try {
@@ -565,8 +565,8 @@
   $("filter-task").addEventListener("change", () => { if (!$("tab-board").classList.contains("hidden")) loadBoard(); else if (!$("tab-delivered").classList.contains("hidden")) loadDelivered(); });
 
   const STATE = {
-    redoing: ["status-pending", " بيعيد التسجيل"],
-    qa_returned: ["status-rejected", "↩️ مراجع الجودة رجّعه تاني"],
+    redoing: ["status-pending", " يعيد التسجيل"],
+    qa_returned: ["status-rejected", "↩️ أعاده مراجع الجودة"],
     at_qa: ["status-pending", " سلّم وعند مراجع الجودة"],
     ready: ["status-approved", " عمل الريورك"],
     collecting: ["status-pending", " بيتجمّع"],
@@ -603,7 +603,7 @@
     const pane = paneOf.get(f.fileId) || "zip";
     const ready = f.people.filter((p) => p.state === "ready");
     const pills = [
-      c.redoing ? `<span class="studio-pill status-pending"> ${c.redoing} بيعيدوا التسجيل</span>` : "",
+      c.redoing ? `<span class="studio-pill status-pending"> ${c.redoing} يعيدون التسجيل</span>` : "",
       c.qa_returned ? `<span class="studio-pill status-rejected">↩️ ${c.qa_returned} مراجع الجودة رجّعهم</span>` : "",
       c.at_qa ? `<span class="studio-pill status-pending"> ${c.at_qa} عند مراجع الجودة</span>` : "",
       c.ready ? `<span class="studio-pill status-approved"> ${c.ready} جاهزين للتجميع</span>` : "",
@@ -612,17 +612,17 @@
       c.collected ? `<span class="studio-pill status-pending"> ${c.collected} اتجمّعوا</span>` : "",
     ].join(" ");
     const zipPane = `
-      <p class="studio-hint">هنا بس اللي <b>سلّم الريورك</b> ومراجع الجودة وافق عليه. الولاد والبنات في ZIP منفصل، واللي بيتجمّع بيختفي من هنا ويظهر في "الريورك المتسلّم" بتاريخه.</p>
+      <p class="studio-hint">المعروضون هنا فقط <b>سلّم الريورك</b> المعتمدة من مراجع الجودة، في ملف ZIP لكل نوع، ثم تظهر في «الإعادات المسلَّمة».</p>
       <div class="fb-btnrow">
         <button class="studio-btn studio-btn-primary" data-collect data-file="${esc(f.fileId)}" data-gender="male" ${f.ready.male ? "" : "disabled"}> تجميع الولاد (${f.ready.male})</button>
         <button class="studio-btn studio-btn-primary" data-collect data-file="${esc(f.fileId)}" data-gender="female" ${f.ready.female ? "" : "disabled"}> تجميع البنات (${f.ready.female})</button>
       </div>`;
     const sheetPane = `
-      <p class="studio-hint">إكسيل بأسماء اللي سلّموا الريورك زي ما هي مكتوبة في ملف الشركة، مع تاريخ التسليم واسم مراجع الجودة اللي راجع.</p>
+      <p class="studio-hint">ملف Excel بأسماء من سلّموا الإعادة، مع تاريخ التسليم واسم المراجع.</p>
       ${ready.length ? `<div class="studio-table-wrap"><table class="studio-table">
         <thead><tr><th>الاسم في الملف</th><th>الاسم المستعار</th><th>النوع</th><th>الجمل المعادة</th><th>سلّم الريورك</th><th>مراجع الجودة</th></tr></thead>
         <tbody>${ready.map((p) => `<tr><td class="fb-email">${esc(p.label)}</td><td><span class="studio-code">${esc(p.fakeName)}</span>${NMWork.tag(p.workItem)}</td><td>${SYM[p.gender] || ""}</td><td>${p.numbers.map(chip).join("")}</td><td>${esc(fmt(p.reworkedAt, true))}</td><td>${esc(p.qaName || "—")}</td></tr>`).join("")}</tbody>
-      </table></div>` : `<p class="studio-hint">مفيش حد جاهز دلوقتي.</p>`}
+      </table></div>` : `<p class="studio-hint">لا يوجد أحد جاهز حاليًا.</p>`}
       <div class="fb-btnrow"><button class="studio-btn studio-btn-secondary" data-sheet data-file="${esc(f.fileId)}" ${ready.length ? "" : "disabled"}>⬇️ تنزيل الشيت (Excel)</button></div>`;
     return `
     <div class="studio-card fb-file">
@@ -648,7 +648,7 @@
     tasks.forEach((t) => t.files.forEach((f) => { live += f.counts.redoing + f.counts.qa_returned + f.counts.at_qa + f.counts.ready; }));
     $("cnt-board").textContent = live ? `(${live})` : "";
     if (!tasks.length) {
-      $("board-wrap").innerHTML = `<div class="studio-empty"><div class="icon"></div><p>مفيش فيدباك جاري دلوقتي. ارفع ملف فيدباك جديد من التبويب اللي فوق.</p></div>`;
+      $("board-wrap").innerHTML = `<div class="studio-empty"><div class="icon"></div><p>لا توجد ملاحظات جارية. ارفع ملف ملاحظات جديدًا من التبويب أعلاه.</p></div>`;
       return;
     }
     $("board-wrap").innerHTML = tasks.map((t) => `<h3 style="margin:20px 0 10px;">${esc(t.title)}</h3>${t.files.map(fileCard).join("")}`).join("");
@@ -668,7 +668,7 @@
     const col = ev.target.closest("[data-collect]");
     if (col) {
       const boys = col.dataset.gender === "male";
-      if (!confirm(`هتجمّع ريورك ${boys ? "الولاد" : "البنات"} اللي سلّموا وQA وافقت، في ZIP واحد، ويختفوا من هنا ويتنقلوا لـ "الريورك المتسلّم". تكمل؟`)) return;
+      if (!confirm(`سيُجمَّع ${boys ? "الولاد" : "البنات"} من الإعادات المعتمدة في ملف ZIP وينتقل إلى «الإعادات المسلَّمة». متابعة؟`)) return;
       const old = col.textContent;
       col.disabled = true; col.textContent = "جاري التجميع...";
       try {
@@ -684,7 +684,7 @@
     try {
       const { tasks } = await NMStudio.apiFeedbackDelivered($("filter-task").value || null);
       if (!tasks.length) {
-        $("delivered-wrap").innerHTML = `<div class="studio-empty"><div class="icon"></div><p>لسه مفيش ريورك اتسلّم للشركة من هنا.</p></div>`;
+        $("delivered-wrap").innerHTML = `<div class="studio-empty"><div class="icon"></div><p>لم تُسلَّم أي إعادة إلى العميل من هنا بعد.</p></div>`;
         return;
       }
       $("delivered-wrap").innerHTML = tasks.map((t) => `<h3 style="margin:20px 0 10px;">${esc(t.title)}</h3>${t.files.map((f) => `
@@ -695,10 +695,10 @@
               <summary>
                 <b>${b.gender === "male" ? "👦 <span>ولاد</span>" : "👧 <span>بنات</span>"}</b>
                 <span>${b.people.length} <span>أشخاص</span></span>
-                <span class="studio-hint"><span>اتسلّم</span> ${esc(fmt(b.deliveredAt || b.createdAt))}</span>
-                ${b.status === "collecting" ? `<span class="studio-pill status-pending">⏳ بيتجمّع</span>` : ""}
+                <span class="studio-hint"><span>سُلِّم</span> ${esc(fmt(b.deliveredAt || b.createdAt))}</span>
+                ${b.status === "collecting" ? `<span class="studio-pill status-pending">⏳ قيد التجميع</span>` : ""}
                 ${b.status === "delivered" && !b.zipPurgedAt ? `<button class="studio-btn studio-btn-secondary" style="padding:4px 10px;" data-zip="${esc(b.id)}">⬇️ ZIP</button>` : ""}
-                ${b.zipPurgedAt ? `<span class="studio-hint"><span>الـ ZIP اتمسح من التخزين</span></span>` : ""}
+                ${b.zipPurgedAt ? `<span class="studio-hint"><span>حُذف ملف ZIP من التخزين</span></span>` : ""}
                 ${b.status === "delivered" ? `<button class="studio-btn studio-btn-secondary" style="padding:4px 10px;" data-batch-sheet="${esc(b.id)}">⬇️ <span>الشيت</span></button>` : ""}
               </summary>
               <div class="studio-table-wrap" style="margin-top:10px;"><table class="studio-table">

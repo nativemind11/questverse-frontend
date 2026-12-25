@@ -50,9 +50,9 @@
 
   <!-- 1) available tasks: only what this talent can still start -->
   <section id="tab-available">
-    <p class="studio-hint">التاسكات اللي تقدر تبدأها دلوقتي. التاسك اللي سلّمته بيختفي من هنا وبتلاقيه في "تاسكاتي".</p>
+    <p class="studio-hint">المهام المتاحة لك الآن. تنتقل المهمة المسلّمة إلى "مهامي".</p>
     <div id="tasks-wrap" class="tc-grid" style="margin-top:12px;">
-      <p class="studio-hint">جاري تحميل التاسكات...</p>
+      <p class="studio-hint">جارٍ تحميل المهام...</p>
     </div>
   </section>
 
@@ -72,7 +72,7 @@
   <!-- leader-code picker popup -->
   <div id="picker-overlay" class="hidden" style="position:fixed; inset:0; background:rgba(0,0,0,0.6); display:flex; align-items:center; justify-content:center; padding:20px; z-index:50;">
     <div class="studio-card" style="max-width:420px; width:100%; max-height:calc(100vh - 40px); max-height:calc(100dvh - 40px); display:flex; flex-direction:column;">
-      <h3 style="margin-top:0;">اختار كود قائد الفريق بتاعك</h3>
+      <h3 style="margin-top:0;">اختر رمز قائد فريقك</h3>
       <div id="picker-leaders" style="flex:1 1 auto; min-height:0; overflow-y:auto; -webkit-overflow-scrolling:touch; overscroll-behavior:contain;"></div>
       <button class="studio-btn studio-btn-secondary studio-btn-block" style="margin-top:14px;" id="picker-close">إلغاء</button>
     </div>
@@ -116,13 +116,13 @@
     const wrap = $("tasks-wrap");
     setCount("count-available", tasks.length);
     if (!tasks.length) {
-      wrap.innerHTML = `<div class="studio-empty"><div class="icon"></div><p>مفيش تاسكات متاحة ليك دلوقتي. لما تنزل تاسك جديد هيظهر هنا.</p></div>`;
+      wrap.innerHTML = `<div class="studio-empty"><div class="icon"></div><p>لا توجد مهام متاحة لك حاليًا، وستظهر المهام الجديدة هنا.</p></div>`;
       return;
     }
     wrap.innerHTML = tasks.map(t => NMTaskCard.html(t, {
       button: `<button class="studio-btn studio-btn-primary studio-btn-block" onclick="openPicker('${t.id}')"><span>ابدأ التسجيل</span></button>`,
     })).join("");
-    if (!wrap.innerHTML.trim()) wrap.innerHTML = `<div class="studio-empty"><div class="icon"></div><p>مفيش تاسكات متاحة ليك دلوقتي. لما تنزل تاسك جديد هيظهر هنا.</p></div>`;
+    if (!wrap.innerHTML.trim()) wrap.innerHTML = `<div class="studio-empty"><div class="icon"></div><p>لا توجد مهام متاحة لك حاليًا، وستظهر المهام الجديدة هنا.</p></div>`;
   }
   // v14: a task whose deadline just ran out was removed by the countdown; reload the list so the count and the empty message are right
   window.nmOnTaskExpired = () => NMTalent.getTasks().then(renderAvailable).catch(() => {});
@@ -136,7 +136,7 @@
       const detail = await NMTalent.getTaskDetail(taskId);
       if (detail.task.direct) { goToSetup(taskId, null); return; }      // direct task: no leader to pick
       if (!detail.leaders.length) {
-        leadersBox.innerHTML = `<p class="studio-hint mb-0">مفيش أكواد قادة فرق متاحة للتاسك ده دلوقتي.</p>`;
+        leadersBox.innerHTML = `<p class="studio-hint mb-0">لا توجد رموز قادة فرق متاحة لهذه المهمة حاليًا.</p>`;
         return;
       }
       const leaderFull = (id) => { const ls = detail.leaderSlots && detail.leaderSlots[id]; return !!(ls && ls.limited && ls.slots.every(x => x.max === 0 || x.remaining <= 0)); };
@@ -161,11 +161,11 @@
 
   // ---------------------------------------------------------------- 2) my tasks
   const STATUS_LABELS = {
-    in_progress: "لسه بتسجّل",
-    submitted: "اتسلّمت — في انتظار المراجعة",
-    reviewing: "بتتراجع دلوقتي",
+    in_progress: "التسجيل مستمر",
+    submitted: "سُلِّمت — بانتظار المراجعة",
+    reviewing: "قيد المراجعة",
     approved: " في انتظار الفيدباك",
-    rejected: " محتاجة إعادة",
+    rejected: " تحتاج إلى إعادة",
     expired: " انتهت مهلة الإعادة — الاسم اتسحب",
   };
   const STATUS_CLASS = { approved: "status-pending", rejected: "status-rejected", expired: "status-rejected", submitted: "status-pending", reviewing: "status-pending" };
@@ -179,7 +179,7 @@
     const wrap = $("sessions-wrap");
     setCount("count-mine", sessions.length);
     if (!sessions.length) {
-      wrap.innerHTML = `<div class="studio-empty"><div class="icon"></div><p>لسه مسجّلتش أي حاجة. افتح تبويب "المتاحة" وابدأ.</p></div>`;
+      wrap.innerHTML = `<div class="studio-empty"><div class="icon"></div><p>لم تسجل أي مقطع بعد. افتح تبويب "المتاحة" وابدأ.</p></div>`;
       return;
     }
     wrap.innerHTML = `
@@ -248,14 +248,14 @@
       parts.push(`
         <div class="studio-card" style="border-color:var(--studio-warn); margin-bottom:16px;">
           <h3 style="margin-top:0;"> فيدباك من الشركة على شغلك</h3>
-          <p class="studio-hint">الشركة طلبت إعادة تسجيلات معيّنة. سجّلها وسلّمها <b>قبل ما المهلة تخلص</b> — لو خلصت من غير تسليم، الاسم بيتسحب منك ويتاح لحد تاني.</p>
-          ${groups.map(g => card(g.title, `<div style="margin:6px 0;"><b>${g.numbers.size}</b> <span>تسجيل محتاج إعادة</span></div>`, g.deadline, g.canRework ? g.token : null, g.price)).join("")}
+          <p class="studio-hint">الشركة طلبت إعادة تسجيلات معيّنة. سجّلها وسلّمها <b>قبل ما المهلة تخلص</b> — إذا انتهى الوقت دون تسليم فسيُسحب الاسم ويُتاح لغيرك.</p>
+          ${groups.map(g => card(g.title, `<div style="margin:6px 0;"><b>${g.numbers.size}</b> <span>تسجيل يحتاج إلى إعادة</span></div>`, g.deadline, g.canRework ? g.token : null, g.price)).join("")}
         </div>`);
     }
     if (qaBack.length) {
       parts.push(`
         <div class="studio-card" style="margin-bottom:16px;">
-          <h3 style="margin-top:0;"> تسليمات محتاجة إعادة (من المراجعة)</h3>
+          <h3 style="margin-top:0;"> تسليمات تحتاج إلى إعادة (من المراجعة)</h3>
           ${qaBack.map(s => card(s.task_title, `<div class="studio-hint" style="margin:6px 0; max-width:420px;"> ${escapeHtml(s.rejection_reason || "")}</div>`, s.rework_deadline, s.session_token, s.task_price)).join("")}
         </div>`);
     }
@@ -264,15 +264,15 @@
         <div class="studio-card" style="margin-bottom:16px;">
           ${finals.map(i => `
             <div style="padding:8px 0; color:var(--studio-danger);">
-              🚫 <b>${escapeHtml(i.task_title)}</b>${NMPrice.num(i.task_price) !== null ? ` ${NMPrice.badge(i.task_price)}` : ""} <span>— الشركة رفضت تسجيلات (${(i.recording_numbers || []).join(", ")}) رفضًا نهائيًا ومفيش إعادة مطلوبة منك.</span>${i.issue_description ? ` <span>السبب: ${escapeHtml(i.issue_description)}</span>` : ""}
+              🚫 <b>${escapeHtml(i.task_title)}</b>${NMPrice.num(i.task_price) !== null ? ` ${NMPrice.badge(i.task_price)}` : ""} <span>— رفض العميل تسجيلات (${(i.recording_numbers || []).join(", ")}) نهائيًا، ولا يلزم إعادتها.</span>${i.issue_description ? ` <span>السبب: ${escapeHtml(i.issue_description)}</span>` : ""}
             </div>`).join("")}
           ${withdrawn.map(i => `
             <div style="padding:8px 0; color:var(--studio-danger);">
-              ⛔ <b>${escapeHtml(i.task_title)}</b>${NMPrice.num(i.task_price) !== null ? ` ${NMPrice.badge(i.task_price)}` : ""} — المهلة خلصت واتسحب منك الاسم. لو لسه عايز تشتغل على التاسك ده، ابدأ تسجيل جديد من تبويب "المتاحة".
+              ⛔ <b>${escapeHtml(i.task_title)}</b>${NMPrice.num(i.task_price) !== null ? ` ${NMPrice.badge(i.task_price)}` : ""} — انتهت المهلة وسُحب الاسم. ابدأ تسجيلًا جديدًا من تبويب "المتاحة".
             </div>`).join("")}
         </div>`);
     }
-    wrap.innerHTML = parts.length ? parts.join("") : `<div class="studio-empty"><div class="icon"></div><p>مفيش فيدباك ولا ريورك عليك دلوقتي.</p></div>`;
+    wrap.innerHTML = parts.length ? parts.join("") : `<div class="studio-empty"><div class="icon"></div><p>لا توجد ملاحظات أو إعادات مطلوبة منك.</p></div>`;
     return todo;
   }
 

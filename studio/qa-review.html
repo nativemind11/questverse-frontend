@@ -55,7 +55,7 @@
     <div class="studio-card" id="samples-card" style="padding:0;"></div>
 
     <div class="studio-card" style="margin-top:18px; text-align:center;">
-      <p class="studio-hint" id="submit-hint">حدّد قرار (قبول/رفض) لكل جملة قبل ما تقدر تبعت.</p>
+      <p class="studio-hint" id="submit-hint">حدّد قرارًا (قبول/رفض) لكل جملة قبل الإرسال.</p>
       <p class="studio-error" id="submit-error"></p>
       <button class="studio-btn studio-btn-primary studio-btn-block" id="submit-review-btn" disabled> إرسال المراجعة</button>
     </div>
@@ -155,7 +155,7 @@
     document.getElementById("submit-review-btn").disabled = !allDecided;
     document.getElementById("submit-hint").textContent = allDecided
       ? "كل الجمل اتحدّد لها قرار. جاهز تبعت."
-      : `لسه محتاج قرار لـ ${samples.length - Object.keys(verdicts).length} جملة.`;
+      : `يلزم اتخاذ قرار بشأن ${samples.length - Object.keys(verdicts).length} جملة.`;
   }
 
   document.getElementById("submit-review-btn").addEventListener("click", async () => {

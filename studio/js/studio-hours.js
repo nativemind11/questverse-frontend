@@ -5,7 +5,7 @@
 // whatever options its HTML has.
 //
 //   StudioHours.mount(selectEl, { value: 12 });                         // build it and pre-select 12
-//   StudioHours.mount(selectEl, { inheritLabel: "زي إعداد التاسك" });   // adds a first "leave it as the task says" option
+//   StudioHours.mount(selectEl, { inheritLabel: "حسب إعداد المهمة" });   // adds a first "leave it as the task says" option
 //   StudioHours.set(selectEl, 36);                                      // show a stored value (even 100 → "more" + 100)
 //   StudioHours.get(selectEl);                                          // number | null (= inherit) | NaN (typed something invalid)
 //   StudioHours.valid(h);                                               // true for a whole number 1..720
@@ -25,7 +25,7 @@ window.StudioHours = (function () {
     if (opts.inheritLabel) html += '<option value="">' + opts.inheritLabel + "</option>";
     var presets = opts.presets || PRESETS;
     presets.forEach(function (h) { html += '<option value="' + h + '">' + h + " ساعة</option>"; });
-    html += '<option value="custom">أكتر من كده (اكتب العدد)</option>';
+    html += '<option value="custom">أكثر من ذلك (اكتب العدد)</option>';
     select.innerHTML = html;
 
     var wrap = document.createElement("div");

@@ -43,8 +43,8 @@
     <!-- v10: a password-protected task asks for its password first; everything below stays hidden until it is typed -->
     <div id="gate" class="hidden">
       <div style="font-size:2rem; margin-bottom:6px;"></div>
-      <h3 style="margin:0 0 6px;">التاسك ده محمي بكلمة سر</h3>
-      <p class="studio-subtitle" style="margin-bottom:12px;">اكتب كلمة السر اللي اتبعتتلك عشان تفتح التاسك وتكمل.</p>
+      <h3 style="margin:0 0 6px;">هذه المهمة محمية بكلمة مرور</h3>
+      <p class="studio-subtitle" style="margin-bottom:12px;">أدخل كلمة المرور المرسلة إليك لفتح المهمة والمتابعة.</p>
       <div class="studio-field">
         <label for="gate-password">كلمة السر</label>
         <div style="display:flex; gap:8px;">
@@ -65,11 +65,11 @@
 
     <!-- fake-name / code tasks only: pick one. Real-name tasks skip this: the file carries the account's name -->
     <div id="tab-fake-name" class="hidden">
-      <p class="studio-subtitle" id="name-subtitle">اختار اسم مستعار (مش هيظهر حد تاني بيه)</p>
+      <p class="studio-subtitle" id="name-subtitle">اختر اسمًا مستعارًا (لن يظهر لغيرك)</p>
       <select id="fake-name-select" style="margin-bottom:14px;"></select>
     </div>
 
-    <p class="studio-hint hidden" id="real-note">اسمك الحقيقي هو اللي هيظهر في اسم الملف.</p>
+    <p class="studio-hint hidden" id="real-note">سيظهر اسمك الحقيقي في اسم الملف.</p>
 
     <p class="studio-error" id="final-error"></p>
     <button type="button" class="studio-btn studio-btn-primary studio-btn-block" id="start-btn" disabled> ابدأ التسجيل</button>
@@ -124,16 +124,16 @@
   async function loadFakeNames() {
     const select = $("fake-name-select");
     select.innerHTML = `<option value="">جاري التحميل...</option>`;
-    $("name-subtitle").textContent = useCodes() ? "اختار الكود بتاعك" : "اختار اسم مستعار (مش هيظهر حد تاني بيه)";
+    $("name-subtitle").textContent = useCodes() ? "اختر رمزك" : "اختر اسمًا مستعارًا (لن يظهر لغيرك)";
     try {
       const names = await NMTalent.getAvailableFakeNames(taskId, me.gender, me.age_bracket);   // codes split by age group: his own group only
       if (!names.length) {
-        select.innerHTML = useCodes() ? `<option value="">مفيش أكواد متاحة دلوقتي</option>` : `<option value="">مفيش أسامي متاحة دلوقتي</option>`;
+        select.innerHTML = useCodes() ? `<option value="">لا توجد رموز متاحة حاليًا</option>` : `<option value="">لا توجد أسماء متاحة حاليًا</option>`;
       } else {
         select.innerHTML = names.map(n => `<option value="${escapeHtml(n)}">${escapeHtml(n)}</option>`).join("");
       }
     } catch (err) {
-      if (err.code === "task_locked") { showGate("كلمة السر اتغيّرت أو انتهت صلاحيتها. اكتبها تاني."); return; }
+      if (err.code === "task_locked") { showGate("تم تغيير كلمة المرور أو انتهت صلاحيتها. يُرجى إدخالها مجددًا."); return; }
       select.innerHTML = `<option value="">تعذر التحميل</option>`;
     }
     refreshButton();
@@ -158,10 +158,10 @@
       errorBox.textContent = err.message;
       errorBox.style.display = "block";
       btn.textContent = " ابدأ التسجيل";
-      if (err.code === "task_locked") { showGate("كلمة السر اتغيّرت أو انتهت صلاحيتها. اكتبها تاني."); return; }
+      if (err.code === "task_locked") { showGate("تم تغيير كلمة المرور أو انتهت صلاحيتها. يُرجى إدخالها مجددًا."); return; }
       if (err.message.includes("الاسم") || err.message.includes("الكود")) { if (!isReal()) loadFakeNames(); }
       // somebody took the last place a second before: reload the places left
-      else if (err.message.includes("الاكتفاء") || err.message.includes("مش مطلوبين")) { await refreshTask(); }
+      else if (err.message.includes("الاكتفاء") || err.message.includes("غير مطلوبين")) { await refreshTask(); }
       refreshButton();
     }
   });

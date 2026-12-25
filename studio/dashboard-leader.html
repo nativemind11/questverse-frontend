@@ -41,10 +41,10 @@
 <main class="studio-shell wide">
   <div class="studio-card" style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:16px;">
     <div>
-      <div class="studio-eyebrow">كود قائد الفريق بتاعك</div>
+      <div class="studio-eyebrow">رمز قائد فريقك</div>
       <div class="studio-code" style="font-size:1.3rem;" id="leader-code">—</div>
     </div>
-    <p class="studio-subtitle" style="margin:0; max-width:360px;">شارك الكود ده مع أي تاسك تختار تشتغل عليه — التسليمات اللي بتوصل بيه بتتربط بيك تلقائيًا.</p>
+    <p class="studio-subtitle" style="margin:0; max-width:360px;">شارك هذا الرمز مع مهامك، فترتبط بك التسليمات الواردة به تلقائيًا.</p>
   </div>
 
   <div id="share-links" style="margin-top:18px;"></div>
@@ -92,7 +92,7 @@
   }
   const esc = (s) => { const d = document.createElement("div"); d.textContent = s == null ? "" : String(s); return d.innerHTML; };
   const FB_STATUS = {
-    pending: ["status-pending", " مستني العضو"],
+    pending: ["status-pending", " بانتظار العضو"],
     acknowledged: ["status-pending", " العضو فتح الإعادة"],
     reworked: ["status-approved", " اتعادت"],
     expired: ["status-rejected", " اتسحب الاسم"],
@@ -101,7 +101,7 @@
     const wrap = document.getElementById("feedback-wrap");
     try {
       const { items } = await NMStudio.apiMyFeedback();
-      if (!items.length) { wrap.innerHTML = `<div class="studio-empty"><div class="icon"></div><p>مفيش فيدباك على فريقك لحد دلوقتي.</p></div>`; return; }
+      if (!items.length) { wrap.innerHTML = `<div class="studio-empty"><div class="icon"></div><p>لا توجد ملاحظات على فريقك حتى الآن.</p></div>`; return; }
       wrap.innerHTML = `<div class="studio-table-wrap"><table class="studio-table">
         <thead><tr><th>العضو</th><th>التاسك</th><th>التسجيلات</th><th>المشكلة</th><th>الحالة</th><th>المهلة</th></tr></thead>
         <tbody>${items.slice(0, 50).map((i) => {
@@ -123,10 +123,10 @@
   // ---- team + tasks (the talents who signed up under this leader's code) ----
   const SESSION_STATUS = {
     in_progress: ["status-pending", " بيسجّل"],
-    submitted: ["status-pending", " مستني مراجعة الجودة"],
-    reviewing: ["status-pending", " مراجع الجودة بيراجع"],
+    submitted: ["status-pending", " بانتظار مراجعة الجودة"],
+    reviewing: ["status-pending", " قيد مراجعة الجودة"],
     approved: ["status-approved", " معتمد"],
-    rejected: ["status-rejected", "↩️ مرفوض — محتاج إعادة"],
+    rejected: ["status-rejected", "↩️ مرفوض — يحتاج إلى إعادة"],
   };
   const TASK_STATUS = { published: ["status-approved", "منشورة"], closed: ["status-pending", "مقفولة"] };
   const setStat = (id, v) => { document.getElementById(id).textContent = v; };
@@ -141,14 +141,14 @@
       // one block of boxes PER TASK (not one total for everything)
       const box = (label, v, sub) => `<div class="studio-card"><div class="studio-eyebrow">${label}</div><div class="studio-title" style="font-size:1.8rem;">${v}</div>${sub ? `<div class="studio-hint" style="margin-top:4px;">${sub}</div>` : ""}</div>`;
       document.getElementById("task-boxes").innerHTML = !tl.length
-        ? `<div class="studio-card" style="margin-top:18px;"><div class="studio-empty"><div class="icon"></div><p>مدير البرنامج لسه ما ربطش كودك بأي تاسك.</p></div></div>`
+        ? `<div class="studio-card" style="margin-top:18px;"><div class="studio-empty"><div class="icon"></div><p>لم يربط مدير البرنامج رمزك بأي مهمة بعد.</p></div></div>`
         : tl.map((t) => {
             const ts = TASK_STATUS[t.status] || ["", t.status];
             return `<div class="studio-card" style="margin-top:18px;">
-              <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;"><h3 style="margin:0;">${esc(t.title)}</h3><span class="studio-pill ${ts[0]}">${ts[1]}</span>${NMPrice.badge(t.price_usd)}${t.deadline_at ? NMDeadline.pill(t.deadline_at) : ""}${t.skip_qa === true ? `<span class="studio-pill" title="التسليمات بتروح لمدير البرنامج على طول من غير مراجعة الجودة">⏭️ بدون مراجعة الجودة</span>` : ""}</div>
+              <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;"><h3 style="margin:0;">${esc(t.title)}</h3><span class="studio-pill ${ts[0]}">${ts[1]}</span>${NMPrice.badge(t.price_usd)}${t.deadline_at ? NMDeadline.pill(t.deadline_at) : ""}${t.skip_qa === true ? `<span class="studio-pill" title="تُرسل التسليمات إلى مدير البرنامج مباشرة دون مراجعة الجودة">⏭️ بدون مراجعة الجودة</span>` : ""}</div>
               <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(150px, 1fr)); gap:14px; margin-top:14px;">
-                ${box("لسه بيسجّلوا", t.in_progress)}
-                ${box("اتراجع من خلالنا", t.reviewed_by_us, t.reviewed_by_us_delivered ? `منهم اتسلّم للشركة: ${t.reviewed_by_us_delivered}` : "")}
+                ${box("التسجيل جارٍ لديهم", t.in_progress)}
+                ${box("اتراجع من خلالنا", t.reviewed_by_us, t.reviewed_by_us_delivered ? `منها ما سُلِّم إلى العميل: ${t.reviewed_by_us_delivered}` : "")}
                 ${box("اتراجع من الشركة (فيه جمل إعادة)", t.reviewed_by_company)}
                 ${box("رفض نهائي", t.final_rejected)}
                 ${box("تسليمات مرفوضة", t.rejected)}
@@ -156,15 +156,15 @@
           }).join("");
 
       team.innerHTML = !sessions.length
-        ? `<div class="studio-empty"><div class="icon"></div><p>لسه محدش سجّل بكودك. ابعت لينك الأعضاء اللي فوق.</p></div>`
+        ? `<div class="studio-empty"><div class="icon"></div><p>لم يسجل أحد برمزك بعد. أرسل رابط الأعضاء أعلاه.</p></div>`
         : `<div class="studio-table-wrap"><table class="studio-table">
             <thead><tr><th>العضو</th><th>التاسك</th><th>التقدّم</th><th>الحالة</th><th>ملاحظة</th></tr></thead>
             <tbody>${sessions.map((x) => {
               const CAT = {
-                company: ["status-rejected", "↩️ اتراجع من الشركة — محتاج إعادة"],
+                company: ["status-rejected", "↩️ رفضه العميل — يحتاج إلى إعادة"],
                 final: ["status-rejected", " رفض نهائي"],
               };
-              const st = CAT[x.cat] || (x.status === "approved" && x.delivered ? ["status-approved", "📦 اتسلّم للشركة"] : x.status === "approved" ? (x.accepted_at ? ["status-approved", "✅ اكتملت"] : ["status-pending", "⏳ في انتظار الفيدباك"]) : (SESSION_STATUS[x.status] || ["", x.status]));
+              const st = CAT[x.cat] || (x.status === "approved" && x.delivered ? ["status-approved", "📦 سُلِّم إلى العميل"] : x.status === "approved" ? (x.accepted_at ? ["status-approved", "✅ اكتملت"] : ["status-pending", "⏳ في انتظار الفيدباك"]) : (SESSION_STATUS[x.status] || ["", x.status]));
               const showNote = x.status === "rejected" || x.cat === "company";
               const left = showNote && x.rework_deadline ? NMStudio.timeLeft(x.rework_deadline) : null;
               const note = showNote
@@ -183,12 +183,12 @@
             }).join("")}</tbody></table></div>`;
 
       tasks.innerHTML = !tl.length
-        ? `<div class="studio-empty"><div class="icon"></div><p>مدير البرنامج لسه ما ربطش كودك بأي تاسك.</p></div>`
+        ? `<div class="studio-empty"><div class="icon"></div><p>لم يربط مدير البرنامج رمزك بأي مهمة بعد.</p></div>`
         : `<div class="studio-table-wrap"><table class="studio-table">
             <thead><tr><th>التاسك</th><th>السعر</th><th>الحالة</th><th>الأعضاء</th><th>بيسجّلوا</th><th>اتراجع من خلالنا</th><th>اتراجع من الشركة</th><th>رفض نهائي</th><th>مرفوضة</th><th>مقبول من الشركة</th></tr></thead>
             <tbody>${tl.map((t) => {
               const ts = TASK_STATUS[t.status] || ["", t.status];
-              return `<tr><td>${esc(t.title)}${t.skip_qa === true ? `<br><span class="studio-pill" title="التسليمات بتروح لمدير البرنامج على طول من غير مراجعة الجودة">⏭️ بدون مراجعة الجودة</span>` : ""}</td><td>${NMPrice.num(t.price_usd) !== null ? NMPrice.badge(t.price_usd) : "—"}</td><td><span class="studio-pill ${ts[0]}">${ts[1]}</span></td>
+              return `<tr><td>${esc(t.title)}${t.skip_qa === true ? `<br><span class="studio-pill" title="تُرسل التسليمات إلى مدير البرنامج مباشرة دون مراجعة الجودة">⏭️ بدون مراجعة الجودة</span>` : ""}</td><td>${NMPrice.num(t.price_usd) !== null ? NMPrice.badge(t.price_usd) : "—"}</td><td><span class="studio-pill ${ts[0]}">${ts[1]}</span></td>
                 <td>${t.sessions}</td><td>${t.in_progress}</td><td>${t.reviewed_by_us}</td><td>${t.reviewed_by_company}</td><td>${t.final_rejected}</td><td>${t.rejected}</td><td>${t.accepted || 0}</td></tr>`;
             }).join("")}</tbody></table></div>`;
     } catch (err) {
