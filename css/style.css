@@ -1246,3 +1246,16 @@ html[data-theme="light"] .badge-line { color: #0a5d8c; border-color: rgba(10, 93
 .network__caption > div{position:relative;z-index:1}
 .network__caption > div::before{content:"";position:absolute;inset:-1.2rem -1.6rem;z-index:-1;border-radius:1.2rem;background:radial-gradient(closest-side,rgba(8,12,28,.72),rgba(8,12,28,.4) 70%,transparent)}
 html[data-theme="light"] .network__caption > div::before{background:none}
+
+/* ===== polish: calmer rhythm, balanced headings, consistent cards ===== */
+:root { --section: clamp(3.5rem, 7vw, 6rem); --radius: 16px; }
+h1, h2, h3 { text-wrap: balance; }
+p, .lead { text-wrap: pretty; }
+.section-head { margin-block-end: var(--s-7); }
+.hero__title { font-size: clamp(2.8rem, 5.2vw, 6rem); line-height: 1.05; }
+.btn { padding: 0.9rem 1.45rem; }
+.card:hover { translate: 0 -3px; border-color: var(--blue); }
+.chip { padding: 0.6rem 1rem; transition: border-color .2s; }
+.chip:hover { border-color: var(--blue); }
+:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { .card:hover { translate: none; } }

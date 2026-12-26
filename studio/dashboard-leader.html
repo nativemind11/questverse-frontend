@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex,nofollow">
-<title>لوحة قائد الفريق — Studio</title>
+<title>لوحة قائد الفريق — Questverse Studio</title>
 <meta name="description" content="سجّل جملك الصوتية وسلّمها بسهولة · Record and submit voice tasks">
 <meta name="theme-color" content="#EAF0FF">
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
@@ -50,8 +50,8 @@
   <div id="share-links" style="margin-top:18px;"></div>
 
   <div class="studio-card" style="margin-top:18px; display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;">
-    <div><div class="studio-eyebrow">تاسكات مفتوحة ليك</div><div class="studio-title" style="font-size:1.8rem; margin:0;" id="stat-open">—</div></div>
-    <p class="studio-hint" style="margin:0; max-width:420px;">الأرقام تحت متفصّلة لكل تاسك لوحده.</p>
+    <div><div class="studio-eyebrow">المهام المفتوحة لك</div><div class="studio-title" style="font-size:1.8rem; margin:0;" id="stat-open">—</div></div>
+    <p class="studio-hint" style="margin:0; max-width:420px;">الأرقام أدناه مفصّلة لكل مهمة على حدة.</p>
   </div>
 
   <div id="earnings-wrap"><p><a href="../workspace/earnings.html">عمولتي</a></p></div>
@@ -73,7 +73,7 @@
   </div>
 
   <div class="studio-card" style="margin-top:18px;">
-    <h3 style="margin-top:0;">تاسكات متاحة ليك</h3>
+    <h3 style="margin-top:0;">المهام المتاحة لك</h3>
     <div id="tasks-wrap"><p class="studio-hint">جاري التحميل...</p></div>
   </div>
 </main>
@@ -103,9 +103,9 @@
       const { items } = await NMStudio.apiMyFeedback();
       if (!items.length) { wrap.innerHTML = `<div class="studio-empty"><div class="icon"></div><p>لا توجد ملاحظات على فريقك حتى الآن.</p></div>`; return; }
       wrap.innerHTML = `<div class="studio-table-wrap"><table class="studio-table">
-        <thead><tr><th>العضو</th><th>التاسك</th><th>التسجيلات</th><th>المشكلة</th><th>الحالة</th><th>المهلة</th></tr></thead>
+        <thead><tr><th>العضو</th><th>المهمة</th><th>التسجيلات</th><th>المشكلة</th><th>الحالة</th><th>المهلة</th></tr></thead>
         <tbody>${items.slice(0, 50).map((i) => {
-          const st = i.is_final ? ["status-rejected", " رفض نهائي"] : i.overdue ? ["status-rejected", "⏰ متأخر"] : (FB_STATUS[i.status] || ["", i.status]);
+          const st = i.is_final ? ["status-rejected", " رفض نهائي"] : i.overdue ? ["status-rejected", "متأخر"] : (FB_STATUS[i.status] || ["", i.status]);
           const left = (i.status === "reworked" || i.status === "expired") ? null : NMStudio.timeLeft(i.rework_deadline);
           return `<tr>
             <td><span class="studio-code">${esc(i.fake_name)}</span><br>${esc(i.real_name || "")}<br><span style="font-family:var(--studio-mono); font-size:0.8rem; direction:ltr; unicode-bidi:plaintext;">${esc(i.email || "")}</span>${NMWork.tag(i.work_item)}</td>
@@ -145,7 +145,7 @@
         : tl.map((t) => {
             const ts = TASK_STATUS[t.status] || ["", t.status];
             return `<div class="studio-card" style="margin-top:18px;">
-              <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;"><h3 style="margin:0;">${esc(t.title)}</h3><span class="studio-pill ${ts[0]}">${ts[1]}</span>${NMPrice.badge(t.price_usd)}${t.deadline_at ? NMDeadline.pill(t.deadline_at) : ""}${t.skip_qa === true ? `<span class="studio-pill" title="تُرسل التسليمات إلى مدير البرنامج مباشرة دون مراجعة الجودة">⏭️ بدون مراجعة الجودة</span>` : ""}</div>
+              <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;"><h3 style="margin:0;">${esc(t.title)}</h3><span class="studio-pill ${ts[0]}">${ts[1]}</span>${NMPrice.badge(t.price_usd)}${t.deadline_at ? NMDeadline.pill(t.deadline_at) : ""}${t.skip_qa === true ? `<span class="studio-pill" title="تُرسل التسليمات إلى مدير البرنامج مباشرة دون مراجعة الجودة">بدون مراجعة الجودة</span>` : ""}</div>
               <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(150px, 1fr)); gap:14px; margin-top:14px;">
                 ${box("التسجيل جارٍ لديهم", t.in_progress)}
                 ${box("اتراجع من خلالنا", t.reviewed_by_us, t.reviewed_by_us_delivered ? `منها ما سُلِّم إلى العميل: ${t.reviewed_by_us_delivered}` : "")}
@@ -158,13 +158,13 @@
       team.innerHTML = !sessions.length
         ? `<div class="studio-empty"><div class="icon"></div><p>لم يسجل أحد برمزك بعد. أرسل رابط الأعضاء أعلاه.</p></div>`
         : `<div class="studio-table-wrap"><table class="studio-table">
-            <thead><tr><th>العضو</th><th>التاسك</th><th>التقدّم</th><th>الحالة</th><th>ملاحظة</th></tr></thead>
+            <thead><tr><th>العضو</th><th>المهمة</th><th>التقدّم</th><th>الحالة</th><th>ملاحظة</th></tr></thead>
             <tbody>${sessions.map((x) => {
               const CAT = {
                 company: ["status-rejected", "↩️ رفضه العميل — يحتاج إلى إعادة"],
                 final: ["status-rejected", " رفض نهائي"],
               };
-              const st = CAT[x.cat] || (x.status === "approved" && x.delivered ? ["status-approved", "📦 سُلِّم إلى العميل"] : x.status === "approved" ? (x.accepted_at ? ["status-approved", "✅ اكتملت"] : ["status-pending", "⏳ في انتظار الفيدباك"]) : (SESSION_STATUS[x.status] || ["", x.status]));
+              const st = CAT[x.cat] || (x.status === "approved" && x.delivered ? ["status-approved", "سُلِّم إلى العميل"] : x.status === "approved" ? (x.accepted_at ? ["status-approved", "اكتملت"] : ["status-pending", "في انتظار الفيدباك"]) : (SESSION_STATUS[x.status] || ["", x.status]));
               const showNote = x.status === "rejected" || x.cat === "company";
               const left = showNote && x.rework_deadline ? NMStudio.timeLeft(x.rework_deadline) : null;
               const note = showNote
@@ -185,10 +185,10 @@
       tasks.innerHTML = !tl.length
         ? `<div class="studio-empty"><div class="icon"></div><p>لم يربط مدير البرنامج رمزك بأي مهمة بعد.</p></div>`
         : `<div class="studio-table-wrap"><table class="studio-table">
-            <thead><tr><th>التاسك</th><th>السعر</th><th>الحالة</th><th>الأعضاء</th><th>بيسجّلوا</th><th>اتراجع من خلالنا</th><th>اتراجع من الشركة</th><th>رفض نهائي</th><th>مرفوضة</th><th>مقبول من الشركة</th></tr></thead>
+            <thead><tr><th>المهمة</th><th>السعر</th><th>الحالة</th><th>الأعضاء</th><th>بيسجّلوا</th><th>اتراجع من خلالنا</th><th>اتراجع من الشركة</th><th>رفض نهائي</th><th>مرفوضة</th><th>مقبول من الشركة</th></tr></thead>
             <tbody>${tl.map((t) => {
               const ts = TASK_STATUS[t.status] || ["", t.status];
-              return `<tr><td>${esc(t.title)}${t.skip_qa === true ? `<br><span class="studio-pill" title="تُرسل التسليمات إلى مدير البرنامج مباشرة دون مراجعة الجودة">⏭️ بدون مراجعة الجودة</span>` : ""}</td><td>${NMPrice.num(t.price_usd) !== null ? NMPrice.badge(t.price_usd) : "—"}</td><td><span class="studio-pill ${ts[0]}">${ts[1]}</span></td>
+              return `<tr><td>${esc(t.title)}${t.skip_qa === true ? `<br><span class="studio-pill" title="تُرسل التسليمات إلى مدير البرنامج مباشرة دون مراجعة الجودة">بدون مراجعة الجودة</span>` : ""}</td><td>${NMPrice.num(t.price_usd) !== null ? NMPrice.badge(t.price_usd) : "—"}</td><td><span class="studio-pill ${ts[0]}">${ts[1]}</span></td>
                 <td>${t.sessions}</td><td>${t.in_progress}</td><td>${t.reviewed_by_us}</td><td>${t.reviewed_by_company}</td><td>${t.final_rejected}</td><td>${t.rejected}</td><td>${t.accepted || 0}</td></tr>`;
             }).join("")}</tbody></table></div>`;
     } catch (err) {

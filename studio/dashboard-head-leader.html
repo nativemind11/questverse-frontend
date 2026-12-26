@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex,nofollow">
-<title>لوحة مدير البرنامج — Studio</title>
+<title>لوحة مدير البرنامج — Questverse Studio</title>
 <meta name="description" content="سجّل جملك الصوتية وسلّمها بسهولة · Record and submit voice tasks">
 <meta name="theme-color" content="#EAF0FF">
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
@@ -111,7 +111,7 @@
       wrap.innerHTML = `
         <div class="studio-table-wrap">
           <table class="studio-table">
-            <thead><tr><th>التاسك</th><th>السعر</th><th>الحالة</th><th>الجمل</th><th>قادة الفرق</th><th>تسليمات</th><th>المطلوب</th><th>مراجعو الجودة</th><th>ذكور معتمدة</th><th>إناث معتمدة</th><th>المساحة</th><th>إجراءات</th></tr></thead>
+            <thead><tr><th>المهمة</th><th>السعر</th><th>الحالة</th><th>الجمل</th><th>قادة الفرق</th><th>تسليمات</th><th>المطلوب</th><th>مراجعو الجودة</th><th>ذكور معتمدة</th><th>إناث معتمدة</th><th>المساحة</th><th>إجراءات</th></tr></thead>
             <tbody>
               ${tasks.map(t => `
                 <tr>
@@ -127,7 +127,7 @@
                   <td>${t.approved_female_count}</td>
                   <td>${storageCell(t)}</td>
                   <td><div style="display:flex; gap:6px; flex-wrap:nowrap;">
-                    <a class="studio-btn studio-btn-secondary" style="padding:6px 12px; font-size:0.8rem; white-space:nowrap;" href="edit-task.html?id=${encodeURIComponent(t.id)}">✏️ تعديل</a>
+                    <a class="studio-btn studio-btn-secondary" style="padding:6px 12px; font-size:0.8rem; white-space:nowrap;" href="edit-task.html?id=${encodeURIComponent(t.id)}">تعديل</a>
                     <button type="button" class="studio-btn studio-btn-secondary" style="padding:6px 12px; font-size:0.8rem; white-space:nowrap; color:var(--studio-danger); border-color:currentColor;" data-delete="${t.id}" data-title="${escapeHtml(t.title)}"> حذف نهائي</button>
                   </div></td>
                 </tr>`).join("")}
@@ -148,7 +148,7 @@
       <span dir="ltr" class="${s.full ? "studio-error" : ""}" style="${s.full ? "display:inline; background:none; border:none; padding:0;" : ""}">${s.used} / ${s.max}</span></div>`).join("");
   }
   function qaCell(t) {
-    if (t.skip_qa === true) return `<span class="studio-pill status-approved" title="تُرسل التسليمات إلى صفحة التسليم مباشرة">⏭️ بدون مراجعة الجودة</span>`;   // v13
+    if (t.skip_qa === true) return `<span class="studio-pill status-approved" title="تُرسل التسليمات إلى صفحة التسليم مباشرة">بدون مراجعة الجودة</span>`;   // v13
     const list = t.qa_summary || [];
     return list.length ? list.map(q => `<div>${escapeHtml(q.name)} <span dir="ltr" class="studio-hint">(${q.n})</span></div>`).join("") : `<span class="studio-hint">—</span>`;
   }
@@ -192,7 +192,7 @@
     if (b) openDelete(b.dataset.delete, b.dataset.title);
   });
   function openDelete(taskId, title) {
-    showFinalize(`<h3 style="margin-top:0;"> حذف التاسك نهائيًا</h3>
+    showFinalize(`<h3 style="margin-top:0;"> حذف المهمة نهائيًا</h3>
       <p class="studio-subtitle" style="margin-top:-6px;"><strong>${escapeHtml(title)}</strong></p>
       <p class="studio-error" style="display:block;">الحذف نهائي ويشمل الجمل والتسجيلات والمراجعات والملاحظات وملفات Drive.</p>
       <div class="studio-field"><label for="del-confirm">اكتب اسم المهمة مطابقًا للتأكيد</label><input type="text" id="del-confirm" autocomplete="off"></div>
@@ -208,7 +208,7 @@
       go.disabled = true; go.textContent = "جاري الحذف...";
       try {
         const r = await NMStudio.apiDeleteTask(taskId, input.value);
-        showFinalize(`<h3 style="margin-top:0;"> اتحذفت التاسك</h3>
+        showFinalize(`<h3 style="margin-top:0;"> حُذفت المهمة</h3>
           ${r.storageWarning ? `<p class="studio-error" style="display:block;">${escapeHtml(r.storageWarning)}</p>` : ""}
           <button class="studio-btn studio-btn-primary studio-btn-block" id="del-close">تمام</button>`);
         document.getElementById("del-close").onclick = closeFinalize;
@@ -222,10 +222,10 @@
   }
 
   async function openFinalize(taskId, title) {
-    showFinalize(`<h3 style="margin-top:0;"> إنهاء التاسك نهائيًا</h3><p class="studio-hint">جاري الفحص...</p>`);
+    showFinalize(`<h3 style="margin-top:0;"> إنهاء المهمة نهائيًا</h3><p class="studio-hint">جاري الفحص...</p>`);
     try {
       const info = await NMStudio.apiFinalizeInfo(taskId);
-      const header = `<h3 style="margin-top:0;"> إنهاء التاسك نهائيًا</h3><p class="studio-subtitle" style="margin-top:-6px;"><strong>${escapeHtml(title)}</strong></p>`;
+      const header = `<h3 style="margin-top:0;"> إنهاء المهمة نهائيًا</h3><p class="studio-subtitle" style="margin-top:-6px;"><strong>${escapeHtml(title)}</strong></p>`;
       if (info.alreadyCleared) {
         showFinalize(header + `<p>تم إفراغ هذه المهمة من قبل.</p><button class="studio-btn studio-btn-secondary studio-btn-block" id="fin-close">إغلاق</button>`);
         document.getElementById("fin-close").onclick = closeFinalize;
@@ -246,7 +246,7 @@
          <p style="color:var(--studio-danger); font-weight:700;">هذا الإجراء نهائي ولا يمكن التراجع عنه.</p>
          <label style="display:flex; gap:10px; align-items:flex-start; margin:14px 0; cursor:pointer;">
            <input type="checkbox" id="fin-ok" style="margin-top:4px;">
-           <span>أنا شايف إن التاسك خلص تمامًا (الفيدباك خلص، والملفات اتحمّلت عندي).</span>
+           <span>أؤكد أن المهمة انتهت تمامًا (اكتملت الملاحظات ونزّلتُ الملفات).</span>
          </label>
          <p class="studio-error" id="fin-error"></p>
          <div style="display:flex; gap:10px;">
@@ -258,7 +258,7 @@
       document.getElementById("fin-cancel").onclick = closeFinalize;
       go.onclick = () => runFinalize(taskId, title);
     } catch (err) {
-      showFinalize(`<h3 style="margin-top:0;"> إنهاء التاسك نهائيًا</h3><p class="studio-error" style="display:block;">${escapeHtml(err.message)}</p><button class="studio-btn studio-btn-secondary studio-btn-block" id="fin-close">إغلاق</button>`);
+      showFinalize(`<h3 style="margin-top:0;"> إنهاء المهمة نهائيًا</h3><p class="studio-error" style="display:block;">${escapeHtml(err.message)}</p><button class="studio-btn studio-btn-secondary studio-btn-block" id="fin-close">إغلاق</button>`);
       document.getElementById("fin-close").onclick = closeFinalize;
     }
   }
@@ -271,7 +271,7 @@
         const r = await NMStudio.apiFinalizeRun(taskId);
         freed += Number(r.freedBytes) || 0;
         if (r.done) {
-          showFinalize(`<h3 style="margin-top:0;"> التاسك اتفضّ</h3>
+          showFinalize(`<h3 style="margin-top:0;"> المهمة أُفرغت</h3>
             <p>اتمسحت كل ملفات ${escapeHtml(title)} من التخزين.</p>
             ${freed > 0 ? `<p class="studio-hint">المساحة المحررة: ${fmtBytes(freed)}</p>` : ""}
             <button class="studio-btn studio-btn-primary studio-btn-block" id="fin-close">تمام</button>`);
@@ -374,7 +374,7 @@
       const leaders = await NMStudio.apiGetLeaders();
       wrap.innerHTML = leaders.length
         ? `<div class="studio-table-wrap"><table class="studio-table">
-            <thead><tr><th>الكود</th><th>الاسم</th><th>الإيميل</th><th>الفريق</th><th>التسليمات</th><th>التاسكات</th><th>الحالة</th><th></th></tr></thead>
+            <thead><tr><th>الكود</th><th>الاسم</th><th>الإيميل</th><th>الفريق</th><th>التسليمات</th><th>المهام</th><th>الحالة</th><th></th></tr></thead>
             <tbody>${leaders.map(l => `<tr>
               <td><span class="studio-code">${escapeHtml(l.leader_code)}</span></td>
               <td>${escapeHtml(l.name)}</td>

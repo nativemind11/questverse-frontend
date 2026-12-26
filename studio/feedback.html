@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex,nofollow">
-<title>فيدباك الشركة — Studio</title>
+<title>ملاحظات العميل — Questverse Studio</title>
 <meta name="description" content="سجّل جملك الصوتية وسلّمها بسهولة · Record and submit voice tasks">
 <meta name="theme-color" content="#EAF0FF">
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
@@ -94,7 +94,7 @@
   </div>
 
   <div class="studio-field fb-filter" id="filter-box">
-    <select id="filter-task"><option value="">كل التاسكات</option></select>
+    <select id="filter-task"><option value="">جميع المهام</option></select>
   </div>
 
   <!-- 1) live feedback: task -> feedback file -> one row per person -->
@@ -115,7 +115,7 @@
     <h3>1) الملف</h3>
     <div class="fb-grid">
       <div class="studio-field" style="margin:0;">
-        <label for="task-select">التاسك</label>
+        <label for="task-select">المهمة</label>
         <select id="task-select"><option value="">— اختر المهمة —</option></select>
       </div>
       <div class="studio-field" style="margin:0;">
@@ -247,7 +247,7 @@
       const tasks = await NMStudio.apiGetMyTasks();
       const opts = tasks.map((t) => `<option value="${esc(t.id)}">${esc(t.title)}</option>`).join("");
       $("task-select").innerHTML = `<option value="">— اختر المهمة —</option>${opts}`;
-      $("filter-task").innerHTML = `<option value="">كل التاسكات</option>${opts}`;
+      $("filter-task").innerHTML = `<option value="">جميع المهام</option>${opts}`;
     } catch (err) { showErr("upload-error", err.message); }
   }
 
@@ -387,7 +387,7 @@
   function matchNote(r) {
     if (!r.match) return "";
     const m = r.match;
-    const sure = m.how === "file+text" ? "✅ الرقم والنص متطابقين" : m.how === "file" ? "✅ بالرقم" : "⚠️ بالنص فقط (رقم الملف غير مطابق)";
+    const sure = m.how === "file+text" ? "الرقم والنص متطابقين" : m.how === "file" ? "بالرقم" : "بالنص فقط (رقم الملف غير مطابق)";
     return `<span class="fb-how ${m.how === "text" && m.note ? "weak" : ""}">${esc(m.text)}${m.speed ? " · " + esc(m.speed) : ""}<br>${sure}</span>`;
   }
 
@@ -396,7 +396,7 @@
   const SYM = { male: "♂", female: "♀" };
   const HOW = {
     exact: " الاسم كامل", prefix: " الاسم كامل", first: " بالاسم الأول", second: " بالاسم الأول والتاني",
-    extras: " بالسن/النوع", manual: "✋ اخترته بإيدك",
+    extras: " بالسن/النوع", manual: "اخترته بإيدك",
   };
   function renderNames() {
     const box = $("names-box");
@@ -419,7 +419,7 @@
       const nearIds = new Set(near.map((p) => p.id));
       const sel = chosen && byId.get(chosen) && !nearIds.has(chosen) ? [byId.get(chosen)] : [];
       const first = [...sel, ...near];
-      const badge = excluded ? `<span class="fb-err">🚫 ألغيت المطابقة</span>` : notDel ? `<span class="fb-how weak">⏳ لم تُسلَّم إلى العميل بعد</span><span class="fb-how weak">${esc(e.notDelivered.fakeName)}</span>` : !chosen ? `<span class="fb-err">❌ تعذر العثور على العضو</span>` : `<span class="${problem === "review" ? "fb-how weak" : "fb-ok"}">${HOW[e.how] || HOW.exact}</span>`;
+      const badge = excluded ? `<span class="fb-err">ألغيت المطابقة</span>` : notDel ? `<span class="fb-how weak">لم تُسلَّم إلى العميل بعد</span><span class="fb-how weak">${esc(e.notDelivered.fakeName)}</span>` : !chosen ? `<span class="fb-err">تعذر العثور على العضو</span>` : `<span class="${problem === "review" ? "fb-how weak" : "fb-ok"}">${HOW[e.how] || HOW.exact}</span>`;
       const c = e.conflict ? `<span class="fb-how weak"> الملف بيقول: ${SYM[e.conflict.file.gender] || ""} ${esc(e.conflict.file.age || "")}</span><span class="fb-how weak">العضو: ${SYM[e.person.gender] || ""} ${e.person.age == null ? "" : esc(e.person.age)}</span>` : "";
       return `<tr><td class="fb-email">${esc(e.label)}</td><td>${e.rows} صف</td>
         <td><select data-label="${esc(e.label)}"><option value="">${excluded ? "↺ رجّع المطابقة التلقائية" : "— اختر العضو —"}</option>${chosen ? `<option value="none"> ليس هو — إلغاء المطابقة</option>` : ""}${excluded ? `<option value="none"> ليس هو (ملغى)</option>` : ""}${first.length ? `<option disabled>الأقرب</option>${first.map(opt).join("")}` : ""}<option disabled>جميع من وصل تسليمهم إلى العميل</option>${people.filter(can).map(opt).join("")}</select></td>
@@ -458,7 +458,7 @@
       <span class="studio-pill status-pending"> ${summary.sessions} عضو</span>
       ${summary.final ? `<span class="studio-pill status-rejected"> ${summary.final} رفض نهائي (من غير إعادة)</span>` : ""}
       ${summary.ignored ? `<span class="studio-pill status-pending"> ${summary.ignored} صف اتجاهل (${ign})</span>` : ""}
-      <span class="studio-hint">التاسك "${esc(task.title)}" فيها ${sampleCount} تسجيل لكل عضو</span>`;
+      <span class="studio-hint">المهمة "${esc(task.title)}" فيها ${sampleCount} تسجيل لكل عضو</span>`;
     // v7: ONE row per person — all of his recordings (with the sentence) side by side, nothing repeated
     const people = new Map();
     for (const r of results.filter((x) => x.ok)) {
@@ -614,8 +614,8 @@
     const zipPane = `
       <p class="studio-hint">المعروضون هنا فقط <b>سلّم الريورك</b> المعتمدة من مراجع الجودة، في ملف ZIP لكل نوع، ثم تظهر في «الإعادات المسلَّمة».</p>
       <div class="fb-btnrow">
-        <button class="studio-btn studio-btn-primary" data-collect data-file="${esc(f.fileId)}" data-gender="male" ${f.ready.male ? "" : "disabled"}> تجميع الولاد (${f.ready.male})</button>
-        <button class="studio-btn studio-btn-primary" data-collect data-file="${esc(f.fileId)}" data-gender="female" ${f.ready.female ? "" : "disabled"}> تجميع البنات (${f.ready.female})</button>
+        <button class="studio-btn studio-btn-primary" data-collect data-file="${esc(f.fileId)}" data-gender="male" ${f.ready.male ? "" : "disabled"}> تجميع الذكور (${f.ready.male})</button>
+        <button class="studio-btn studio-btn-primary" data-collect data-file="${esc(f.fileId)}" data-gender="female" ${f.ready.female ? "" : "disabled"}> تجميع الإناث (${f.ready.female})</button>
       </div>`;
     const sheetPane = `
       <p class="studio-hint">ملف Excel بأسماء من سلّموا الإعادة، مع تاريخ التسليم واسم المراجع.</p>
@@ -623,7 +623,7 @@
         <thead><tr><th>الاسم في الملف</th><th>الاسم المستعار</th><th>النوع</th><th>الجمل المعادة</th><th>سلّم الريورك</th><th>مراجع الجودة</th></tr></thead>
         <tbody>${ready.map((p) => `<tr><td class="fb-email">${esc(p.label)}</td><td><span class="studio-code">${esc(p.fakeName)}</span>${NMWork.tag(p.workItem)}</td><td>${SYM[p.gender] || ""}</td><td>${p.numbers.map(chip).join("")}</td><td>${esc(fmt(p.reworkedAt, true))}</td><td>${esc(p.qaName || "—")}</td></tr>`).join("")}</tbody>
       </table></div>` : `<p class="studio-hint">لا يوجد أحد جاهز حاليًا.</p>`}
-      <div class="fb-btnrow"><button class="studio-btn studio-btn-secondary" data-sheet data-file="${esc(f.fileId)}" ${ready.length ? "" : "disabled"}>⬇️ تنزيل الشيت (Excel)</button></div>`;
+      <div class="fb-btnrow"><button class="studio-btn studio-btn-secondary" data-sheet data-file="${esc(f.fileId)}" ${ready.length ? "" : "disabled"}>تنزيل الشيت (Excel)</button></div>`;
     return `
     <div class="studio-card fb-file">
       <div class="fb-fhead">
@@ -635,8 +635,8 @@
         <tbody>${f.people.map(personRow).join("")}</tbody>
       </table></div>
       <div class="fb-mini-tabs">
-        <div class="fb-mini-tab ${pane === "zip" ? "active" : ""}" data-pane-tab data-file="${esc(f.fileId)}" data-pane="zip">📦 ZIP</div>
-        <div class="fb-mini-tab ${pane === "sheet" ? "active" : ""}" data-pane-tab data-file="${esc(f.fileId)}" data-pane="sheet">📊 شيت</div>
+        <div class="fb-mini-tab ${pane === "zip" ? "active" : ""}" data-pane-tab data-file="${esc(f.fileId)}" data-pane="zip">ZIP</div>
+        <div class="fb-mini-tab ${pane === "sheet" ? "active" : ""}" data-pane-tab data-file="${esc(f.fileId)}" data-pane="sheet">شيت</div>
       </div>
       ${pane === "zip" ? zipPane : sheetPane}
     </div>`;
@@ -668,7 +668,7 @@
     const col = ev.target.closest("[data-collect]");
     if (col) {
       const boys = col.dataset.gender === "male";
-      if (!confirm(`سيُجمَّع ${boys ? "الولاد" : "البنات"} من الإعادات المعتمدة في ملف ZIP وينتقل إلى «الإعادات المسلَّمة». متابعة؟`)) return;
+      if (!confirm(`سيُجمَّع ${boys ? "الذكور" : "الإناث"} من الإعادات المعتمدة في ملف ZIP وينتقل إلى «الإعادات المسلَّمة». متابعة؟`)) return;
       const old = col.textContent;
       col.disabled = true; col.textContent = "جاري التجميع...";
       try {
@@ -696,8 +696,8 @@
                 <b>${b.gender === "male" ? "👦 <span>ولاد</span>" : "👧 <span>بنات</span>"}</b>
                 <span>${b.people.length} <span>أشخاص</span></span>
                 <span class="studio-hint"><span>سُلِّم</span> ${esc(fmt(b.deliveredAt || b.createdAt))}</span>
-                ${b.status === "collecting" ? `<span class="studio-pill status-pending">⏳ قيد التجميع</span>` : ""}
-                ${b.status === "delivered" && !b.zipPurgedAt ? `<button class="studio-btn studio-btn-secondary" style="padding:4px 10px;" data-zip="${esc(b.id)}">⬇️ ZIP</button>` : ""}
+                ${b.status === "collecting" ? `<span class="studio-pill status-pending">قيد التجميع</span>` : ""}
+                ${b.status === "delivered" && !b.zipPurgedAt ? `<button class="studio-btn studio-btn-secondary" style="padding:4px 10px;" data-zip="${esc(b.id)}">ZIP</button>` : ""}
                 ${b.zipPurgedAt ? `<span class="studio-hint"><span>حُذف ملف ZIP من التخزين</span></span>` : ""}
                 ${b.status === "delivered" ? `<button class="studio-btn studio-btn-secondary" style="padding:4px 10px;" data-batch-sheet="${esc(b.id)}">⬇️ <span>الشيت</span></button>` : ""}
               </summary>

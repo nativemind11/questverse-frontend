@@ -69,7 +69,7 @@
       ? (ar() ? ["اضغط «aA» أو أيقونة الإعدادات بجوار العنوان", "اختر إعدادات الموقع ثم الميكروفون", "اختر «سماح» وحدّث الصفحة"] : ["Tap “aA” or the settings icon next to the address", "Open Website Settings, then Microphone", "Choose Allow and reload"])
       : android
       ? (ar() ? ["اضغط أيقونة القفل بجوار العنوان", "اختر الأذونات ثم الميكروفون", "اختر «سماح» وحدّث الصفحة"] : ["Tap the lock icon next to the address", "Open Permissions, then Microphone", "Choose Allow and reload"])
-      : (ar() ? ["اضغط أيقونة القفل 🔒 بجوار العنوان", "بجوار «الميكروفون» اختر «سماح»", "حدّث الصفحة"] : ["Click the lock icon 🔒 next to the address", "Set Microphone to Allow", "Reload the page"]);
+      : (ar() ? ["اضغط أيقونة القفل بجوار العنوان", "بجوار «الميكروفون» اختر «سماح»", "حدّث الصفحة"] : ["Click the lock icon next to the address", "Set Microphone to Allow", "Reload the page"]);
     help.textContent = "";
     var title = document.createElement("strong"), ol = document.createElement("ol");
     title.textContent = ar() ? "لتفعيل الميكروفون:" : "To turn the microphone on:";

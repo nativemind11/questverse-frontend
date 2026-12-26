@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex,nofollow">
-<title>تعديل التاسك — Studio</title>
+<title>تعديل المهمة — Questverse Studio</title>
 <meta name="description" content="سجّل جملك الصوتية وسلّمها بسهولة · Record and submit voice tasks">
 <meta name="theme-color" content="#EAF0FF">
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
@@ -13,10 +13,10 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Questverse Studio">
 <meta property="og:locale" content="ar_AR">
-<meta property="og:title" content="تعديل التاسك — Studio">
+<meta property="og:title" content="تعديل المهمة — Studio">
 <meta property="og:description" content="سجّل جملك الصوتية وسلّمها بسهولة · Record and submit voice tasks">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="تعديل التاسك — Studio">
+<meta name="twitter:title" content="تعديل المهمة — Studio">
 <meta name="twitter:description" content="سجّل جملك الصوتية وسلّمها بسهولة · Record and submit voice tasks">
 <link rel="stylesheet" href="css/studio.css">
 <link rel="stylesheet" href="../workspace/css/shell.css">
@@ -46,7 +46,7 @@
 
     <!-- 1) basics -->
     <div class="studio-card">
-      <div class="studio-eyebrow">تعديل التاسك</div>
+      <div class="studio-eyebrow">تعديل المهمة</div>
       <h1 class="studio-title" id="task-title-h">—</h1>
       <p class="studio-hint">تُطبَّق هذه التعديلات فورًا، حتى على مهمة منشورة يجري التسجيل فيها.</p>
       <div id="system-line" style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:6px;"></div>
@@ -71,7 +71,7 @@
       <div class="studio-field">
         <label class="fb-check"><input type="checkbox" id="e-has-price"> إضافة سعر للمهمة (بالدولار)</label>
         <div id="e-price-box" class="hidden" style="margin-top:8px;">
-          <label for="e-price">سعر التاسك بالدولار ($)</label>
+          <label for="e-price">سعر المهمة بالدولار ($)</label>
           <input type="text" id="e-price" inputmode="decimal" autocomplete="off" dir="ltr" placeholder="مثال: 5 أو 12.50" style="max-width:220px;">
           <p class="studio-hint" style="margin-top:6px;">السعر اختياري، ويظهر للأعضاء على المهمة. يمكنك تعديله أو إزالته لاحقًا.</p>
         </div>
@@ -142,7 +142,7 @@
 
       <!-- v10: task password. Saved on its own (never together with the basics), and never shown back: only replaced or removed -->
       <div class="studio-card" id="lock-card" style="background:var(--studio-surface-2); padding:14px; margin-top:20px;">
-        <h3 style="margin:0 0 6px;">كلمة سر التاسك</h3>
+        <h3 style="margin:0 0 6px;">كلمة مرور المهمة</h3>
         <p class="studio-hint" id="lock-state" style="margin:0 0 12px;"></p>
         <div class="studio-field" style="margin-bottom:10px;">
           <label for="e-password">كلمة السر الجديدة</label>
@@ -177,7 +177,7 @@
           <label for="m-identity-mode">هوية العضو</label>
           <select id="m-identity-mode">
             <option value="names">أسماء مستعارة (ملف واحد)</option>
-            <option value="codes">أكواد (قايمة للولاد وقايمة للبنات)</option>
+            <option value="codes">رموز (قائمة للذكور وقائمة للإناث)</option>
             <option value="real">الأسامي الحقيقية للأعضاء (من حسابهم)</option>
           </select>
         </div>
@@ -260,15 +260,15 @@
       <div id="scripts-assign-bar" style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:8px;">
         <label class="fb-check" style="margin:0;"><input type="checkbox" id="scripts-pick-all"> تحديد كل المتاح</label>
         <span class="studio-hint" style="margin:0;" id="scripts-picked"><span dir="ltr">0</span> <span>سكريبت متحدد</span></span>
-        <button type="button" class="studio-btn studio-btn-secondary" style="padding:4px 10px; font-size:0.8rem;" data-assign="male">للولاد</button>
-        <button type="button" class="studio-btn studio-btn-secondary" style="padding:4px 10px; font-size:0.8rem;" data-assign="female">للبنات</button>
+        <button type="button" class="studio-btn studio-btn-secondary" style="padding:4px 10px; font-size:0.8rem;" data-assign="male">للذكور</button>
+        <button type="button" class="studio-btn studio-btn-secondary" style="padding:4px 10px; font-size:0.8rem;" data-assign="female">للإناث</button>
         <button type="button" class="studio-btn studio-btn-secondary" style="padding:4px 10px; font-size:0.8rem;" data-assign="any">لأي حد</button>
       </div>
       <div id="scripts-list" style="max-height:260px; overflow-y:auto; margin-bottom:12px;"></div>
       <div class="studio-field">
         <label for="add-scripts-for">السكريبتات الجديدة لمين؟</label>
         <select id="add-scripts-for">
-          <option value="any" selected>أي عضو (ولاد وبنات)</option>
+          <option value="any" selected>أي عضو (ذكور وإناث)</option>
           <option value="male">الذكور فقط</option>
           <option value="female">الإناث فقط</option>
         </select>
@@ -289,23 +289,23 @@
       <p class="studio-hint" id="codes-summary"></p>
       <div class="studio-grid cols-2">
         <div class="studio-field">
-          <label for="add-codes-male">إضافة أكواد الولاد (.txt)</label>
+          <label for="add-codes-male">إضافة رموز الذكور (.txt)</label>
           <input type="file" id="add-codes-male" accept=".txt">
         </div>
         <div class="studio-field">
-          <label for="add-codes-female">إضافة أكواد البنات (.txt)</label>
+          <label for="add-codes-female">إضافة رموز الإناث (.txt)</label>
           <input type="file" id="add-codes-female" accept=".txt">
         </div>
       </div>
       <div id="codes-split-card" class="hidden">
         <p class="studio-hint" style="margin:6px 0;">أو ارفع الرموز حسب الفئة العمرية (مفعّلة لهذه المهمة):</p>
         <div class="studio-grid cols-3">
-          <div class="studio-field"><label for="add-codes-male_child">ولاد — أطفال (.txt)</label><input type="file" id="add-codes-male_child" accept=".txt"></div>
-          <div class="studio-field"><label for="add-codes-male_adult">ولاد — بالغين (.txt)</label><input type="file" id="add-codes-male_adult" accept=".txt"></div>
-          <div class="studio-field"><label for="add-codes-male_elderly">ولاد — كبار سن (.txt)</label><input type="file" id="add-codes-male_elderly" accept=".txt"></div>
-          <div class="studio-field"><label for="add-codes-female_child">بنات — أطفال (.txt)</label><input type="file" id="add-codes-female_child" accept=".txt"></div>
-          <div class="studio-field"><label for="add-codes-female_adult">بنات — بالغين (.txt)</label><input type="file" id="add-codes-female_adult" accept=".txt"></div>
-          <div class="studio-field"><label for="add-codes-female_elderly">بنات — كبار سن (.txt)</label><input type="file" id="add-codes-female_elderly" accept=".txt"></div>
+          <div class="studio-field"><label for="add-codes-male_child">ذكور — أطفال (.txt)</label><input type="file" id="add-codes-male_child" accept=".txt"></div>
+          <div class="studio-field"><label for="add-codes-male_adult">ذكور — بالغون (.txt)</label><input type="file" id="add-codes-male_adult" accept=".txt"></div>
+          <div class="studio-field"><label for="add-codes-male_elderly">ذكور — كبار السن (.txt)</label><input type="file" id="add-codes-male_elderly" accept=".txt"></div>
+          <div class="studio-field"><label for="add-codes-female_child">إناث — أطفال (.txt)</label><input type="file" id="add-codes-female_child" accept=".txt"></div>
+          <div class="studio-field"><label for="add-codes-female_adult">إناث — بالغات (.txt)</label><input type="file" id="add-codes-female_adult" accept=".txt"></div>
+          <div class="studio-field"><label for="add-codes-female_elderly">إناث — كبار السن (.txt)</label><input type="file" id="add-codes-female_elderly" accept=".txt"></div>
         </div>
       </div>
       <label class="fb-check" style="margin-top:8px;"><input type="checkbox" id="add-codes-replace"> استبدال القائمة الحالية بالجديدة، ويلزم عند التحويل بين قائمة واحدة وقوائم الفئات.</label>
@@ -333,11 +333,11 @@
 
     <!-- 5) publish -->
     <div class="studio-card" id="publish-card">
-      <h3 style="margin-top:0;">نشر التاسك</h3>
+      <h3 style="margin-top:0;">نشر المهمة</h3>
       <p class="studio-hint" style="margin-top:0;" id="publish-status"></p>
       <p class="studio-error" id="publish-error"></p>
       <p class="studio-success" id="publish-success"></p>
-      <button type="button" class="studio-btn studio-btn-primary studio-btn-block" id="publish-btn"> نشر التاسك للأعضاء</button>
+      <button type="button" class="studio-btn studio-btn-primary studio-btn-block" id="publish-btn"> نشر المهمة للأعضاء</button>
       <a href="dashboard-head-leader.html" class="studio-btn studio-btn-secondary studio-btn-block" style="margin-top:10px;">الرجوع للوحة التحكم</a>
     </div>
 
@@ -457,7 +457,7 @@
         task = await NMStudio.apiUpdateTask(taskId, { accessPassword: null });
         $("e-password").value = "";
         renderLock();
-        flashOk("lock-success", "✓ اتلغت الحماية، التاسك بقى مفتوح");
+        flashOk("lock-success", "✓ أُلغيت الحماية، وأصبحت المهمة متاحة");
       } catch (err) { showMsg("lock-error", err.message); }
     });
     renderLock();      // busy() puts the old button label back, so draw the right one again
@@ -473,7 +473,7 @@
     if (!StudioHours.valid(idleHours)) return showMsg("basic-error", `اكتب مهلة الجلسة الساكتة بالساعات (رقم صحيح من 1 لـ ${StudioHours.MAX}).`);
     const priceOn = $("e-has-price").checked;
     const priceText = priceOn ? $("e-price").value.trim().replace(/^\$/, "").trim() : "";
-    if (priceOn && !NMPrice.valid(priceText)) return showMsg("basic-error", "اكتب سعر التاسك بالدولار (رقم أكبر من صفر، مثال: 5 أو 12.50) أو شيل علامة إضافة السعر.");
+    if (priceOn && !NMPrice.valid(priceText)) return showMsg("basic-error", "أدخل سعر المهمة بالدولار (رقم أكبر من صفر، مثل 5 أو 12.50) أو ألغِ خيار إضافة السعر.");
     const commissionText = $("e-commission").value.trim().replace(/^\$/, "").trim();
     if (commissionText && !NMPrice.valid(commissionText)) return showMsg("basic-error", "يجب أن تكون العمولة رقمًا أكبر من صفر.");
     // v14: deadline. Unticked = no deadline. Saving without touching it sends the same moment back, which changes nothing.
@@ -518,8 +518,8 @@
         `</tbody></table></div>`;
     } else {
       box.innerHTML = `<div class="studio-grid cols-2">
-        <div class="studio-field" style="margin:0;"><label>عدد الأولاد</label>${cell("male", "")}</div>
-        <div class="studio-field" style="margin:0;"><label>عدد البنات</label>${cell("female", "")}</div></div>`;
+        <div class="studio-field" style="margin:0;"><label>عدد الذكور</label>${cell("male", "")}</div>
+        <div class="studio-field" style="margin:0;"><label>عدد الإناث</label>${cell("female", "")}</div></div>`;
     }
   }
   $("q-brackets").addEventListener("change", renderQuotaInputs);
@@ -553,7 +553,7 @@
     $("quota-save").disabled = active;
     const box = $("lq-inputs");
     const keep = {}; box.querySelectorAll("input").forEach((i) => { keep[i.closest("[data-leader]").dataset.leader + "#" + i.dataset.k] = i.value; });
-    if (!taskLeaders.length) { box.innerHTML = `<p class="studio-hint mb-0">ضيف قائد فريق للتاسك الأول وبعدين حدد حصته.</p>`; return; }
+    if (!taskLeaders.length) { box.innerHTML = `<p class="studio-hint mb-0">أضف قائد فريق للمهمة أولًا ثم حدد حصته.</p>`; return; }
     const brackets = !!task.use_age_brackets;
     const rowOf = (lid, g, b) => leaderQuotas.find((r) => r.leaderId === lid && r.gender === g && (r.ageBracket || "") === b) || null;
     const usedOf = (lid, g, b) => { const sl = leaderSlots[lid]; const s = sl && sl.slots.find((x) => x.gender === g && (x.ageBracket || "") === b); return s ? s.used : 0; };
@@ -568,8 +568,8 @@
       const body = brackets
         ? `<div class="studio-table-wrap"><table class="studio-table"><thead><tr><th></th><th>ولاد</th><th>بنات</th></tr></thead><tbody>` +
           BRACKET_ROWS.map(([b, label]) => `<tr><td>${label}</td><td>${cell(l.id, "male", b)}</td><td>${cell(l.id, "female", b)}</td></tr>`).join("") + `</tbody></table></div>`
-        : `<div class="studio-grid cols-2"><div class="studio-field" style="margin:0;"><label>عدد الأولاد</label>${cell(l.id, "male", "")}</div>
-           <div class="studio-field" style="margin:0;"><label>عدد البنات</label>${cell(l.id, "female", "")}</div></div>`;
+        : `<div class="studio-grid cols-2"><div class="studio-field" style="margin:0;"><label>عدد الذكور</label>${cell(l.id, "male", "")}</div>
+           <div class="studio-field" style="margin:0;"><label>عدد الإناث</label>${cell(l.id, "female", "")}</div></div>`;
       return `<div data-leader="${l.id}" style="padding:10px 0; border-bottom:1px solid var(--studio-border);">${head}${body}</div>`;
     }).join("");
   }
@@ -647,7 +647,7 @@
           <div style="display:flex; align-items:center; gap:8px;">
             ${s.audio_url ? `<span class="studio-pill status-approved">✓ اترفع</span>` : ""}
             <input type="file" accept="audio/*" class="hidden" data-up="${s.id}">
-            <button type="button" class="studio-btn studio-btn-secondary" style="padding:6px 12px; font-size:0.8rem;" data-edit-text="${s.id}">✏️ نص الجملة</button>
+            <button type="button" class="studio-btn studio-btn-secondary" style="padding:6px 12px; font-size:0.8rem;" data-edit-text="${s.id}">نص الجملة</button>
             <button type="button" class="studio-btn studio-btn-secondary" style="padding:6px 12px; font-size:0.8rem;" data-pick="${s.id}"> ${s.audio_url ? "استبدال" : "إضافة سامبل"}</button>
           </div>
         </div>
@@ -712,10 +712,10 @@
     if (isPerPerson()) {
       const sg = task.scripts_by_gender || { male: { total: 0, left: 0 }, female: { total: 0, left: 0 }, any: { total: scripts.length, left: task.scripts_left } };
       $("scripts-summary").innerHTML = `<span>المتاح من السكريبتات:</span> <span dir="ltr">${task.scripts_left} / ${task.scripts_total}</span>` +
-        ` • <span>للولاد</span> <span dir="ltr">${sg.male.left} / ${sg.male.total}</span>` +
-        ` • <span>للبنات</span> <span dir="ltr">${sg.female.left} / ${sg.female.total}</span>` +
+        ` • <span>للذكور</span> <span dir="ltr">${sg.male.left} / ${sg.male.total}</span>` +
+        ` • <span>للإناث</span> <span dir="ltr">${sg.female.left} / ${sg.female.total}</span>` +
         ` • <span>لأي حد</span> <span dir="ltr">${sg.any.left} / ${sg.any.total}</span>`;
-      const forWho = { male: ["للولاد", "status-pending"], female: ["للبنات", "status-pending"] };
+      const forWho = { male: ["للذكور", "status-pending"], female: ["للإناث", "status-pending"] };
       $("scripts-list").innerHTML = scripts.map((s) => `<div style="display:flex; align-items:center; gap:10px; padding:6px 4px; border-bottom:1px solid var(--studio-border);">
           ${s.taken ? `<span style="width:16px;"></span>` : `<input type="checkbox" data-pick-script="${s.id}">`}
           <span dir="ltr" style="flex:1;">${escapeHtml(s.filename || "")}</span>
@@ -728,7 +728,7 @@
       const cb = task.codes_by_bracket || {}, BRK = { child: "أطفال", adult: "بالغين", elderly: "كبار سن" };
       const line = (g) => `<span dir="ltr">${task.codes_left[g]} / ${task.codes_total[g]}</span>` +
         (cb[g] ? ` (` + ["child", "adult", "elderly"].map((b) => `<span>${BRK[b]}</span> <span dir="ltr">${cb[g][b].left} / ${cb[g][b].total}</span>`).join(" • ") + `)` : "");
-      $("codes-summary").innerHTML = `<span>أكواد الولاد المتاحة:</span> ` + line("male") + ` • <span>أكواد البنات المتاحة:</span> ` + line("female");
+      $("codes-summary").innerHTML = `<span>رموز الذكور المتاحة:</span> ` + line("male") + ` • <span>رموز الإناث المتاحة:</span> ` + line("female");
       $("codes-split-card").classList.toggle("hidden", !task.use_age_brackets);
     }
   }
@@ -900,7 +900,7 @@
         await NMStudio.apiPublishTask(taskId);
         const d = await NMStudio.apiGetTask(taskId); task = d.task;
         renderSystem();
-        flashOk("publish-success", "✓ اتنشرت التاسك وظهر للأعضاء");
+        flashOk("publish-success", "✓ نُشرت المهمة وظهرت للأعضاء");
       } catch (err) { showMsg("publish-error", err.message); }   // e.g. no sentences / names / leader yet
     });
   });

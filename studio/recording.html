@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex,nofollow">
-<title>التسجيل — Studio</title>
+<title>التسجيل — Questverse Studio</title>
 <meta name="description" content="سجّل جملك الصوتية وسلّمها بسهولة · Record and submit voice tasks">
 <meta name="theme-color" content="#EAF0FF">
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
@@ -157,7 +157,7 @@
     <div style="font-size:2.6rem;"></div>
     <h2 class="studio-title" id="expired-title">انتهت مهلة الإعادة</h2>
     <p class="studio-subtitle" id="expired-text">انتهت مهلة الإعادة دون تسليم المطلوب فسُحب الاسم. يمكنك البدء من جديد.</p>
-    <a href="tasks.html" class="studio-btn studio-btn-primary">قايمة التاسكات</a>
+    <a href="tasks.html" class="studio-btn studio-btn-primary">قائمة المهام</a>
   </div>
 
   <div id="done-box" class="hidden studio-card text-center">
@@ -364,7 +364,7 @@
     ["setup-card", "progress-track", "progress-text", "sentence-card"].forEach(id => $(id).classList.toggle("hidden", !open));
   }
   function setupInstructions() {
-    if (NMPrice.num(session.task_price) !== null) { $("task-price-line").innerHTML = "<span>سعر التاسك</span> " + NMPrice.badge(session.task_price); $("task-price-line").classList.remove("hidden"); }
+    if (NMPrice.num(session.task_price) !== null) { $("task-price-line").innerHTML = "<span>سعر المهمة</span> " + NMPrice.badge(session.task_price); $("task-price-line").classList.remove("hidden"); }
     const text = session.instructions && String(session.instructions).trim();
     if (!text || localStorage.getItem(ackKey())) { $("instructions-card").classList.add("hidden"); setGate(true); return; }
     $("instructions-text").textContent = text;
@@ -620,7 +620,7 @@
     }
     if (!waveform) {
       waveform = new WaveformVisualizer($("waveform-canvas"), {
-        barColor: "#7BB4F2", barColorActive: "#007AFF", backgroundColor: "#F1F7FB", barWidth: 3, barGap: 2,
+        barColor: "#5f78c9", barColorActive: "#85a3ff", backgroundColor: "#111826", barWidth: 3, barGap: 2,
       });
     }
     r.onAutoStop = () => {

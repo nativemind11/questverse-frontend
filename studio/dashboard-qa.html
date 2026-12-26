@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex,nofollow">
-<title>لوحة مراجع جودة — Studio</title>
+<title>لوحة مراجع الجودة — Questverse Studio</title>
 <meta name="description" content="سجّل جملك الصوتية وسلّمها بسهولة · Record and submit voice tasks">
 <meta name="theme-color" content="#EAF0FF">
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
@@ -65,7 +65,7 @@
   <div id="share-links" style="margin-top:18px;"></div>
 
   <div class="qa-toolbar" id="qa-toolbar" style="display:none;">
-    <input type="search" id="qa-search" placeholder="ابحث باسم التاسك..." autocomplete="off">
+    <input type="search" id="qa-search" placeholder="ابحث باسم المهمة..." autocomplete="off">
     <button type="button" class="studio-btn studio-btn-secondary" id="qa-open-all" style="padding:8px 14px;">فتح الكل</button>
     <button type="button" class="studio-btn studio-btn-secondary" id="qa-close-all" style="padding:8px 14px;">قفل الكل</button>
   </div>
@@ -167,7 +167,7 @@
     const total = state.boxes.reduce((n, b) => n + b.sessions.length, 0);
     document.getElementById("qa-toolbar").style.display = state.boxes.length ? "flex" : "none";
     document.getElementById("qa-summary").innerHTML = state.boxes.length
-      ? `<span>${total} تسليم منتظر في ${state.boxes.length} تاسك</span>` : "";
+      ? `<span>${total} تسليم منتظر في ${state.boxes.length} مهمة</span>` : "";
     if (!state.boxes.length) {
       wrap.innerHTML = `<div class="studio-card"><div class="studio-empty"><div class="icon"></div><p>لا توجد تسليمات بانتظار المراجعة حاليًا.</p></div></div>`;
       return;
@@ -193,7 +193,7 @@
         <span class="qa-box-title">${escapeHtml(b.title)}</span>
         <span class="qa-box-meta">
           <span class="studio-pill status-pending">${b.sessions.length} تسليم</span>
-          ${b.taskCount > 1 ? `<span class="studio-pill">${b.taskCount} تاسكات بنفس الاسم</span>` : ""}
+          ${b.taskCount > 1 ? `<span class="studio-pill">${b.taskCount} مهام بالاسم نفسه</span>` : ""}
           ${(b.leaders || []).map((c) => `<span class="studio-code">${escapeHtml(c)}</span>`).join("")}
           <span class="studio-hint" style="margin:0;">${oldest}</span>
         </span>

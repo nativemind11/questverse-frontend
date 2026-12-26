@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex,nofollow">
-<title>حسابي — Studio</title>
+<title>حسابي — Questverse Studio</title>
 <meta name="description" content="سجّل جملك الصوتية وسلّمها بسهولة · Record and submit voice tasks">
 <meta name="theme-color" content="#EAF0FF">
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
@@ -44,7 +44,7 @@
 
   <div class="studio-tabs" id="dash-tabs">
     <div class="studio-tab active" data-tab="available">المتاحة <span class="tab-count" id="count-available"></span></div>
-    <div class="studio-tab" data-tab="mine">تاسكاتي <span class="tab-count" id="count-mine"></span></div>
+    <div class="studio-tab" data-tab="mine">مهامي <span class="tab-count" id="count-mine"></span></div>
     <div class="studio-tab" data-tab="feedback">الفيدباك والريورك <span class="tab-count" id="count-feedback"></span></div>
   </div>
 
@@ -171,8 +171,8 @@
   const STATUS_CLASS = { approved: "status-pending", rejected: "status-rejected", expired: "status-rejected", submitted: "status-pending", reviewing: "status-pending" };
   // a session withdrawn for sitting idle (never submitted, so it never had a rework deadline)
   // v13: a task with no QA review is approved the moment it is submitted — say "delivered", not "accepted" (the company accepts later)
-  const statusLabel = (s) => (s.status === "expired" && !s.rework_deadline) ? "⛔ اتسحبت — فضلت من غير تسجيل"
-    : (s.status === "approved" && s.accepted_at) ? "✅ اكتملت"      // the company accepted it: nothing left to wait for
+  const statusLabel = (s) => (s.status === "expired" && !s.rework_deadline) ? "اتسحبت — فضلت من غير تسجيل"
+    : (s.status === "approved" && s.accepted_at) ? "اكتملت"      // the company accepted it: nothing left to wait for
     : (STATUS_LABELS[s.status] || s.status);
 
   function renderMine(sessions) {
@@ -185,7 +185,7 @@
     wrap.innerHTML = `
       <div class="studio-table-wrap">
         <table class="studio-table">
-          <thead><tr><th>التاسك</th><th>قائد الفريق</th><th>الاسم المستعار</th><th>التقدّم</th><th>الحالة</th><th></th></tr></thead>
+          <thead><tr><th>المهمة</th><th>قائد الفريق</th><th>الاسم المستعار</th><th>التقدّم</th><th>الحالة</th><th></th></tr></thead>
           <tbody>
             ${sessions.map(s => `
               <tr>
@@ -200,7 +200,7 @@
                 </td>
                 <td>
                   ${s.status === "in_progress" ? `<a href="recording.html?session=${s.session_token}" class="studio-btn studio-btn-secondary" style="padding:4px 10px; font-size:0.75rem;">كمّل</a>` : ""}
-                  ${s.status === "rejected" ? `<a href="recording.html?session=${s.session_token}" class="studio-btn studio-btn-primary" style="padding:4px 10px; font-size:0.75rem;">🔁 إعادة التسجيل</a>` : ""}
+                  ${s.status === "rejected" ? `<a href="recording.html?session=${s.session_token}" class="studio-btn studio-btn-primary" style="padding:4px 10px; font-size:0.75rem;">إعادة التسجيل</a>` : ""}
                 </td>
               </tr>`).join("")}
           </tbody>

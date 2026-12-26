@@ -80,7 +80,7 @@
       signup.url = abs("../workspace/signup.html?team=" + encodeURIComponent(p.team_code));
       signupRow.querySelector("input").value = signup.url;
     }).catch(function () {});
-    card.appendChild(row({ label: "رابط التاسكات المتاحة", url: abs(tasksPath), msg: "التاسكات المتاحة على Studio:" }));
+    card.appendChild(row({ label: "رابط المهام المتاحة", url: abs(tasksPath), msg: "المهام المتاحة على Studio:" }));
 
     host.innerHTML = "";
     host.appendChild(card);

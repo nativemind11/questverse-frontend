@@ -84,9 +84,9 @@ window.CFG = {
     image: "images/legacy_iso_badge_trio.png", w: 2508, h: 355,
     ownerApproved: true,    // owner chose to show the badges (Home band + Trust Center); set false to hide them until each standard is verified below
     standards: [
-      { name: "ISO 18587:2017", issuer: "", certId: "", scope: "", expires: "", verifyUrl: "", verified: false },
-      { name: "ISO 9001:2015",  issuer: "", certId: "", scope: "", expires: "", verifyUrl: "", verified: false },
       { name: "ISO 17100:2015", issuer: "", certId: "", scope: "", expires: "", verifyUrl: "", verified: false },
+      { name: "ISO 9001:2015",  issuer: "", certId: "", scope: "", expires: "", verifyUrl: "", verified: false },
+      { name: "ISO 18587:2017", issuer: "", certId: "", scope: "", expires: "", verifyUrl: "", verified: false },
     ],
   },
 

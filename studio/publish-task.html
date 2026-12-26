@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex,nofollow">
-<title>نشر تاسك جديد — Studio</title>
+<title>نشر مهمة جديدة — Questverse Studio</title>
 <meta name="description" content="سجّل جملك الصوتية وسلّمها بسهولة · Record and submit voice tasks">
 <meta name="theme-color" content="#EAF0FF">
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
@@ -13,10 +13,10 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Questverse Studio">
 <meta property="og:locale" content="ar_AR">
-<meta property="og:title" content="نشر تاسك جديد — Studio">
+<meta property="og:title" content="نشر مهمة جديدة — Studio">
 <meta property="og:description" content="سجّل جملك الصوتية وسلّمها بسهولة · Record and submit voice tasks">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="نشر تاسك جديد — Studio">
+<meta name="twitter:title" content="نشر مهمة جديدة — Studio">
 <meta name="twitter:description" content="سجّل جملك الصوتية وسلّمها بسهولة · Record and submit voice tasks">
 <link rel="stylesheet" href="css/studio.css">
 <link rel="stylesheet" href="../workspace/css/shell.css">
@@ -65,7 +65,7 @@
     <div class="studio-field">
       <label class="fb-check"><input type="checkbox" id="t-has-price"> إضافة سعر للمهمة (بالدولار)</label>
       <div id="t-price-box" class="hidden" style="margin-top:8px;">
-        <label for="t-price">سعر التاسك بالدولار ($)</label>
+        <label for="t-price">سعر المهمة بالدولار ($)</label>
         <input type="text" id="t-price" inputmode="decimal" autocomplete="off" dir="ltr" placeholder="مثال: 5 أو 12.50" style="max-width:220px;">
         <p class="studio-hint" style="margin-top:6px;">السعر اختياري، ويظهر للأعضاء على المهمة. يمكنك تعديله أو إزالته لاحقًا.</p>
       </div>
@@ -74,7 +74,7 @@
     <div class="studio-field">
       <label class="fb-check"><input type="checkbox" id="t-lock"> حماية المهمة بكلمة مرور</label>
       <div id="t-lock-box" class="hidden" style="margin-top:8px;">
-        <label for="t-password">كلمة سر التاسك</label>
+        <label for="t-password">كلمة مرور المهمة</label>
         <div style="display:flex; gap:8px;">
           <input type="text" id="t-password" autocomplete="off" dir="ltr" placeholder="4 حروف أو أرقام على الأقل" style="flex:1;">
           <button type="button" class="studio-btn studio-btn-secondary" id="t-password-gen">توليد</button>
@@ -105,7 +105,7 @@
           <label for="t-identity-mode">هوية العضو</label>
           <select id="t-identity-mode">
             <option value="names" selected>أسماء مستعارة (ملف واحد)</option>
-            <option value="codes">أكواد (قايمة للولاد وقايمة للبنات)</option>
+            <option value="codes">رموز (قائمة للذكور وقائمة للإناث)</option>
             <option value="real">الأسامي الحقيقية للأعضاء (من حسابهم)</option>
           </select>
           <p class="studio-hint" style="margin-top:6px;">يظهر الرمز على الملفات المسلّمة بدل الاسم المستعار، ويرى العضو رموز نوعه فقط.</p>
@@ -119,7 +119,7 @@
       <h3 style="margin:0 0 4px;">العدد المطلوب</h3>
       <p class="studio-hint" style="margin:0 0 12px;">حدد العدد المطلوب من الذكور والإناث. الأصفار جميعها تعني عدم طلب أحد.</p>
       <label class="fb-check" style="margin-bottom:10px;"><input type="checkbox" id="t-brackets"> تفعيل الفئات العمرية (أطفال / بالغين / كبار السن) وتحديد عدد لكل فئة</label>
-      <label class="fb-check" id="per-leader-toggle" style="margin-bottom:10px;"><input type="checkbox" id="t-per-leader"> تحديد العدد لكل قائد فريق على حدة (ولاد وبنات لكل قائد فريق)</label>
+      <label class="fb-check" id="per-leader-toggle" style="margin-bottom:10px;"><input type="checkbox" id="t-per-leader"> تحديد العدد لكل قائد فريق على حدة (ذكور وإناث)</label>
       <div id="quota-inputs"></div>
       <p class="studio-hint hidden" id="per-leader-total-hint" style="margin:0;">إجمالي المهمة هو مجموع حصص قادة الفرق أدناه.</p>
     </div>
@@ -221,8 +221,8 @@
       <div class="studio-field">
         <label for="t-scripts-for">لمن هذه النصوص؟</label>
         <select id="t-scripts-for">
-          <option value="any" selected>أي عضو (ولاد وبنات)</option>
-          <option value="split">مقسّمة: سكريبتات للولاد وسكريبتات للبنات</option>
+          <option value="any" selected>أي عضو (ذكور وإناث)</option>
+          <option value="split">مقسّمة: نصوص للذكور ونصوص للإناث</option>
         </select>
         <p class="studio-hint" style="margin-top:6px;">عند التقسيم يحصل كل عضو على نص من نوعه، ويمكنك تغيير النوع من تعديل المهمة.</p>
       </div>
@@ -232,11 +232,11 @@
       </div>
       <div id="scripts-split-box" class="studio-grid cols-2 hidden">
         <div class="studio-field">
-          <label for="t-scripts-files-male">سكريبتات الولاد (.txt)</label>
+          <label for="t-scripts-files-male">نصوص الذكور (.txt)</label>
           <input type="file" id="t-scripts-files-male" accept=".txt" multiple>
         </div>
         <div class="studio-field">
-          <label for="t-scripts-files-female">سكريبتات البنات (.txt)</label>
+          <label for="t-scripts-files-female">نصوص الإناث (.txt)</label>
           <input type="file" id="t-scripts-files-female" accept=".txt" multiple>
         </div>
       </div>
@@ -264,23 +264,23 @@
       <label class="fb-check hidden" id="codes-split-row" style="margin-bottom:12px;"><input type="checkbox" id="t-codes-split"> الرموز مقسمة أيضًا حسب الفئة العمرية (أطفال / بالغون / كبار سن)</label>
       <div id="codes-plain-box" class="studio-grid cols-2">
         <div class="studio-field">
-          <label for="t-codes-male">أكواد الولاد (.txt)</label>
+          <label for="t-codes-male">رموز الذكور (.txt)</label>
           <input type="file" id="t-codes-male" accept=".txt">
         </div>
         <div class="studio-field">
-          <label for="t-codes-female">أكواد البنات (.txt)</label>
+          <label for="t-codes-female">رموز الإناث (.txt)</label>
           <input type="file" id="t-codes-female" accept=".txt">
         </div>
       </div>
       <div id="codes-split-box" class="hidden">
         <p class="studio-hint" style="margin:0 0 8px;">ارفع قائمة لكل فئة تحتاجها. يرى العضو رموز نوعه وفئته العمرية فقط.</p>
         <div class="studio-grid cols-3">
-          <div class="studio-field"><label for="t-codes-male_child">ولاد — أطفال (.txt)</label><input type="file" id="t-codes-male_child" accept=".txt"></div>
-          <div class="studio-field"><label for="t-codes-male_adult">ولاد — بالغين (.txt)</label><input type="file" id="t-codes-male_adult" accept=".txt"></div>
-          <div class="studio-field"><label for="t-codes-male_elderly">ولاد — كبار سن (.txt)</label><input type="file" id="t-codes-male_elderly" accept=".txt"></div>
-          <div class="studio-field"><label for="t-codes-female_child">بنات — أطفال (.txt)</label><input type="file" id="t-codes-female_child" accept=".txt"></div>
-          <div class="studio-field"><label for="t-codes-female_adult">بنات — بالغين (.txt)</label><input type="file" id="t-codes-female_adult" accept=".txt"></div>
-          <div class="studio-field"><label for="t-codes-female_elderly">بنات — كبار سن (.txt)</label><input type="file" id="t-codes-female_elderly" accept=".txt"></div>
+          <div class="studio-field"><label for="t-codes-male_child">ذكور — أطفال (.txt)</label><input type="file" id="t-codes-male_child" accept=".txt"></div>
+          <div class="studio-field"><label for="t-codes-male_adult">ذكور — بالغون (.txt)</label><input type="file" id="t-codes-male_adult" accept=".txt"></div>
+          <div class="studio-field"><label for="t-codes-male_elderly">ذكور — كبار السن (.txt)</label><input type="file" id="t-codes-male_elderly" accept=".txt"></div>
+          <div class="studio-field"><label for="t-codes-female_child">إناث — أطفال (.txt)</label><input type="file" id="t-codes-female_child" accept=".txt"></div>
+          <div class="studio-field"><label for="t-codes-female_adult">إناث — بالغات (.txt)</label><input type="file" id="t-codes-female_adult" accept=".txt"></div>
+          <div class="studio-field"><label for="t-codes-female_elderly">إناث — كبار السن (.txt)</label><input type="file" id="t-codes-female_elderly" accept=".txt"></div>
         </div>
       </div>
       <p class="studio-error" id="codes-error"></p>
@@ -315,7 +315,7 @@
     <div id="review-box" class="studio-card" style="background:var(--studio-surface-2);"></div>
     <p class="studio-error" id="publish-error"></p>
     <p class="studio-success" id="publish-success"></p>
-    <button class="studio-btn studio-btn-primary studio-btn-block" id="publish-btn" style="margin-top:18px;"> نشر التاسك</button>
+    <button class="studio-btn studio-btn-primary studio-btn-block" id="publish-btn" style="margin-top:18px;"> نشر المهمة</button>
   </div>
 
 </main>
@@ -516,8 +516,8 @@
           <td><input type="number" min="0" data-k="female|${b}" value="${val("female|" + b, 0)}" style="max-width:110px;"></td></tr>`).join("") + `</tbody></table>`;
     } else {
       box.innerHTML = `<div class="studio-grid cols-2">
-        <div class="studio-field" style="margin:0;"><label>عدد الأولاد</label><input type="number" min="0" data-k="male|" value="${val("male|", 10)}"></div>
-        <div class="studio-field" style="margin:0;"><label>عدد البنات</label><input type="number" min="0" data-k="female|" value="${val("female|", 10)}"></div></div>`;
+        <div class="studio-field" style="margin:0;"><label>عدد الذكور</label><input type="number" min="0" data-k="male|" value="${val("male|", 10)}"></div>
+        <div class="studio-field" style="margin:0;"><label>عدد الإناث</label><input type="number" min="0" data-k="female|" value="${val("female|", 10)}"></div></div>`;
     }
   }
   document.getElementById("t-brackets").addEventListener("change", renderQuotaInputs);
@@ -552,8 +552,8 @@
             <td><input type="number" min="0" data-k="male|${b}" value="${val(l.id, "male|" + b)}" style="max-width:110px;"></td>
             <td><input type="number" min="0" data-k="female|${b}" value="${val(l.id, "female|" + b)}" style="max-width:110px;"></td></tr>`).join("") + `</tbody></table></div>`
         : `<div class="studio-grid cols-2">
-            <div class="studio-field" style="margin:0;"><label>عدد الأولاد</label><input type="number" min="0" data-k="male|" value="${val(l.id, "male|")}"></div>
-            <div class="studio-field" style="margin:0;"><label>عدد البنات</label><input type="number" min="0" data-k="female|" value="${val(l.id, "female|")}"></div></div>`;
+            <div class="studio-field" style="margin:0;"><label>عدد الذكور</label><input type="number" min="0" data-k="male|" value="${val(l.id, "male|")}"></div>
+            <div class="studio-field" style="margin:0;"><label>عدد الإناث</label><input type="number" min="0" data-k="female|" value="${val(l.id, "female|")}"></div></div>`;
       return `<div data-leader="${l.id}" style="padding:10px 0; border-bottom:1px solid var(--studio-border);">${head}${body}</div>`;
     }).join("");
   }
@@ -613,7 +613,7 @@
     const priceOn = document.getElementById("t-has-price").checked;
     const priceText = priceOn ? document.getElementById("t-price").value.trim().replace(/^\$/, "").trim() : "";
     if (priceOn && !NMPrice.valid(priceText)) {
-      errorBox.textContent = "اكتب سعر التاسك بالدولار (رقم أكبر من صفر، مثال: 5 أو 12.50) أو شيل علامة إضافة السعر.";
+      errorBox.textContent = "أدخل سعر المهمة بالدولار (رقم أكبر من صفر، مثل 5 أو 12.50) أو ألغِ خيار إضافة السعر.";
       errorBox.style.display = "block";
       return;
     }
@@ -636,7 +636,7 @@
     const lockOn = document.getElementById("t-lock").checked;
     const accessPassword = lockOn ? document.getElementById("t-password").value.trim() : "";
     if (lockOn && accessPassword.length < 4) {
-      errorBox.textContent = "اكتب كلمة سر للتاسك (4 حروف أو أرقام على الأقل) أو شيل علامة الحماية.";
+      errorBox.textContent = "أدخل كلمة مرور للمهمة (4 أحرف أو أرقام على الأقل) أو ألغِ خيار الحماية.";
       errorBox.style.display = "block";
       return;
     }
@@ -790,7 +790,7 @@
     const quotaLine = !createdTask.limited ? "<span>من غير حد</span>"
       : slots.map(q => `<span>${GENDER_AR[q.gender]}</span>${q.ageBracket ? ` <span>${BRACKET_AR[q.ageBracket]}</span>` : ""}: <span dir="ltr">${q.max}</span>`).join(" • ");
     document.getElementById("review-box").innerHTML = `
-      <p><strong>التاسك:</strong> ${escapeHtml(createdTask.title)}</p>
+      <p><strong>المهمة:</strong> ${escapeHtml(createdTask.title)}</p>
       <p><strong>العدد المطلوب:</strong> ${quotaLine}</p>
       ${leaderQuotaSummary.length ? `<p><strong>حصة كل قائد فريق:</strong></p><ul style="margin:0 0 10px; padding-inline-start:20px;">${leaderQuotaSummary.map(l =>
         `<li><span class="studio-code" style="font-size:0.75rem;">${escapeHtml(l.code)}</span> — ` +
@@ -799,11 +799,11 @@
       <p><strong>الهوية:</strong> <span>${isReal() ? "أسامي حقيقية" : isCodes() ? "أكواد" : "أسامي مستعارة"}</span>${createdTask.direct ? ` • <span>نشر مباشر من غير قائد فريق</span>` : ""}</p>
       <p><strong>مهلة إعادة التسجيل:</strong> ${createdTask.rework_hours} ساعة</p>
       <p><strong>مهلة الجلسة الساكتة:</strong> ${createdTask.idle_hours || 8} ساعة</p>
-      <p><strong>سعر التاسك:</strong> ${NMPrice.num(createdTask.price_usd) !== null ? `<b dir="ltr">${NMPrice.fmt(createdTask.price_usd)}</b>` : "<span>لا يوجد سعر</span>"}</p>
+      <p><strong>سعر المهمة:</strong> ${NMPrice.num(createdTask.price_usd) !== null ? `<b dir="ltr">${NMPrice.fmt(createdTask.price_usd)}</b>` : "<span>لا يوجد سعر</span>"}</p>
       <p><strong>الديدلاين:</strong> ${(() => { const dl = NMDeadline.readForm("t"); return dl.on && dl.iso ? `<span dir="ltr">${new Date(dl.iso).toLocaleString([], { dateStyle: "medium", timeStyle: "short" })}</span>` : "<span>لا يوجد موعد نهائي</span>"; })()}</p>
       <p><strong>مراجعة الجودة:</strong> ${createdTask.skip_qa === true ? "<span>دون مراجعة الجودة: تُرسل التسليمات إلى مدير البرنامج مباشرة</span>" : "<span>تمر التسليمات على مراجع الجودة أولًا</span>"}</p>
       <p><strong>تعليمات للعضو:</strong> ${createdTask.instructions ? "فيه" : "مفيش"}</p>
-      <p><strong>كلمة سر التاسك:</strong> ${createdTask.password_protected ? `<span>مفعّلة</span> <b dir="ltr" class="studio-code">${escapeHtml(createdPassword)}</b>` : "<span>مفيش</span>"}</p>
+      <p><strong>كلمة مرور المهمة:</strong> ${createdTask.password_protected ? `<span>مفعّلة</span> <b dir="ltr" class="studio-code">${escapeHtml(createdPassword)}</b>` : "<span>مفيش</span>"}</p>
       <p class="mb-0"><strong>الإعدادات:</strong> ${createdTask.recording_settings.sampleRate}Hz, ${createdTask.recording_settings.bitDepth}bit, ${createdTask.recording_settings.format.toUpperCase()}, ${createdTask.recording_settings.channels}</p>
       <div id="add-leader-box" class="${leaderCount || createdTask.direct ? "hidden" : ""}" style="margin-top:14px;">
         <p class="studio-error" style="display:block;">المهمة بلا قائد فريق حتى الآن. اختر قائد فريق واحد على الأقل قبل النشر.</p>
@@ -833,13 +833,13 @@
       const dl = NMDeadline.readForm("t");
       if (dl.error) throw new Error(dl.error);
       await NMStudio.apiPublishTask(createdTask.id, dl.on && dl.iso ? { deadlineAt: dl.iso } : undefined);
-      successBox.textContent = " اتنشرت التاسك بنجاح!";
+      successBox.textContent = " تم نشر المهمة بنجاح!";
       successBox.style.display = "block";
       setTimeout(() => location.href = "dashboard-head-leader.html", 1200);
     } catch (err) {
       errorBox.textContent = err.message;
       errorBox.style.display = "block";
-      btn.disabled = false; btn.textContent = " نشر التاسك";
+      btn.disabled = false; btn.textContent = " نشر المهمة";
     }
   });
 

@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex,nofollow">
-<title>القبول من الشركة — Studio</title>
+<title>قبول العميل — Questverse Studio</title>
 <meta name="description" content="سجّل جملك الصوتية وسلّمها بسهولة · Record and submit voice tasks">
 <meta name="theme-color" content="#EAF0FF">
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
@@ -100,15 +100,15 @@
 <main class="studio-shell wide">
   <div class="studio-eyebrow">لوحة مدير البرنامج</div>
   <h1 class="studio-title">القبول من الشركة</h1>
-  <p class="studio-subtitle">جميع التاسكات التي أنشأتها في مكان واحد. ارفع ملف الشركة الذي يضم أسماء الأشخاص المقبولين في كل تاسك، ليطابق النظام كل شخص مع قائد الفريق الخاص به ويسجّل قبول عمله، ويظهر ذلك في حسابه وفي حساب قائد الفريق.</p>
+  <p class="studio-subtitle">جميع المهام التي أنشأتها في مكان واحد. ارفع ملف العميل الذي يضم أسماء المقبولين في كل مهمة، ليطابق النظام كل شخص مع قائد فريقه ويسجّل قبول عمله.</p>
 
   <div class="ac-stats" id="stats"></div>
 
   <!-- upload panel for ONE task (opens from the task's row) -->
   <section id="up-panel" class="hidden">
     <div class="studio-card fb-step" id="step-upload">
-      <h3><span>رفع ملف القبول للتاسك:</span> <span id="up-title" class="ac-title"></span></h3>
-      <p class="studio-hint">ملف الشركة (Excel أو CSV) الذي يضم أسماء الأشخاص المقبولين. المقصود بالاسم هنا ما تعرفه الشركة: الاسم المستعار أو الكود أو الاسم الحقيقي، بحسب نوع التاسك.</p>
+      <h3><span>رفع ملف القبول للمهمة:</span> <span id="up-title" class="ac-title"></span></h3>
+      <p class="studio-hint">ملف العميل (Excel أو CSV) الذي يضم أسماء المقبولين كما يعرفها: الاسم المستعار أو الرمز أو الاسم الحقيقي، حسب نوع المهمة.</p>
       <div class="fb-grid">
         <div class="studio-field" style="margin:0;">
           <label for="file-input">ملف الشركة (Excel .xlsx أو CSV)</label>
@@ -170,10 +170,10 @@
 
   <!-- every task -->
   <div class="ac-bar-row">
-    <div class="studio-field grow" style="margin:0;"><input type="search" id="q" placeholder="ابحث باسم التاسك..."></div>
+    <div class="studio-field grow" style="margin:0;"><input type="search" id="q" placeholder="ابحث باسم المهمة..."></div>
     <div class="studio-field" style="margin:0; min-width:190px;">
       <select id="filter">
-        <option value="all">كل التاسكات</option>
+        <option value="all">جميع المهام</option>
         <option value="full">مقبولة بالكامل</option>
         <option value="partial">مقبولة جزئيًا</option>
         <option value="none">لم تُقبل بعد</option>
@@ -240,7 +240,7 @@
   function renderStats() {
     const t = board.totals || {};
     const card = (key, n, label, cls) => `<div class="ac-stat ${cls} ${filter === key ? "on" : ""}" data-f="${key}"><b>${n}</b><span>${label}</span></div>`;
-    $("stats").innerHTML = card("all", t.tasks || 0, "<span>كل التاسكات</span>", "") + card("full", t.full || 0, "<span>مقبولة بالكامل</span>", "full")
+    $("stats").innerHTML = card("all", t.tasks || 0, "<span>جميع المهام</span>", "") + card("full", t.full || 0, "<span>مقبولة بالكامل</span>", "full")
       + card("partial", t.partial || 0, "<span>مقبولة جزئيًا</span>", "partial") + card("none", t.none || 0, "<span>لم تُقبل بعد</span>", "none");
     $("stats").querySelectorAll(".ac-stat").forEach((el) => el.addEventListener("click", () => { filter = el.dataset.f; $("filter").value = filter; shown = 25; renderAll(); }));
   }
@@ -278,11 +278,11 @@
 
   function renderBoard() {
     const list = visibleTasks();
-    if (!board.tasks.length) { $("board-wrap").innerHTML = `<div class="studio-empty"><div class="icon"></div><p>لم يتم إنشاء أي تاسك بعد.</p></div>`; return; }
-    if (!list.length) { $("board-wrap").innerHTML = `<div class="studio-empty"><div class="icon"></div><p>لا توجد تاسكات مطابقة.</p></div>`; return; }
+    if (!board.tasks.length) { $("board-wrap").innerHTML = `<div class="studio-empty"><div class="icon"></div><p>لم تُنشأ أي مهمة بعد.</p></div>`; return; }
+    if (!list.length) { $("board-wrap").innerHTML = `<div class="studio-empty"><div class="icon"></div><p>لا توجد مهام مطابقة.</p></div>`; return; }
     const part = list.slice(0, shown);
     $("board-wrap").innerHTML = `<div class="studio-table-wrap"><table class="studio-table">
-      <thead><tr><th>التاسك</th><th>المُسلَّم للشركة</th><th>المقبول</th><th>آخر ملف قبول</th><th>حالة القبول</th><th></th></tr></thead>
+      <thead><tr><th>المهمة</th><th>المُسلَّم للشركة</th><th>المقبول</th><th>آخر ملف قبول</th><th>حالة القبول</th><th></th></tr></thead>
       <tbody>${part.map(rowHtml).join("")}</tbody></table></div>
       ${list.length > shown ? `<button class="studio-btn studio-btn-secondary ac-more" id="more-btn">⬇ <span>عرض المزيد</span> (<b>${list.length - shown}</b>)</button>` : ""}`;
     if ($("more-btn")) $("more-btn").addEventListener("click", () => { shown += 25; renderBoard(); });
@@ -323,7 +323,7 @@
       ? `<table class="studio-table"><thead><tr><th>الملف</th><th>التاريخ</th><th>عدد المقبولين</th><th></th></tr></thead><tbody>${detail.files.map((f) => `<tr>
           <td class="ac-code">${esc(f.fileName || "—")}</td><td>${esc(fmt(f.createdAt))}</td><td><b>${f.accepted}</b></td>
           <td><button class="studio-btn studio-btn-secondary ac-danger" data-file="${esc(f.id)}" style="padding:4px 10px; font-size:.75rem;">↩ <span>إلغاء الملف</span></button></td></tr>`).join("")}</tbody></table>`
-      : `<p class="studio-hint">لم يُرفع ملف قبول لهذه التاسك بعد.</p>`;
+      : `<p class="studio-hint">لم يُرفع ملف قبول لهذه المهمة بعد.</p>`;
     const tab = (k, label, n) => `<div class="ac-tab ${pFilter === k ? "active" : ""}" data-pf="${k}">${label} <b>${n}</b></div>`;
     const idLabel = IDENT[detail.task.identityMode] === IDENT.codes ? "الكود" : IDENT[detail.task.identityMode] === IDENT.real ? "الاسم الحقيقي" : "الاسم المستعار";
     cell.innerHTML = `
@@ -359,13 +359,13 @@
 
   // ---------------------------------------------------------------- delete a task for good (same endpoint as the dashboard's button)
   async function deleteTask(t) {
-    if (!confirm("سيتم حذف هذا التاسك نهائيًا: النص وتسجيلات جميع الأعضاء والتسليمات والفيدباك وملفات القبول وكل ما يتعلق بها، ولا يمكن التراجع عن ذلك. هل تريد المتابعة؟")) return;
+    if (!confirm("ستُحذف هذه المهمة نهائيًا بنصها وتسجيلاتها وتسليماتها وملاحظاتها وملفات القبول، ولا يمكن التراجع. هل تريد المتابعة؟")) return;
     const typed = prompt(`اكتب اسم المهمة كما هو تمامًا لتأكيد الحذف النهائي:\n${t.title}`);
     if (typed === null) return;
     try {
       const r = await NMStudio.apiDeleteTask(t.id, typed.trim());
       if (openId === t.id) { openId = null; detail = null; }
-      toast(`<span> تم حذف التاسك نهائيًا.</span>${r && r.storageWarning ? ` <span>${esc(r.storageWarning)}</span>` : ""}`);
+      toast(`<span> حُذفت المهمة نهائيًا.</span>${r && r.storageWarning ? ` <span>${esc(r.storageWarning)}</span>` : ""}`);
       await loadBoard();
     } catch (err) { toast(esc(err.message), true); }
   }
@@ -486,7 +486,7 @@
   });
 
   // ---- name matching panel (same idea as the feedback page): every name in the file, who it was matched to, a list to change it
-  const HOW = { exact: " الاسم كامل", prefix: " الاسم كامل", first: " بالاسم الأول", second: " بالاسم الأول والثاني", extras: " بالسن/النوع", manual: "✋ اختيار يدوي" };
+  const HOW = { exact: " الاسم كامل", prefix: " الاسم كامل", first: " بالاسم الأول", second: " بالاسم الأول والثاني", extras: " بالسن/النوع", manual: "اختيار يدوي" };
   function renderNames() {
     const box = $("names-box");
     const names = lastPreview.names || [];
@@ -520,7 +520,7 @@
         ${pending ? `<span class="studio-pill status-pending"> <b>${pending}</b> <span>لم يُسلَّموا للشركة بعد</span></span>` : ""}
         ${none ? `<span class="studio-pill status-rejected"> <b>${none}</b> <span>غير موجودين</span></span>` : ""}</summary>
       <p class="studio-hint" style="margin:8px 0;"><span>يُسجَّل القبول فقط للأشخاص الذين وصل تسليمهم إلى الشركة فعلًا. أي اسم آخر يظهر بعبارة "لم يُسلَّم للشركة بعد" ولا يتم تسجيله.</span></p>
-      <p class="studio-hint" style="margin:8px 0;"><span>راجع كل اسم. إذا أخطأ النظام في المطابقة فاختر العضو الصحيح من القائمة (تضم فقط أشخاص هذا التاسك الذين وصل تسليمهم إلى الشركة)، ويُطبَّق اختيارك على جميع صفوف هذا الاسم.</span></p>
+      <p class="studio-hint" style="margin:8px 0;"><span>راجع كل اسم، وإذا أخطأ النظام في المطابقة فاختر العضو الصحيح من القائمة، ويُطبَّق اختيارك على جميع صفوف هذا الاسم.</span></p>
       <table><thead><tr><th>الاسم في الملف</th><th>الصفوف</th><th>العضو</th><th>المطابقة</th></tr></thead><tbody>${rows.join("")}</tbody></table></details>`;
     box.querySelector("details").addEventListener("toggle", (ev) => { namesOpen = ev.target.open; });
     box.querySelectorAll("select").forEach((sel) => {
@@ -583,7 +583,7 @@
   $("apply-btn").addEventListener("click", async () => {
     showErr("apply-error", "");
     const { summary } = lastPreview;
-    if (!confirm(`سيتم تسجيل قبول ${summary.newly} عضو جديد في التاسك "${task.title}"${summary.alreadyAccepted ? ` (و${summary.alreadyAccepted} سبق قبولهم)` : ""}. سيظهر ذلك في حساب كل عضو وفي حساب قائد الفريق الخاص به. هل تريد المتابعة؟`)) return;
+    if (!confirm(`سيتم تسجيل قبول ${summary.newly} عضو جديد في المهمة "${task.title}"${summary.alreadyAccepted ? ` (و${summary.alreadyAccepted} سبق قبولهم)` : ""}. سيظهر ذلك في حساب كل عضو وفي حساب قائد الفريق الخاص به. هل تريد المتابعة؟`)) return;
     const btn = $("apply-btn");
     btn.disabled = true; btn.textContent = "جاري التسجيل...";
     try {
